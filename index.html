@@ -679,7 +679,7 @@
         .layout-4.style-dark-code .l4-star-poly { fill: rgba(56, 189, 248, 0.16); stroke: #38BDF8; stroke-width: 7; stroke-linejoin: round; }
         .layout-4.style-dark-code .l4-ca { color: rgba(56, 189, 248, 0.50); }
         .layout-4.style-dark-code .l4-cb { color: rgba(252, 211, 77, 0.60); }
-        .layout-4.style-dark-code .l4-top-pill { background: #F8FAFC; color: #0B192E; border: 2.5px solid #38BDF8; box-shadow: 5px 5px 0 #000000; border-radius: 8px; }
+        .layout-4.style-dark-code .l4-top-pill { background: #FFFFFF; color: #0B192E; border: 2.5px solid #38BDF8; box-shadow: 5px 5px 0 #000000; border-radius: 8px; }
         .layout-4.style-dark-code .l4-top-sub { color: #0284C7; }
         .layout-4.style-dark-code .l4-card-mid { background: #1A365D; border: 3px solid rgba(56, 189, 248, 0.72); box-shadow: 6px 6px 0 #000000; border-radius: 12px; }
         .layout-4.style-dark-code .l4-card-back { background: #0E1F3A; border: 3px solid rgba(56, 189, 248, 0.55); box-shadow: 8px 8px 0 #000000; border-radius: 12px; }
@@ -752,9 +752,9 @@
         .poster-canvas.layout-4.mode-profil-pemateri.ratio-9-16 .l4-card-hdr { height: 82px; }
         .poster-canvas.layout-4.mode-profil-pemateri.ratio-1-1  .l4-card-hdr { height: 64px; }
 
-        .poster-canvas.layout-4.mode-profil-pemateri .l4-card-ftr { height: 156px; padding: 6px 24px 0 24px; }
-        .poster-canvas.layout-4.mode-profil-pemateri.ratio-9-16 .l4-card-ftr { height: 184px; padding: 8px 26px 0 26px; }
-        .poster-canvas.layout-4.mode-profil-pemateri.ratio-1-1  .l4-card-ftr { height: 136px; padding: 4px 20px 0 20px; }
+        .poster-canvas.layout-4.mode-profil-pemateri .l4-card-ftr { height: 148px; padding: 6px 24px 0 24px; }
+        .poster-canvas.layout-4.mode-profil-pemateri.ratio-9-16 .l4-card-ftr { height: 176px; padding: 8px 26px 0 26px; }
+        .poster-canvas.layout-4.mode-profil-pemateri.ratio-1-1  .l4-card-ftr { height: 128px; padding: 4px 20px 0 20px; }
 
         .poster-canvas.layout-4.mode-profil-pemateri .l4-props-cluster { right: -58px; bottom: 16px; width: 168px; height: 168px; transform: rotate(-12deg); }
         .poster-canvas.layout-4.mode-profil-pemateri.ratio-9-16 .l4-props-cluster { right: -64px; bottom: 26px; width: 186px; height: 186px; transform: rotate(-12deg); }
@@ -781,40 +781,40 @@
         .l4-sp-hole-overlay::after { content: ''; position: absolute; inset: 14px; border: 2px dashed rgba(15, 23, 42, 0.35); pointer-events: none; }
 
         .l4-sp-nameplate {
-            position: relative; z-index: 5; height: 148px; flex-shrink: 0;
-            padding: 24px 22px 14px; box-sizing: border-box;
-            display: flex; flex-direction: column; justify-content: center; gap: 5px;
+            position: relative; z-index: 5; height: 132px; flex-shrink: 0;
+            padding: 20px 22px 10px; box-sizing: border-box;
+            display: flex; flex-direction: column; justify-content: center; gap: 4px;
         }
-        .ratio-9-16 .l4-sp-nameplate { height: 184px; padding: 28px 26px 16px; gap: 7px; }
-        .ratio-1-1  .l4-sp-nameplate { height: 128px; padding: 20px 18px 12px; gap: 4px; }
+        .ratio-9-16 .l4-sp-nameplate { height: 164px; padding: 24px 26px 12px; gap: 6px; }
+        .ratio-1-1  .l4-sp-nameplate { height: 114px; padding: 17px 18px 9px; gap: 3px; }
 
         .l4-sp-role-tag {
-            position: absolute; left: 22px; top: -19px; z-index: 8;
-            height: 36px; padding: 0 16px; display: inline-flex; align-items: center; gap: 8px;
-            font-family: 'Silkscreen', monospace; font-weight: 700; font-size: 16px; letter-spacing: 0.09em;
+            position: absolute; left: 22px; top: -18px; z-index: 8;
+            height: 35px; padding: 0 16px; display: inline-flex; align-items: center; gap: 8px;
+            font-family: 'Chakra Petch', 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15.5px; letter-spacing: 0.11em;
             line-height: 1; text-transform: uppercase; transform: rotate(-1.5deg); box-sizing: border-box;
         }
-        .ratio-9-16 .l4-sp-role-tag { left: 26px; top: -21px; height: 40px; padding: 0 18px; font-size: 18px; }
-        .ratio-1-1  .l4-sp-role-tag { left: 18px; top: -17px; height: 32px; padding: 0 14px; font-size: 14px; }
+        .ratio-9-16 .l4-sp-role-tag { left: 26px; top: -20px; height: 39px; padding: 0 18px; font-size: 17.5px; }
+        .ratio-1-1  .l4-sp-role-tag { left: 18px; top: -16px; height: 31px; padding: 0 14px; font-size: 13.5px; }
 
         .l4-sp-ev-tag {
-            position: absolute; right: 22px; top: 10px;
+            position: absolute; right: 22px; top: 9px;
             font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85;
         }
-        .ratio-9-16 .l4-sp-ev-tag { right: 26px; top: 12px; font-size: 14px; }
+        .ratio-9-16 .l4-sp-ev-tag { right: 26px; top: 11px; font-size: 14px; }
 
         .l4-sp-name {
-            font-family: 'Barlow Condensed', 'Space Grotesk', sans-serif; font-weight: 900;
-            line-height: 0.98; letter-spacing: 0.01em; text-transform: uppercase;
+            font-family: 'Bricolage Grotesque', 'Outfit', sans-serif; font-weight: 800;
+            line-height: 1.02; letter-spacing: -0.015em; text-transform: uppercase;
             display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
         .l4-sp-title {
             font-family: 'Plus Jakarta Sans', 'Space Grotesk', sans-serif; font-weight: 700;
-            font-size: 18px; line-height: 1.24;
+            font-size: 19px; line-height: 1.24;
             display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
         }
-        .ratio-9-16 .l4-sp-title { font-size: 21px; }
-        .ratio-1-1  .l4-sp-title { font-size: 16px; }
+        .ratio-9-16 .l4-sp-title { font-size: 22px; }
+        .ratio-1-1  .l4-sp-title { font-size: 16.5px; }
 
         .l4-sp-ftr { padding-right: 122px; }
         .ratio-9-16 .l4-sp-ftr { padding-right: 132px; }
@@ -826,11 +826,11 @@
         }
         .l4-sp-ftr-topic {
             font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif; font-weight: 700;
-            font-size: 17px; line-height: 1.26;
+            font-size: 18px; line-height: 1.24;
             display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
         }
-        .ratio-9-16 .l4-sp-ftr-topic { font-size: 19px; }
-        .ratio-1-1  .l4-sp-ftr-topic { font-size: 15px; -webkit-line-clamp: 2; }
+        .ratio-9-16 .l4-sp-ftr-topic { font-size: 20px; }
+        .ratio-1-1  .l4-sp-ftr-topic { font-size: 15.5px; -webkit-line-clamp: 2; }
         .poster-canvas.mode-profil-pemateri .l4-loc { margin-top: 4px; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .poster-canvas.mode-profil-pemateri.ratio-9-16 .l4-loc { font-size: 15.5px; margin-top: 6px; }
 
@@ -852,7 +852,7 @@
         .layout-4.style-glass .l4-sp-nameplate { background: rgba(255, 255, 255, 0.88); color: #0F294A; }
         .layout-4.style-glass .l4-sp-role-tag { background: #2563EB; color: #FFFFFF; border: 1.5px solid rgba(255,255,255,0.92); box-shadow: 0 8px 18px rgba(37, 99, 235, 0.30); border-radius: 8px; font-family: 'Space Grotesk', sans-serif; }
         .layout-4.style-glass .l4-sp-ev-tag { color: #1E40AF; }
-        .layout-4.style-glass .l4-sp-name { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; }
+        .layout-4.style-glass .l4-sp-name { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-weight: 900; }
         .layout-4.style-glass .l4-sp-title { color: #2563EB; }
         .layout-4.style-glass .l4-sp-materi-pill { background: #2563EB; color: #FFFFFF; border-radius: 6px; }
         .layout-4.style-glass .l4-sp-sil { color: #1E40AF; }
@@ -4136,8 +4136,8 @@
                                     <span class="l4-logo-chip inline-flex items-center justify-center"><img id="l4KabinetLogo" src="" alt="Logo Kabinet Aksara Nirmana" class="l4-top-logo shrink-0"></span>
                                 </div>
                                 <div class="text-center leading-none px-1">
-                                    <p class="text-[25px] font-black uppercase tracking-[0.04em] leading-none" style="font-family: 'Barlow Condensed', sans-serif;">HIMA INFORMATIKA</p>
-                                    <p class="l4-top-sub text-[12px] font-extrabold uppercase tracking-[0.22em] mt-1 leading-none">IDE LPKIA BANDUNG</p>
+                                    <p class="text-[21px] font-black uppercase tracking-[0.04em] leading-none" style="font-family: 'Outfit', 'Space Grotesk', sans-serif;">HIMA INFORMATIKA</p>
+                                    <p class="l4-top-sub text-[11.5px] font-extrabold uppercase tracking-[0.20em] mt-1 leading-none">IDE LPKIA BANDUNG</p>
                                 </div>
                                 <span class="l4-logo-chip inline-flex items-center justify-center"><img id="l4LpkiaLogo" src="" alt="Logo IDE LPKIA" class="l4-top-logo shrink-0"></span>
                             </div>
@@ -4870,16 +4870,16 @@
             const is916 = ratio === '9-16';
             const is11 = ratio === '1-1';
             const S = is916
-                ? { cw: 820, ch: 1280, hdrH: 82, ftrH: 184, mxm: 22, avS: 42 }
+                ? { cw: 820, ch: 1280, hdrH: 82, ftrH: 176, mxm: 22, avS: 42 }
                 : (is11
-                    ? { cw: 700, ch: 730, hdrH: 64, ftrH: 136, mxm: 16, avS: 34 }
-                    : { cw: 760, ch: 940, hdrH: 74, ftrH: 156, mxm: 20, avS: 40 });
+                    ? { cw: 700, ch: 730, hdrH: 64, ftrH: 128, mxm: 16, avS: 34 }
+                    : { cw: 760, ch: 940, hdrH: 74, ftrH: 148, mxm: 20, avS: 40 });
             const P = is916
                 ? { mega: 186, r: 64, b: 26 }
                 : (is11
                     ? { mega: 144, r: 48, b: 12 }
                     : { mega: 168, r: 58, b: 16 });
-            const npH = is916 ? 184 : (is11 ? 128 : 148);
+            const npH = is916 ? 164 : (is11 ? 114 : 132);
             const tbH = 36;
             const mW = S.cw - S.mxm * 2;
             const mH = S.ch - S.hdrH - S.ftrH;
@@ -5683,10 +5683,11 @@
                 setIf('l4OutSpEvent', `// ${E.title}`);
                 const spNameEl = document.getElementById('l4OutSpName');
                 if (spNameEl) {
-                    const nFam = currentStyle === 'glass' ? '"Outfit", "Plus Jakarta Sans", sans-serif' : '"Barlow Condensed", "Space Grotesk", sans-serif';
-                    const nBase = spL.is916 ? 56 : (spL.is11 ? 42 : 48);
+                    const nFam = currentStyle === 'glass' ? '"Outfit", "Plus Jakarta Sans", sans-serif' : '"Bricolage Grotesque", "Outfit", sans-serif';
+                    const nWeight = currentStyle === 'glass' ? '900' : '800';
+                    const nBase = spL.is916 ? 48 : (spL.is11 ? 36 : 42);
                     const nPad = spL.is916 ? 52 : (spL.is11 ? 36 : 44);
-                    const nFs = computeFitFont(E.speaker.name, nBase, 20, '900', nFam, 0.01, spL.mW - nPad);
+                    const nFs = computeFitFont(E.speaker.name, nBase, 20, nWeight, nFam, -0.015, spL.mW - nPad);
                     spNameEl.textContent = E.speaker.name;
                     spNameEl.style.fontSize = nFs + 'px';
                 }
@@ -9290,7 +9291,7 @@
                     bgMode: 'dots', bg: '#0B192E', dot: 'rgba(56,189,248,0.24)', wallCol: 'rgba(56,189,248,0.09)',
                     star: { fill: 'rgba(56,189,248,0.16)', stroke: '#38BDF8', sw: 5, soft: null },
                     codeA: 'rgba(56,189,248,0.50)', codeB: 'rgba(252,211,77,0.60)', softCol: null,
-                    topFill: '#F8FAFC', topText: '#0B192E', topSub: '#0284C7', topBorder: 2.5, topBorderCol: '#38BDF8', topShadow: 5, topRad: 8,
+                    topFill: '#FFFFFF', topText: '#0B192E', topSub: '#0284C7', topBorder: 2.5, topBorderCol: '#38BDF8', topShadow: 5, topRad: 8,
                     midFill: '#1A365D', midBorder: 3, midBorderCol: 'rgba(56,189,248,0.72)', midShadow: 6,
                     backFill: '#0E1F3A', backBorder: 3, backBorderCol: 'rgba(56,189,248,0.55)', backShadow: 8,
                     cardFill: '#122645', cardText: '#F8FAFC', cardBorder: 3.5, cardBorderCol: '#38BDF8', cardShadow: 12, cardRad: 12,
@@ -9330,25 +9331,25 @@
                 'neubrutalism': {
                     divCol: '#000000', divW: 3.5, npBg: '#1A467C', nameCol: '#FFFFFF', titleCol: '#FCD34D', evCol: '#FCD34D',
                     badgeFill: '#CA2C2A', badgeTxt: '#FFFFFF', badgeBorder: 3, badgeBorderCol: '#000000', badgeShd: 4, badgeSoft: null, badgeRad: 0,
-                    badgeFam: '"Silkscreen", monospace', nameFam: '"Barlow Condensed", "Space Grotesk", sans-serif',
+                    badgeFam: '"Chakra Petch", "Space Grotesk", sans-serif', nameFam: '"Bricolage Grotesque", "Outfit", sans-serif', nameW: '800',
                     matFill: '#CA2C2A', matTxt: '#FFFFFF', matBorder: 2, matBorderCol: '#000000', matRad: 0, silCol: '#1A467C'
                 },
                 'glass': {
                     divCol: 'rgba(255,255,255,0.95)', divW: 1.5, npBg: 'rgba(255,255,255,0.88)', nameCol: '#0F294A', titleCol: '#2563EB', evCol: '#1E40AF',
                     badgeFill: '#2563EB', badgeTxt: '#FFFFFF', badgeBorder: 1.5, badgeBorderCol: 'rgba(255,255,255,0.92)', badgeShd: 0, badgeSoft: 'rgba(37,99,235,0.30)', badgeRad: 8,
-                    badgeFam: '"Space Grotesk", sans-serif', nameFam: '"Outfit", "Plus Jakarta Sans", sans-serif',
+                    badgeFam: '"Space Grotesk", sans-serif', nameFam: '"Outfit", "Plus Jakarta Sans", sans-serif', nameW: '900',
                     matFill: '#2563EB', matTxt: '#FFFFFF', matBorder: 0, matBorderCol: 'transparent', matRad: 6, silCol: '#1E40AF'
                 },
                 'dark-code': {
                     divCol: 'rgba(56,189,248,0.65)', divW: 2.5, npBg: '#0F2342', nameCol: '#F8FAFC', titleCol: '#38BDF8', evCol: '#38BDF8',
                     badgeFill: '#FCD34D', badgeTxt: '#0B192E', badgeBorder: 2.5, badgeBorderCol: '#000000', badgeShd: 4, badgeSoft: null, badgeRad: 6,
-                    badgeFam: '"Silkscreen", monospace', nameFam: '"Barlow Condensed", "Space Grotesk", sans-serif',
+                    badgeFam: '"Chakra Petch", "Space Grotesk", sans-serif', nameFam: '"Bricolage Grotesque", "Outfit", sans-serif', nameW: '800',
                     matFill: '#1A365D', matTxt: '#38BDF8', matBorder: 1.5, matBorderCol: '#38BDF8', matRad: 5, silCol: '#38BDF8'
                 },
                 'modern': {
                     divCol: 'rgba(255,255,255,0.25)', divW: 2, npBg: '#12305A', nameCol: '#FFFFFF', titleCol: '#FDD34D', evCol: '#93C5FD',
                     badgeFill: '#FDD34D', badgeTxt: '#12305A', badgeBorder: 0, badgeBorderCol: 'transparent', badgeShd: 0, badgeSoft: 'rgba(6,20,44,0.34)', badgeRad: 8,
-                    badgeFam: '"Silkscreen", monospace', nameFam: '"Barlow Condensed", "Space Grotesk", sans-serif',
+                    badgeFam: '"Chakra Petch", "Space Grotesk", sans-serif', nameFam: '"Bricolage Grotesque", "Outfit", sans-serif', nameW: '800',
                     matFill: '#FDD34D', matTxt: '#12305A', matBorder: 0, matBorderCol: 'transparent', matRad: 6, silCol: '#FDD34D'
                 }
             };
@@ -9626,8 +9627,10 @@
                 ctx.drawImage(img, ix + pad + (d - img.width * sc) / 2, iy + pad + (d - img.height * sc) / 2, img.width * sc, img.height * sc);
             };
             if (!E.isLR) {
-                ctx.font = '900 25px "Barlow Condensed", sans-serif';
-                const titleW = Math.max(ctx.measureText('HIMA INFORMATIKA').width + 18, 220);
+                const topFont = '900 21px "Outfit", "Space Grotesk", sans-serif';
+                const topTrack = 0.04 * 21;
+                ctx.font = topFont;
+                const titleW = Math.max(ctx.measureText('HIMA INFORMATIKA').width + 15 * topTrack + 22, 244);
                 const leftGrpW = slot4 * 2 + 8;
                 const topW = pillPx * 2 + leftGrpW + slot4 + 34 + titleW;
                 const pillX0 = (W - topW) / 2;
@@ -9638,8 +9641,8 @@
                 drawOrgImg(pillX0 + pillPx + slot4 + 8, topY + pillPy, slot4, kabinetImg);
                 drawOrgImg(pillX0 + topW - pillPx - slot4, topY + pillPy, slot4, lpkiaImg);
                 const titleCX4 = pillX0 + pillPx + leftGrpW + 17 + titleW / 2;
-                drawTextTrack('HIMA INFORMATIKA', titleCX4, topY + pillH / 2 - 9, '900 25px "Barlow Condensed", sans-serif', L.topText, 1.0, 'center');
-                drawTextTrack('IDE LPKIA BANDUNG', titleCX4, topY + pillH / 2 + 12, '800 12px "Plus Jakarta Sans", sans-serif', L.topSub, 2.4, 'center');
+                drawTextTrack('HIMA INFORMATIKA', titleCX4, topY + pillH / 2 - 8.5, topFont, L.topText, topTrack, 'center');
+                drawTextTrack('IDE LPKIA BANDUNG', titleCX4, topY + pillH / 2 + 11.5, '800 11.5px "Plus Jakarta Sans", sans-serif', L.topSub, 2.3, 'center');
             }
 
             // 6. Bottom Social Strip Bar
@@ -9883,33 +9886,34 @@
                 // Event tag top-right of nameplate
                 ctx.save();
                 ctx.globalAlpha = 0.85;
-                drawTextTrack(`// ${E.title}`, mX + mW - npPadX, npY + (is916 ? 20 : 17), `800 ${is916 ? 14 : 12.5}px "JetBrains Mono", monospace`, SPT.evCol, 1.0, 'right');
+                drawTextTrack(`// ${E.title}`, mX + mW - npPadX, npY + (is916 ? 19 : 16), `800 ${is916 ? 14 : 12.5}px "JetBrains Mono", monospace`, SPT.evCol, 1.0, 'right');
                 ctx.restore();
 
                 // Speaker Name & Title
-                const nBase = is916 ? 56 : (is11 ? 42 : 48);
-                const nFs = computeFitFont(E.speaker.name, nBase, 20, '900', SPT.nameFam, 0.01, mW - npPadX * 2);
-                const nFont = `900 ${nFs}px ${SPT.nameFam}`;
-                const tFs = is916 ? 21 : (is11 ? 16 : 18);
+                const nBase = is916 ? 48 : (is11 ? 36 : 42);
+                const nWeight = SPT.nameW || '800';
+                const nFs = computeFitFont(E.speaker.name, nBase, 20, nWeight, SPT.nameFam, -0.015, mW - npPadX * 2);
+                const nFont = `${nWeight} ${nFs}px ${SPT.nameFam}`;
+                const tFs = is916 ? 22 : (is11 ? 16.5 : 19);
                 const tFont = `700 ${tFs}px "Plus Jakarta Sans", "Space Grotesk", sans-serif`;
                 const tLines = wrapTextLines(E.speaker.title, tFont, mW - npPadX * 2, 2);
                 const tLineH = tFs * 1.24;
-                const npGap = is916 ? 7 : (is11 ? 4 : 5);
-                const npPadTop = is916 ? 28 : (is11 ? 20 : 24);
-                const npPadBot = is916 ? 16 : (is11 ? 12 : 14);
-                const blockH = nFs * 0.98 + npGap + tLines.length * tLineH;
+                const npGap = is916 ? 6 : (is11 ? 3 : 4);
+                const npPadTop = is916 ? 24 : (is11 ? 17 : 20);
+                const npPadBot = is916 ? 12 : (is11 ? 9 : 10);
+                const blockH = nFs * 1.02 + npGap + tLines.length * tLineH;
                 const startY = npY + npPadTop + Math.max(0, (npH - npPadTop - npPadBot - blockH) / 2);
-                drawTextTrack(E.speaker.name, mX + npPadX, startY + (nFs * 0.98) / 2, nFont, SPT.nameCol, 0.01 * nFs, 'left');
+                drawTextTrack(E.speaker.name, mX + npPadX, startY + (nFs * 1.02) / 2, nFont, SPT.nameCol, -0.015 * nFs, 'left');
                 tLines.forEach((line, idx) => {
-                    drawTextTrack(line, mX + npPadX, startY + nFs * 0.98 + npGap + tLineH * (idx + 0.5), tFont, SPT.titleCol, 0, 'left');
+                    drawTextTrack(line, mX + npPadX, startY + nFs * 1.02 + npGap + tLineH * (idx + 0.5), tFont, SPT.titleCol, 0, 'left');
                 });
 
                 // Role Badge straddling Photo/Nameplate seam
-                const rbFs = is916 ? 18 : (is11 ? 14 : 16);
-                const rbH = is916 ? 40 : (is11 ? 32 : 36);
+                const rbFs = is916 ? 17.5 : (is11 ? 13.5 : 15.5);
+                const rbH = is916 ? 39 : (is11 ? 31 : 35);
                 const rbPx = is916 ? 18 : (is11 ? 14 : 16);
                 const rbFont = `700 ${rbFs}px ${SPT.badgeFam}`;
-                const rbTrack = 0.09 * rbFs;
+                const rbTrack = 0.11 * rbFs;
                 ctx.font = rbFont;
                 const rbTxtW = ctx.measureText(E.speaker.role).width + rbTrack * Math.max(0, E.speaker.role.length - 1);
                 const rbW = rbTxtW + rbPx * 2;
@@ -10086,10 +10090,10 @@
                     drawTextTrack(`${E.title} • HIMA IF`, cx0 + fxPad + mpW + 8, kY + mpH / 2 + 0.5, '800 13.5px "Space Grotesk", sans-serif', L.cardText, 0.6, 'left');
                     ctx.restore();
 
-                    const tpFs = is916 ? 19 : (is11 ? 15 : 17);
+                    const tpFs = is916 ? 20 : (is11 ? 15.5 : 18);
                     const tpFont = `700 ${tpFs}px "Space Grotesk", "Plus Jakarta Sans", sans-serif`;
                     const tpLines = wrapTextLines(E.speaker.topic, tpFont, ftrMaxW, 2);
-                    const tpLineH = tpFs * 1.26;
+                    const tpLineH = tpFs * 1.24;
                     const tpStartY = kY + mpH + (is11 ? 6 : 8);
                     tpLines.forEach((line, idx) => {
                         drawTextTrack(line, cx0 + fxPad, tpStartY + tpLineH * (idx + 0.5), tpFont, L.cardText, 0, 'left');
@@ -11344,6 +11348,9 @@
                     document.fonts.load('italic 900 90px "Barlow Condensed"').catch(() => {});
                     document.fonts.load('700 68px "Chakra Petch"').catch(() => {});
                     document.fonts.load('italic 700 68px "Chakra Petch"').catch(() => {});
+                    document.fonts.load('800 44px "Bricolage Grotesque"').catch(() => {});
+                    document.fonts.load('900 24px "Outfit"').catch(() => {});
+                    document.fonts.load('900 48px "Outfit"').catch(() => {});
                 }
                 document.fonts.onloadingdone = () => {
                     syncAllDom();
