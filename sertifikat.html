@@ -192,6 +192,16 @@
                     </label>
                     <input id="inTopicBox" type="text" oninput="onFieldEdit()" placeholder="Judul / Topik Materi..." class="w-full px-2 py-1.5 bg-[#0F233C] border border-black text-white text-[11px] font-semibold focus:outline-none focus:border-[#38BDF8]">
                 </div>
+                <div class="bg-[#081426] border border-white/10 p-2 space-y-1.5">
+                    <label class="flex items-center justify-between gap-2 text-[10px] font-bold text-[#93C5FD] cursor-pointer select-none">
+                        <span>Strip Detail Kegiatan (Bento)</span>
+                        <input id="chkShowMeta" type="checkbox" onchange="onFieldEdit()" class="accent-[#38BDF8]">
+                    </label>
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <input id="inMetaEvent" type="text" oninput="onFieldEdit()" placeholder="Program / Kegiatan" class="w-full px-2 py-1 bg-[#0F233C] border border-black text-white text-[10.5px] font-semibold focus:outline-none focus:border-[#38BDF8]">
+                        <input id="inMetaRole" type="text" oninput="onFieldEdit()" placeholder="Peran / Predikat" class="w-full px-2 py-1 bg-[#0F233C] border border-black text-white text-[10.5px] font-bold focus:outline-none focus:border-[#38BDF8]">
+                    </div>
+                </div>
                 <div>
                     <label class="text-[9.5px] font-bold uppercase text-white/70 block mb-1">Watermark Latar (Spasi/Koma)</label>
                     <input id="inWallWords" type="text" oninput="onFieldEdit()" class="w-full px-2.5 py-1.5 bg-[#081426] border-2 border-black text-white text-[11px] font-mono uppercase focus:outline-none focus:border-[#FCD34D]">
@@ -204,7 +214,7 @@
                     <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#93C5FD]">4. Dua Tanda Tangan (TTD)</span>
                     <label class="flex items-center gap-1.5 text-[9.5px] font-bold text-[#FCD34D] cursor-pointer select-none">
                         <input id="chkVectorSig" type="checkbox" onchange="onFieldEdit()" class="accent-[#FCD34D]">
-                        <span>Simulasi TTD</span>
+                        <span>Paraf Simulasi</span>
                     </label>
                 </div>
 
@@ -265,6 +275,14 @@
 
             <!-- 6. PRINTILAN & AKSEN -->
             <div class="space-y-1.5 pt-3 border-t-2 border-white/10 pb-2">
+                <button type="button" onclick="toggleSeal()" id="btnSeal" class="btn-brutal w-full px-3 py-1.5 bg-[#15803D] text-white border-2 border-black shadow-[2px_2px_0_#000] flex items-center justify-between text-[10px] font-extrabold uppercase cursor-pointer">
+                    <span>Stempel Resmi HIMA IF</span>
+                    <span id="lblSealState" class="px-1.5 py-0.5 bg-black/30 text-[9px]">ON</span>
+                </button>
+                <button type="button" onclick="toggleQr()" id="btnQr" class="btn-brutal w-full px-3 py-1.5 bg-[#15803D] text-white border-2 border-black shadow-[2px_2px_0_#000] flex items-center justify-between text-[10px] font-extrabold uppercase cursor-pointer">
+                    <span>QR &amp; Watermark Tengah</span>
+                    <span id="lblQrState" class="px-1.5 py-0.5 bg-black/30 text-[9px]">ON</span>
+                </button>
                 <button type="button" onclick="toggleAccents()" id="btnAccents" class="btn-brutal w-full px-3 py-1.5 bg-[#15803D] text-white border-2 border-black shadow-[2px_2px_0_#000] flex items-center justify-between text-[10px] font-extrabold uppercase cursor-pointer">
                     <span>Aksen Kode (&gt;_ &lt;/&gt;)</span>
                     <span id="lblAccentsState" class="px-1.5 py-0.5 bg-black/30 text-[9px]">ON</span>
@@ -334,7 +352,7 @@ const LOGO_LPKIA_B64 = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANgAAADYCA
 
 const CERT_W = 1754;
 const CERT_H = 1240;
-const STORAGE_KEY = "hmif_sertifikat_studio_v1";
+const STORAGE_KEY = "hmif_sertifikat_studio_v2";
 
 const DEFAULT_LOGOS = [LOGO_LPKIA_B64, LOGO_HIMA_B64, LOGO_KABINET_B64];
 const logoImgs = [new Image(), new Image(), new Image()];
@@ -350,6 +368,9 @@ const PRESETS = {
         bodyText: "Atas kontribusi, dedikasi, dan ilmu yang dibagikan sebagai Pemateri dalam kegiatan Kaderisasi HIMA Informatika 2026 dengan membawakan materi:",
         showTopic: true,
         topicBox: "“Membangun Kepemimpinan Adaptif & Rekayasa Perangkat Lunak Modern”",
+        showMeta: true,
+        metaEvent: "Kaderisasi HIMA Informatika 2026",
+        metaRole: "Narasumber / Pemateri",
         wallWords: "KADERISASI HIMAIF SERTIFIKAT"
     },
     kader: {
@@ -361,6 +382,9 @@ const PRESETS = {
         bodyText: "Dinyatakan telah mengikuti dan menyelesaikan seluruh rangkaian kegiatan Kaderisasi HIMA Informatika IDE LPKIA 2026 dengan baik serta berkontribusi aktif selama pelaksanaan acara.",
         showTopic: false,
         topicBox: "“Dari Ilmu Menjadi Karya • Kaderisasi HIMA Informatika 2026”",
+        showMeta: true,
+        metaEvent: "Kaderisasi HIMA Informatika 2026",
+        metaRole: "Lulus • Kader Aktif",
         wallWords: "KADERISASI HIMAIF PESERTA"
     }
 };
@@ -370,7 +394,7 @@ function createDefaultState() {
         preset: "pemateri",
         theme: "dark-code",
         orgTitle: "HIMA INFORMATIKA — IDE LPKIA",
-        orgSub: "KABINET AKSARA NIRMANA • KADERISASI 2026",
+        orgSub: "KABINET AKSARA NIRMANA • IDE LPKIA BANDUNG",
         igHandle: "hmif_LPKIA",
         website: "GO.HMIF-LPKIA.MY.ID",
         cityDate: "BANDUNG, 04 DESEMBER 2026",
@@ -382,8 +406,13 @@ function createDefaultState() {
         bodyText: PRESETS.pemateri.bodyText,
         showTopic: PRESETS.pemateri.showTopic,
         topicBox: PRESETS.pemateri.topicBox,
+        showMeta: PRESETS.pemateri.showMeta,
+        metaEvent: PRESETS.pemateri.metaEvent,
+        metaRole: PRESETS.pemateri.metaRole,
         wallWords: PRESETS.pemateri.wallWords,
-        showVectorSig: true,
+        showVectorSig: false,
+        showSeal: true,
+        showQr: true,
         showAccents: true,
         sig1Role: "Ketua HIMA Informatika",
         sig1Name: "MUHAMMAD FAJAR SIDIQ",
@@ -403,105 +432,162 @@ const CERT_THEMES = {
     "dark-code": {
         bgMode: "dots",
         bg: "#0B192E",
-        bgDots: "rgba(56, 189, 248, 0.20)",
-        wallCol: "rgba(56, 189, 248, 0.055)",
-        codeA: "rgba(56, 189, 248, 0.34)",
-        codeB: "rgba(252, 211, 77, 0.44)",
-        backCardFill: "#0E2240",
-        backCardBorder: "rgba(56, 189, 248, 0.45)",
-        backCardBW: 2.5,
-        cardFill: "#0D203B",
-        innerFill: "#09172C",
-        innerGrid: "rgba(56, 189, 248, 0.075)",
+        bgDots: "rgba(56, 189, 248, 0.22)",
+        wallCol: "rgba(56, 189, 248, 0.065)",
+        codeA: "rgba(56, 189, 248, 0.42)",
+        codeB: "rgba(252, 211, 77, 0.52)",
+        pillBg: "#FFFFFF",
+        pillBorder: "#38BDF8",
+        pillBW: 2.5,
+        pillRad: 10,
+        pillShadowCol: "#000000",
+        pillShadowOff: 5,
+        pillTitle: "#0B192E",
+        pillSub: "#0284C7",
+        pillDiv: "#CBD5E1",
+        stack2Bg: "#16488E",
+        stack2Border: "#38BDF8",
+        stack2BW: 2.5,
+        stack1Bg: "#0F2544",
+        stack1Border: "#38BDF8",
+        stack1BW: 3,
+        cardShadowCol: "#000000",
+        hardShadowOff: 12,
+        cardBg: "#FAFBFD",
         cardBorder: "#38BDF8",
         cardBW: 3.5,
-        cardRad: 18,
-        cardShadow: "rgba(0, 0, 0, 0.72)",
+        cardRad: 14,
         hdrBg: "#0F2544",
-        hdrBorder: "rgba(56, 189, 248, 0.35)",
-        logoPillBg: "#FFFFFF",
-        logoPillBorder: "#38BDF8",
-        logoPillBW: 2,
-        orgTitleCol: "#FFFFFF",
-        orgSubCol: "#93C5FD",
-        noPillBg: "#09172C",
-        noPillBorder: "rgba(56, 189, 248, 0.50)",
-        noPillText: "#7DD3FC",
+        hdrBorder: "#38BDF8",
+        hdrText: "#7DD3FC",
         winDots: ["#EF4444", "#FCD34D", "#38BDF8"],
-        badgeFill: "#CA2C2A",
-        badgeText: "#FFFFFF",
-        badgeBorder: "#FFFFFF",
-        badgeBW: 1.5,
-        badgeRad: 8,
-        headWord1: "#FFFFFF",
-        headWord2: "#FCD34D",
-        leadCol: "#CBD5E1",
-        recipientCol: "#FCD34D",
-        recLineCol: "rgba(56, 189, 248, 0.35)",
-        bodyCol: "#E2E8F0",
-        topicBg: "rgba(18, 51, 96, 0.85)",
+        wdSq: false,
+        noPillBg: "#081426",
+        noPillBorder: "#38BDF8",
+        noPillText: "#FCD34D",
+        paperBg: "#FAFBFD",
+        paperGrid: "rgba(2, 132, 199, 0.055)",
+        innerRule: "#CBD5E1",
+        cornerCol: "#0284C7",
+        tagMuted: "#475569",
+        badgeSkew: -2,
+        badgeFill: "#0B192E",
+        badgeText: "#FCD34D",
+        badgeBorder: "#38BDF8",
+        badgeBW: 2.5,
+        badgeShd: "#0284C7",
+        badgeRad: 6,
+        headWord1: "#0B192E",
+        headWord2: "#0284C7",
+        accentBar1: "#0284C7",
+        accentBar2: "#FCD34D",
+        leadCol: "#475569",
+        plateBg: "#F0F9FF",
+        plateBorder: "#BAE6FD",
+        plateBottom: "#0284C7",
+        recipientCol: "#0B1F40",
+        bodyCol: "#1E293B",
+        topicBg: "#F0F9FF",
         topicBorder: "#38BDF8",
-        topicText: "#7DD3FC",
+        topicAccent: "#0284C7",
+        topicTagBg: "#0B192E",
+        topicTagText: "#38BDF8",
+        topicText: "#0B1F40",
         topicRad: 10,
-        sigRoleCol: "#CBD5E1",
-        sigLineCol: "#64748B",
-        sigNameCol: "#FFFFFF",
-        sigNimCol: "#94A3B8",
-        sigVec1: "#F8FAFC",
-        sigVec2: "#FCD34D",
+        metaBg: "#F8FAFC",
+        metaBorder: "#CBD5E1",
+        metaLabel: "#0284C7",
+        metaVal: "#0B1F40",
+        sealInk: "#0369A1",
+        qrInk: "#0B192E",
+        qrBorder: "#CBD5E1",
+        sigRoleCol: "#475569",
+        sigLineCol: "#334155",
+        sigNameCol: "#0B192E",
+        sigNimCol: "#0284C7",
+        sigVec1: "#0B1F40",
+        sigVec2: "#0369A1",
         ftrBg: "#071120",
         ftrBorder: "#38BDF8",
-        ftrText: "#E2E8F0",
+        ftrText: "#F8FAFC",
         ftrIcon: "#38BDF8"
     },
     "neubrutalism": {
         bgMode: "dots",
         bg: "#16488E",
         bgDots: "rgba(255, 255, 255, 0.16)",
-        wallCol: "rgba(255, 255, 255, 0.065)",
-        codeA: "rgba(255, 255, 255, 0.32)",
-        codeB: "rgba(252, 211, 77, 0.65)",
-        backCardFill: "#FCD34D",
-        backCardBorder: "#000000",
-        backCardBW: 4,
-        cardFill: "#FFFFFF",
-        innerFill: "#F8FBFF",
-        innerGrid: "rgba(22, 72, 142, 0.075)",
+        wallCol: "rgba(255, 255, 255, 0.075)",
+        codeA: "rgba(255, 255, 255, 0.36)",
+        codeB: "rgba(252, 211, 77, 0.72)",
+        pillBg: "#FFFFFF",
+        pillBorder: "#000000",
+        pillBW: 3.5,
+        pillRad: 6,
+        pillShadowCol: "#000000",
+        pillShadowOff: 6,
+        pillTitle: "#12305A",
+        pillSub: "#CA2C2A",
+        pillDiv: "#000000",
+        stack2Bg: "#DBEAFE",
+        stack2Border: "#000000",
+        stack2BW: 4,
+        stack1Bg: "#FCD34D",
+        stack1Border: "#000000",
+        stack1BW: 4,
+        cardShadowCol: "#000000",
+        hardShadowOff: 12,
+        cardBg: "#FFFFFF",
         cardBorder: "#000000",
         cardBW: 4.5,
         cardRad: 10,
-        cardShadow: "#000000",
-        hardShadowOff: 12,
         hdrBg: "#1A467C",
         hdrBorder: "#000000",
-        logoPillBg: "#FFFFFF",
-        logoPillBorder: "#000000",
-        logoPillBW: 2.5,
-        orgTitleCol: "#FFFFFF",
-        orgSubCol: "#FCD34D",
+        hdrText: "#FFFFFF",
+        winDots: ["#CA2C2A", "#FCD34D", "#FFFFFF"],
+        wdSq: true,
         noPillBg: "#FFFFFF",
         noPillBorder: "#000000",
         noPillText: "#0F172A",
-        winDots: ["#CA2C2A", "#FCD34D", "#FFFFFF"],
-        badgeFill: "#1A467C",
-        badgeText: "#FFFFFF",
+        paperBg: "#FFFFFF",
+        paperGrid: "rgba(26, 70, 124, 0.065)",
+        innerRule: "#94A3B8",
+        cornerCol: "#000000",
+        tagMuted: "#334155",
+        badgeSkew: -2.5,
+        badgeFill: "#FCD34D",
+        badgeText: "#000000",
         badgeBorder: "#000000",
         badgeBW: 3,
+        badgeShd: "#000000",
         badgeRad: 0,
         headWord1: "#0B1F40",
         headWord2: "#CA2C2A",
+        accentBar1: "#CA2C2A",
+        accentBar2: "#FCD34D",
         leadCol: "#334155",
-        recipientCol: "#16488E",
-        recLineCol: "#000000",
-        bodyCol: "#1E293B",
+        plateBg: "#FEF9C3",
+        plateBorder: "#000000",
+        plateBottom: "#CA2C2A",
+        recipientCol: "#0B1F40",
+        bodyCol: "#0F172A",
         topicBg: "#FEF9C3",
         topicBorder: "#000000",
+        topicAccent: "#CA2C2A",
+        topicTagBg: "#000000",
+        topicTagText: "#FCD34D",
         topicText: "#0B1F40",
-        topicRad: 0,
-        sigRoleCol: "#475569",
+        topicRad: 4,
+        metaBg: "#F8FAFC",
+        metaBorder: "#000000",
+        metaLabel: "#CA2C2A",
+        metaVal: "#0B1F40",
+        sealInk: "#CA2C2A",
+        qrInk: "#000000",
+        qrBorder: "#000000",
+        sigRoleCol: "#334155",
         sigLineCol: "#000000",
         sigNameCol: "#0B1F40",
-        sigNimCol: "#475569",
+        sigNimCol: "#16488E",
         sigVec1: "#0B1F40",
         sigVec2: "#CA2C2A",
         ftrBg: "#0B1F40",
@@ -513,52 +599,81 @@ const CERT_THEMES = {
         bgMode: "grad",
         stops: [[0, "#0D356F"], [0.48, "#1B5AA6"], [1, "#2E80D1"]],
         wallCol: "rgba(255, 255, 255, 0.06)",
-        codeA: "rgba(219, 234, 254, 0.34)",
+        codeA: "rgba(219, 234, 254, 0.36)",
         codeB: "rgba(253, 224, 71, 0.45)",
-        backCardFill: "rgba(219, 234, 254, 0.32)",
-        backCardBorder: "rgba(255, 255, 255, 0.72)",
-        backCardBW: 2,
-        cardFill: "rgba(255, 255, 255, 0.93)",
-        innerFill: "rgba(241, 247, 255, 0.78)",
-        innerGrid: "rgba(37, 99, 235, 0.065)",
+        pillBg: "rgba(255, 255, 255, 0.94)",
+        pillBorder: "#FFFFFF",
+        pillBW: 2,
+        pillRad: 14,
+        pillShadowCol: "rgba(8, 25, 58, 0.28)",
+        pillShadowOff: 0,
+        pillTitle: "#12305A",
+        pillSub: "#2563EB",
+        pillDiv: "#BFDBFE",
+        stack2Bg: "rgba(191, 219, 254, 0.34)",
+        stack2Border: "rgba(255, 255, 255, 0.70)",
+        stack2BW: 1.8,
+        stack1Bg: "rgba(226, 240, 255, 0.48)",
+        stack1Border: "rgba(255, 255, 255, 0.80)",
+        stack1BW: 1.8,
+        cardShadowCol: "rgba(8, 25, 58, 0.36)",
+        hardShadowOff: 0,
+        cardBg: "rgba(255, 255, 255, 0.96)",
         cardBorder: "#FFFFFF",
         cardBW: 2.5,
-        cardRad: 22,
-        cardShadow: "rgba(8, 25, 58, 0.42)",
-        hdrBg: "rgba(255, 255, 255, 0.96)",
-        hdrBorder: "rgba(191, 219, 254, 0.95)",
-        logoPillBg: "#FFFFFF",
-        logoPillBorder: "#BFDBFE",
-        logoPillBW: 1.5,
-        orgTitleCol: "#12305A",
-        orgSubCol: "#2563EB",
-        noPillBg: "#EFF6FF",
+        cardRad: 20,
+        hdrBg: "#EFF6FF",
+        hdrBorder: "#BFDBFE",
+        hdrText: "#1E40AF",
+        winDots: ["#EF4444", "#F59E0B", "#3B82F6"],
+        wdSq: false,
+        noPillBg: "#FFFFFF",
         noPillBorder: "#93C5FD",
         noPillText: "#1E40AF",
-        winDots: ["#EF4444", "#F59E0B", "#3B82F6"],
+        paperBg: "#FFFFFF",
+        paperGrid: "rgba(37, 99, 235, 0.045)",
+        innerRule: "#BFDBFE",
+        cornerCol: "#2563EB",
+        tagMuted: "#475569",
+        badgeSkew: 0,
         badgeFill: "#2563EB",
         badgeText: "#FFFFFF",
-        badgeBorder: "#FFFFFF",
+        badgeBorder: "#93C5FD",
         badgeBW: 1.5,
+        badgeShd: "",
         badgeRad: 10,
         headWord1: "#0F294A",
         headWord2: "#2563EB",
+        accentBar1: "#2563EB",
+        accentBar2: "#F59E0B",
         leadCol: "#475569",
-        recipientCol: "#DC2626",
-        recLineCol: "#93C5FD",
+        plateBg: "#EFF6FF",
+        plateBorder: "#BFDBFE",
+        plateBottom: "#2563EB",
+        recipientCol: "#0F294A",
         bodyCol: "#1E293B",
         topicBg: "#EFF6FF",
-        topicBorder: "#3B82F6",
-        topicText: "#1E40AF",
+        topicBorder: "#93C5FD",
+        topicAccent: "#2563EB",
+        topicTagBg: "#2563EB",
+        topicTagText: "#FFFFFF",
+        topicText: "#0F294A",
         topicRad: 12,
+        metaBg: "#F8FAFC",
+        metaBorder: "#BFDBFE",
+        metaLabel: "#2563EB",
+        metaVal: "#0F294A",
+        sealInk: "#1D4ED8",
+        qrInk: "#0F294A",
+        qrBorder: "#BFDBFE",
         sigRoleCol: "#475569",
-        sigLineCol: "#94A3B8",
+        sigLineCol: "#64748B",
         sigNameCol: "#0F294A",
         sigNimCol: "#2563EB",
         sigVec1: "#0F294A",
         sigVec2: "#2563EB",
         ftrBg: "#0F294A",
-        ftrBorder: "rgba(255, 255, 255, 0.30)",
+        ftrBorder: "rgba(255, 255, 255, 0.35)",
         ftrText: "#FFFFFF",
         ftrIcon: "#93C5FD"
     },
@@ -566,48 +681,77 @@ const CERT_THEMES = {
         bgMode: "radial",
         stops: [[0, "#2E7BD1"], [0.46, "#16488E"], [1, "#0D2D5E"]],
         wallCol: "rgba(255, 255, 255, 0.055)",
-        codeA: "rgba(255, 255, 255, 0.28)",
+        codeA: "rgba(255, 255, 255, 0.30)",
         codeB: "rgba(253, 211, 77, 0.55)",
-        backCardFill: "#BFDBFE",
-        backCardBorder: "transparent",
-        backCardBW: 0,
-        cardFill: "#FFFFFF",
-        innerFill: "#F8FAFC",
-        innerGrid: "rgba(18, 48, 90, 0.055)",
+        pillBg: "#FFFFFF",
+        pillBorder: "#E2E8F0",
+        pillBW: 1.5,
+        pillRad: 14,
+        pillShadowCol: "rgba(6, 20, 44, 0.28)",
+        pillShadowOff: 0,
+        pillTitle: "#12305A",
+        pillSub: "#CA2C2A",
+        pillDiv: "#CBD5E1",
+        stack2Bg: "rgba(191, 219, 254, 0.36)",
+        stack2Border: "rgba(255, 255, 255, 0.45)",
+        stack2BW: 1.5,
+        stack1Bg: "#DBEAFE",
+        stack1Border: "#93C5FD",
+        stack1BW: 1.5,
+        cardShadowCol: "rgba(6, 20, 44, 0.38)",
+        hardShadowOff: 0,
+        cardBg: "#FFFFFF",
         cardBorder: "#E2E8F0",
         cardBW: 2,
-        cardRad: 20,
-        cardShadow: "rgba(6, 20, 44, 0.45)",
+        cardRad: 18,
         hdrBg: "#12305A",
         hdrBorder: "#0A2044",
-        logoPillBg: "#FFFFFF",
-        logoPillBorder: "#FDD34D",
-        logoPillBW: 1.5,
-        orgTitleCol: "#FFFFFF",
-        orgSubCol: "#FDD34D",
-        noPillBg: "#0A2044",
-        noPillBorder: "rgba(253, 211, 77, 0.55)",
-        noPillText: "#FDD34D",
+        hdrText: "#FCD34D",
         winDots: ["#CA2C2A", "#FDD34D", "#FFFFFF"],
-        badgeFill: "#FDD34D",
-        badgeText: "#12305A",
-        badgeBorder: "transparent",
-        badgeBW: 0,
-        badgeRad: 10,
+        wdSq: false,
+        noPillBg: "#0A2044",
+        noPillBorder: "rgba(253, 211, 77, 0.65)",
+        noPillText: "#FDD34D",
+        paperBg: "#FFFFFF",
+        paperGrid: "rgba(18, 48, 90, 0.045)",
+        innerRule: "#CBD5E1",
+        cornerCol: "#D97706",
+        tagMuted: "#475569",
+        badgeSkew: 0,
+        badgeFill: "#12305A",
+        badgeText: "#FCD34D",
+        badgeBorder: "#FCD34D",
+        badgeBW: 1.5,
+        badgeShd: "",
+        badgeRad: 8,
         headWord1: "#12305A",
         headWord2: "#CA2C2A",
+        accentBar1: "#CA2C2A",
+        accentBar2: "#D97706",
         leadCol: "#475569",
-        recipientCol: "#16488E",
-        recLineCol: "#CBD5E1",
+        plateBg: "#F8FAFC",
+        plateBorder: "#CBD5E1",
+        plateBottom: "#D97706",
+        recipientCol: "#12305A",
         bodyCol: "#1E293B",
-        topicBg: "#EFF6FF",
-        topicBorder: "#16488E",
+        topicBg: "#F8FAFC",
+        topicBorder: "#CBD5E1",
+        topicAccent: "#D97706",
+        topicTagBg: "#12305A",
+        topicTagText: "#FCD34D",
         topicText: "#12305A",
         topicRad: 10,
+        metaBg: "#F8FAFC",
+        metaBorder: "#CBD5E1",
+        metaLabel: "#D97706",
+        metaVal: "#12305A",
+        sealInk: "#12305A",
+        qrInk: "#12305A",
+        qrBorder: "#CBD5E1",
         sigRoleCol: "#475569",
-        sigLineCol: "#94A3B8",
+        sigLineCol: "#64748B",
         sigNameCol: "#12305A",
-        sigNimCol: "#2A82C6",
+        sigNimCol: "#16488E",
         sigVec1: "#12305A",
         sigVec2: "#CA2C2A",
         ftrBg: "#0A2044",
@@ -692,36 +836,233 @@ function splitHeadlineTwoTone(headline) {
     return [parts.slice(0, -1).join(" "), parts[parts.length - 1]];
 }
 
+function svgBaseline(cy, fs) {
+    return Math.round(cy + fs * 0.34);
+}
+
+function hashCodeShort(str) {
+    let h = 2166136261;
+    const s = String(str || "HMIF-2026");
+    for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+    }
+    return "HMIF-" + ((h >>> 0).toString(36).toUpperCase().padStart(6, "0")).slice(0, 6);
+}
+
+function generateQrMatrix(seedText) {
+    const N = 21;
+    const grid = Array.from({ length: N }, () => Array(N).fill(false));
+    const fixed = Array.from({ length: N }, () => Array(N).fill(false));
+    const stampFinder = (r0, c0) => {
+        for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+                const r = r0 + dr, c = c0 + dc;
+                if (r < 0 || c < 0 || r >= N || c >= N) continue;
+                fixed[r][c] = true;
+                if (dr === -1 || dr === 7 || dc === -1 || dc === 7) {
+                    grid[r][c] = false;
+                } else {
+                    const edge = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+                    const core = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+                    grid[r][c] = edge || core;
+                }
+            }
+        }
+    };
+    stampFinder(0, 0);
+    stampFinder(0, N - 7);
+    stampFinder(N - 7, 0);
+    for (let i = 8; i < N - 8; i++) {
+        fixed[6][i] = fixed[i][6] = true;
+        grid[6][i] = grid[i][6] = (i % 2 === 0);
+    }
+    fixed[N - 8][8] = true;
+    grid[N - 8][8] = true;
+
+    let h = 0x811c9dc5;
+    const s = String(seedText || "HIMA-IF-LPKIA");
+    for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 0x01000193);
+    }
+    let x = (h >>> 0) || 0x12345678;
+    for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+            if (fixed[r][c]) continue;
+            x ^= x << 13; x ^= x >>> 17; x ^= x << 5;
+            grid[r][c] = ((x >>> 0) & 7) < 4;
+        }
+    }
+    return grid;
+}
+
 function getLayoutMetrics() {
-    const outerX = 56, outerY = 44, outerW = CERT_W - 112, outerH = CERT_H - 122;
-    const hdrH = 92;
-    const bodyX = outerX + 26, bodyY = outerY + hdrH + 22, bodyW = outerW - 52, bodyH = outerH - hdrH - 44;
-    const ftrH = 58, ftrY = CERT_H - ftrH;
+    const outerX = 94, outerY = 120, outerW = CERT_W - 188, outerH = 1034;
+    const hdrH = 56;
+    const bodyX = outerX + 28, bodyY = outerY + hdrH + 20, bodyW = outerW - 56, bodyH = outerH - hdrH - 42;
+    const ftrH = 56, ftrY = CERT_H - ftrH;
     return { outerX, outerY, outerW, outerH, hdrH, bodyX, bodyY, bodyW, bodyH, ftrH, ftrY };
 }
 
-function computeBodyPositions(M, hasTopic) {
+function computeCertificateScene() {
+    const T = CERT_THEMES[state.theme] || CERT_THEMES["dark-code"];
+    const M = getLayoutMetrics();
+    const ctx = getMeasureCtx();
     const cx = CERT_W / 2;
-    const badgeY = M.bodyY + (hasTopic ? 26 : 40);
+
+    // Top Floating Org Pill
+    const orgTitle = String(state.orgTitle || "").trim().toUpperCase();
+    const orgSub = String(state.orgSub || "").trim().toUpperCase();
+    ctx.font = '900 22px "Outfit", "Space Grotesk", sans-serif';
+    const titleW = ctx.measureText(orgTitle).width + Math.max(0, orgTitle.length - 1) * 0.7;
+    ctx.font = '700 12px "JetBrains Mono", monospace';
+    const subW = ctx.measureText(orgSub).width + Math.max(0, orgSub.length - 1) * 1.4;
+    const logoSz = 42, logoGap = 10, logosW = logoSz * 3 + logoGap * 2;
+    const pillW = Math.min(1120, Math.max(600, Math.round(24 + logosW + 18 + 2 + 18 + Math.max(titleW * 1.08, subW * 1.08) + 46)));
+    const pillH = 72;
+    const pillX = cx - pillW / 2;
+    const pillY = 22;
+
+    // Header bar items inside main card
+    const fileLabel = `sertifikat_${state.preset === "kader" ? "kader" : "pemateri"}.tsx`;
+    const noText = String(state.certNo || "").trim().toUpperCase();
+    ctx.font = '700 14.5px "JetBrains Mono", monospace';
+    const noW = Math.min(540, Math.max(260, Math.round(ctx.measureText(noText).width + 36)));
+    const noH = 34;
+    const noX = M.outerX + M.outerW - 22 - noW;
+    const noY = M.outerY + (M.hdrH - noH) / 2;
+
+    // Badge
+    const badgeStr = String(state.badge || "SERTIFIKAT").trim().toUpperCase();
+    const badgeFs = 16;
+    ctx.font = `700 ${badgeFs}px "Chakra Petch", sans-serif`;
+    const badgeW = Math.round(ctx.measureText(badgeStr).width + 48 + Math.max(0, badgeStr.length - 1) * 2.4);
     const badgeH = 38;
-    const headY = badgeY + (hasTopic ? 112 : 120);
-    const leadY = headY + (hasTopic ? 52 : 60);
-    const recY = leadY + (hasTopic ? 54 : 62);
-    const recLineY = recY + 34;
-    const bodyStartY = recLineY + (hasTopic ? 34 : 44);
-    const topicY = bodyStartY + 80;
-    const sigBaseY = M.bodyY + M.bodyH - 22;
-    const sigLineY = sigBaseY - 64;
-    const sigRoleY = sigLineY - 94;
-    return { cx, badgeY, badgeH, headY, leadY, recY, recLineY, bodyStartY, topicY, sigBaseY, sigLineY, sigRoleY };
+    const badgeCy = M.bodyY + 60;
+    const badgeY = badgeCy - badgeH / 2;
+
+    // Two-Tone Headline
+    const [hw1, hw2] = splitHeadlineTwoTone(state.headline);
+    const hTrack = 1.2;
+    const hFs = computeFitFont(hw1 + (hw2 ? " " + hw2 : ""), 62, 34, "900", '"Outfit", "Space Grotesk", sans-serif', 0.02, 1120);
+    ctx.font = `900 ${hFs}px "Outfit", "Space Grotesk", sans-serif`;
+    const w1 = ctx.measureText(hw1).width + Math.max(0, hw1.length - 1) * hTrack;
+    const w2 = hw2 ? (ctx.measureText(hw2).width + Math.max(0, hw2.length - 1) * hTrack) : 0;
+    const wordGap = hw2 ? Math.round(hFs * 0.28) : 0;
+    const totHW = w1 + wordGap + w2;
+    const hStartX = cx - totHW / 2;
+    const hw2X = hStartX + w1 + wordGap;
+    const headCy = 328;
+    const accentBarY = 368;
+
+    // Lead + Recipient Nameplate
+    const leadCy = 414;
+    const recStr = String(state.recipient || "").trim().toUpperCase();
+    const recFs = computeFitFont(recStr, 52, 26, "800", '"Bricolage Grotesque", "Outfit", sans-serif', -0.015, 1180);
+    ctx.font = `800 ${recFs}px "Bricolage Grotesque", "Outfit", sans-serif`;
+    const recWMeasured = ctx.measureText(recStr).width;
+    const plateW = Math.min(1240, Math.max(720, Math.round(recWMeasured + 110)));
+    const plateH = 76;
+    const plateX = cx - plateW / 2;
+    const plateY = 436;
+    const recCy = plateY + plateH / 2 + 1;
+
+    // Body description
+    const bodyStartCy = 554;
+    const bodyFs = 20;
+    const bodyLH = 30;
+    const bodyLines = wrapTextLines(state.bodyText, `600 ${bodyFs}px "Plus Jakarta Sans", sans-serif`, 1060, 3);
+    const bodyBottom = bodyStartCy + Math.max(0, bodyLines.length - 1) * bodyLH + 18;
+
+    // Center Highlight Card (Topic + Meta Bento Strip)
+    const hasTopic = Boolean(state.showTopic && String(state.topicBox || "").trim());
+    const hasMeta = Boolean(state.showMeta);
+    const tpStr = String(state.topicBox || "").trim();
+    const tpFs = hasTopic ? computeFitFont(tpStr, 21.5, 14, "700", '"Space Grotesk", "Plus Jakarta Sans", sans-serif', 0, 1020) : 21;
+
+    let topicRect = null;
+    let metaRect = null;
+    const cardMidW = 1140;
+    const cardMidX = cx - cardMidW / 2;
+    let curY = Math.max(632, bodyBottom + 22);
+
+    if (hasTopic && hasMeta) {
+        topicRect = { x: cardMidX, y: curY, w: cardMidW, h: 78, fs: tpFs, text: tpStr };
+        metaRect = { x: cardMidX, y: curY + 90, w: cardMidW, h: 66 };
+    } else if (hasTopic) {
+        topicRect = { x: cardMidX, y: curY + 12, w: cardMidW, h: 88, fs: tpFs, text: tpStr };
+    } else if (hasMeta) {
+        metaRect = { x: cardMidX, y: curY + 8, w: cardMidW, h: 106 };
+    }
+
+    const metaCells = [
+        { label: "PROGRAM KEGIATAN", value: String(state.metaEvent || state.orgSub || "KADERISASI HIMA INFORMATIKA").trim() },
+        { label: state.preset === "pemateri" ? "PERAN / KONTRIBUSI" : "STATUS / PREDIKAT", value: String(state.metaRole || (state.preset === "pemateri" ? "Narasumber / Pemateri" : "Lulus • Kader Aktif")).trim() },
+        { label: "TANGGAL & TEMPAT", value: String(state.cityDate || "BANDUNG, 04 DESEMBER 2026").trim() }
+    ];
+
+    // Verification QR & Short ID
+    const shortHash = hashCodeShort(`${noText}|${recStr}`);
+    const qrMatrix = state.showQr ? generateQrMatrix(`${noText}|${recStr}|${state.cityDate}`) : null;
+    const qrBox = { x: M.bodyX + M.bodyW - 134, y: M.bodyY + 26, w: 104, h: 118, gridSize: 84 };
+
+    // Bottom Sign-off & Official Circular Seal
+    const sig1X = 396;
+    const sig2X = CERT_W - 396;
+    const sigRoleCy = 858;
+    const sigLineY = 994;
+    const sigNameCy = 1026;
+    const sigNimCy = 1052;
+    const seal = { cx, cy: 950, r: 70, hash: shortHash };
+
+    return {
+        T, M, cx,
+        orgTitle, orgSub, logoSz, logoGap, pillW, pillH, pillX, pillY,
+        fileLabel, noText, noW, noH, noX, noY,
+        badgeStr, badgeFs, badgeW, badgeH, badgeCy, badgeY,
+        hw1, hw2, hFs, hTrack, w1, w2, wordGap, hStartX, hw2X, headCy, accentBarY,
+        leadCy, recStr, recFs, plateW, plateH, plateX, plateY, recCy,
+        bodyStartCy, bodyFs, bodyLH, bodyLines,
+        hasTopic, hasMeta, topicRect, metaRect, metaCells,
+        shortHash, qrMatrix, qrBox,
+        sig1X, sig2X, sigRoleCy, sigLineY, sigNameCy, sigNimCy, seal
+    };
+}
+
+function buildSealSvg(S) {
+    const { cx, cy, r, hash } = S.seal;
+    const ink = S.T.sealInk;
+    const topStr = "* HIMA INFORMATIKA *";
+    const botStr = "IDE LPKIA BANDUNG";
+    const trackR = r - 16.5; // midpoint between inner ring (r-27=43) and dashed ring (r-6=64)
+    const topChars = Array.from(topStr).map((ch, i) => {
+        const deg = (i - (topStr.length - 1) / 2) * 8.6;
+        return `<text x="0" y="${-trackR}" text-anchor="middle" dominant-baseline="central" fill="${ink}" font-family="'Chakra Petch', sans-serif" font-weight="700" font-size="9" transform="rotate(${deg})">${escapeXml(ch)}</text>`;
+    }).join("");
+    const botChars = Array.from(botStr).map((ch, i) => {
+        const deg = ((botStr.length - 1) / 2 - i) * 8.8;
+        return `<text x="0" y="${trackR}" text-anchor="middle" dominant-baseline="central" fill="${ink}" font-family="'Chakra Petch', sans-serif" font-weight="700" font-size="8.8" transform="rotate(${deg})">${escapeXml(ch)}</text>`;
+    }).join("");
+    return `
+        <g transform="translate(${cx}, ${cy}) rotate(-8)" opacity="0.88">
+            <circle cx="0" cy="0" r="${r}" fill="none" stroke="${ink}" stroke-width="3.2"/>
+            <circle cx="0" cy="0" r="${r - 6}" fill="none" stroke="${ink}" stroke-width="1.4" stroke-dasharray="4 3.5"/>
+            <circle cx="0" cy="0" r="${r - 27}" fill="none" stroke="${ink}" stroke-width="1.8"/>
+            ${topChars}
+            ${botChars}
+            <line x1="-26" y1="-14" x2="26" y2="-14" stroke="${ink}" stroke-width="1.4"/>
+            <text x="0" y="-1" text-anchor="middle" dominant-baseline="central" fill="${ink}" font-family="'Outfit', sans-serif" font-weight="900" font-size="18.5" letter-spacing="1.2">HMIF</text>
+            <line x1="-26" y1="12" x2="26" y2="12" stroke="${ink}" stroke-width="1.4"/>
+            <text x="0" y="21.5" text-anchor="middle" dominant-baseline="central" fill="${ink}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="7.4" letter-spacing="0.2">VERIFIED 2026</text>
+        </g>
+        <text x="${cx}" y="${svgBaseline(S.sigNimCy, 11)}" text-anchor="middle" fill="${S.T.tagMuted}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="11" letter-spacing="1.1">DIGITAL SEAL • ${escapeXml(hash)}</text>
+    `;
 }
 
 function buildCertificateSvg() {
-    const T = CERT_THEMES[state.theme] || CERT_THEMES["dark-code"];
-    const M = getLayoutMetrics();
-    const P = computeBodyPositions(M, state.showTopic);
-    const ctx = getMeasureCtx();
-    const [hw1, hw2] = splitHeadlineTwoTone(state.headline);
+    const S = computeCertificateScene();
+    const { T, M } = S;
     const wallLines = buildWallLines(state.wallWords);
 
     let bgSvg = "";
@@ -734,115 +1075,171 @@ function buildCertificateSvg() {
     }
 
     const wallSvg = wallLines.map((line, i) =>
-        `<text x="-30" y="${80 + i * 165}" fill="${T.wallCol}" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="168" letter-spacing="-6">${escapeXml(line)}</text>`
+        `<text x="-30" y="${84 + i * 165}" fill="${T.wallCol}" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="168" letter-spacing="-6">${escapeXml(line)}</text>`
     ).join("");
 
     const accentsSvg = state.showAccents ? `
-        <text x="26" y="310" fill="${T.codeA}" font-family="'JetBrains Mono', monospace" font-weight="800" font-size="30" transform="rotate(-12 26 310)">&gt;_</text>
-        <text x="${CERT_W - 44}" y="220" fill="${T.codeB}" font-family="'JetBrains Mono', monospace" font-weight="800" font-size="28" transform="rotate(10 ${CERT_W - 44} 220)">&lt;/&gt;</text>
-        <text x="24" y="${CERT_H - 120}" fill="${T.codeB}" font-family="'JetBrains Mono', monospace" font-weight="800" font-size="32" transform="rotate(8 24 ${CERT_H - 120})">{ }</text>
-        <text x="${CERT_W - 58}" y="${CERT_H - 110}" fill="${T.codeA}" font-family="'JetBrains Mono', monospace" font-weight="800" font-size="28" transform="rotate(-10 ${CERT_W - 58} ${CERT_H - 110})">01;</text>
+        <text x="20" y="320" fill="${T.codeA}" font-family="'JetBrains Mono', monospace" font-weight="800" font-size="28" transform="rotate(-12 20 320)">&gt;_</text>
+        <text x="${CERT_W - 62}" y="220" fill="${T.codeB}" font-family="'JetBrains Mono', monospace" font-weight="800" font-size="26" transform="rotate(10 ${CERT_W - 62} 220)">&lt;/&gt;</text>
+        <text x="18" y="${CERT_H - 120}" fill="${T.codeB}" font-family="'JetBrains Mono', monospace" font-weight="800" font-size="30" transform="rotate(8 18 ${CERT_H - 120})">{ }</text>
+        <text x="${CERT_W - 66}" y="${CERT_H - 115}" fill="${T.codeA}" font-family="'JetBrains Mono', monospace" font-weight="800" font-size="26" transform="rotate(-10 ${CERT_W - 66} ${CERT_H - 115})">01;</text>
     ` : "";
 
-    // Top logo capsule inside card header
-    const logoSize = 46;
-    const capPadX = 12;
-    const capGap = 10;
-    const capW = capPadX * 2 + logoSize * 3 + capGap * 2;
-    const capH = 58;
-    const capX = M.outerX + 26;
-    const capY = M.outerY + (M.hdrH - capH) / 2;
-    const logosSvg = [0, 1, 2].map((i) => {
-        const lx = capX + capPadX + i * (logoSize + capGap);
-        const ly = capY + (capH - logoSize) / 2;
-        return `<image href="${state.logos[i] || DEFAULT_LOGOS[i]}" x="${lx}" y="${ly}" width="${logoSize}" height="${logoSize}" preserveAspectRatio="xMidYMid meet"/>`;
+    // Top Floating Org Pill
+    const pillShadowSvg = T.pillShadowOff
+        ? `<rect x="${S.pillX + T.pillShadowOff}" y="${S.pillY + T.pillShadowOff}" width="${S.pillW}" height="${S.pillH}" rx="${T.pillRad}" fill="${T.pillShadowCol}"/>`
+        : `<rect x="${S.pillX}" y="${S.pillY + 8}" width="${S.pillW}" height="${S.pillH}" rx="${T.pillRad}" fill="${T.pillShadowCol}" opacity="0.45"/>`;
+    const pillLogosSvg = [0, 1, 2].map((i) => {
+        const lx = S.pillX + 24 + i * (S.logoSz + S.logoGap);
+        const ly = S.pillY + (S.pillH - S.logoSz) / 2;
+        return `<image href="${state.logos[i] || DEFAULT_LOGOS[i]}" x="${lx}" y="${ly}" width="${S.logoSz}" height="${S.logoSz}" preserveAspectRatio="xMidYMid meet"/>`;
+    }).join("");
+    const pillDivX = S.pillX + 24 + S.logoSz * 3 + S.logoGap * 2 + 18;
+    const pillTxtX = pillDivX + 20;
+    const topPillSvg = `
+        ${pillShadowSvg}
+        <rect x="${S.pillX}" y="${S.pillY}" width="${S.pillW}" height="${S.pillH}" rx="${T.pillRad}" fill="${T.pillBg}" stroke="${T.pillBorder}" stroke-width="${T.pillBW}"/>
+        ${pillLogosSvg}
+        <line x1="${pillDivX}" y1="${S.pillY + 14}" x2="${pillDivX}" y2="${S.pillY + S.pillH - 14}" stroke="${T.pillDiv}" stroke-width="2"/>
+        <text x="${pillTxtX}" y="${svgBaseline(S.pillY + 26, 22)}" fill="${T.pillTitle}" font-family="'Outfit', 'Space Grotesk', sans-serif" font-weight="900" font-size="22" letter-spacing="0.7">${escapeXml(S.orgTitle)}</text>
+        <text x="${pillTxtX}" y="${svgBaseline(S.pillY + 51, 12)}" fill="${T.pillSub}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="12" letter-spacing="1.4">${escapeXml(S.orgSub)}</text>
+    `;
+
+    // Stacked Card Layers (Layer 2 +1.35deg, Layer 1 -1.15deg)
+    const stackCx = M.outerX + M.outerW / 2;
+    const stackCy = M.outerY + M.outerH / 2;
+    const stackCardsSvg = `
+        <g transform="translate(${stackCx + 8}, ${stackCy + 4}) rotate(1.35)">
+            <rect x="${-M.outerW / 2}" y="${-M.outerH / 2}" width="${M.outerW}" height="${M.outerH}" rx="${T.cardRad}" fill="${T.stack2Bg}" ${T.stack2BW ? `stroke="${T.stack2Border}" stroke-width="${T.stack2BW}"` : ""}/>
+        </g>
+        <g transform="translate(${stackCx - 6}, ${stackCy + 3}) rotate(-1.15)">
+            <rect x="${-M.outerW / 2}" y="${-M.outerH / 2}" width="${M.outerW}" height="${M.outerH}" rx="${T.cardRad}" fill="${T.stack1Bg}" ${T.stack1BW ? `stroke="${T.stack1Border}" stroke-width="${T.stack1BW}"` : ""}/>
+        </g>
+    `;
+    const frontShadowSvg = T.hardShadowOff
+        ? `<rect x="${M.outerX + T.hardShadowOff}" y="${M.outerY + T.hardShadowOff}" width="${M.outerW}" height="${M.outerH}" rx="${T.cardRad}" fill="${T.cardShadowCol}"/>`
+        : `<rect x="${M.outerX}" y="${M.outerY + 14}" width="${M.outerW}" height="${M.outerH}" rx="${T.cardRad}" fill="${T.cardShadowCol}" opacity="0.52"/>`;
+
+    // Card header window chrome
+    const dotsSvg = T.winDots.map((c, idx) => {
+        const dx = M.outerX + 34 + idx * 22;
+        const dy = M.outerY + M.hdrH / 2;
+        return T.wdSq
+            ? `<rect x="${dx - 7}" y="${dy - 7}" width="14" height="14" fill="${c}" stroke="#000" stroke-width="1.8"/>`
+            : `<circle cx="${dx}" cy="${dy}" r="7.5" fill="${c}"/>`;
     }).join("");
 
-    // Certificate No Pill on top right
-    ctx.font = "700 16px 'JetBrains Mono', monospace";
-    const noText = String(state.certNo || "").trim().toUpperCase();
-    const noW = Math.max(280, ctx.measureText(noText).width + 38);
-    const noH = 38;
-    const noX = M.outerX + M.outerW - 26 - noW;
-    const noY = M.outerY + (M.hdrH - noH) / 2;
-    const dotsX = noX - 82;
-    const dotsY = M.outerY + M.hdrH / 2;
-    const winDotsSvg = T.winDots.map((c, idx) =>
-        `<circle cx="${dotsX + idx * 22}" cy="${dotsY}" r="7.5" fill="${c}" ${state.theme === "neubrutalism" ? 'stroke="#000" stroke-width="2"' : ''}/>`
-    ).join("");
+    // Inner Frame + L Corner Brackets
+    const inFx = M.bodyX + 12, inFy = M.bodyY + 12, inFw = M.bodyW - 24, inFh = M.bodyH - 24;
+    const br = 24;
+    const bracketsSvg = `
+        <path d="M ${inFx} ${inFy + br} L ${inFx} ${inFy} L ${inFx + br} ${inFy}
+                 M ${inFx + inFw - br} ${inFy} L ${inFx + inFw} ${inFy} L ${inFx + inFw} ${inFy + br}
+                 M ${inFx} ${inFy + inFh - br} L ${inFx} ${inFy + inFh} L ${inFx + br} ${inFy + inFh}
+                 M ${inFx + inFw - br} ${inFy + inFh} L ${inFx + inFw} ${inFy + inFh} L ${inFx + inFw} ${inFy + inFh - br}"
+              fill="none" stroke="${T.cornerCol}" stroke-width="3.2" stroke-linecap="square"/>
+    `;
 
-    // Badge
-    const badgeStr = String(state.badge || "SERTIFIKAT").trim().toUpperCase();
-    ctx.font = "700 17px 'Chakra Petch', sans-serif";
-    const badgeW = ctx.measureText(badgeStr).width + 44 + Math.max(0, badgeStr.length - 1) * 2.2;
-    const badgeX = P.cx - badgeW / 2;
+    // Center Watermark HIMA Logo
+    const wmSvg = state.showQr
+        ? `<image href="${state.logos[1] || LOGO_HIMA_B64}" x="${S.cx - 210}" y="${M.bodyY + M.bodyH / 2 - 220}" width="420" height="420" opacity="0.048" preserveAspectRatio="xMidYMid meet"/>`
+        : "";
 
-    // Two-tone headline (explicit wordGap so SVG & Canvas never collapse space)
-    const hTrack = 1.2;
-    const hFs = computeFitFont(hw1 + (hw2 ? " " + hw2 : ""), 68, 36, "900", "'Outfit', 'Space Grotesk', sans-serif", 0.02, 1280);
-    ctx.font = `900 ${hFs}px 'Outfit', 'Space Grotesk', sans-serif`;
-    const w1 = ctx.measureText(hw1).width + Math.max(0, hw1.length - 1) * hTrack;
-    const w2 = hw2 ? (ctx.measureText(hw2).width + Math.max(0, hw2.length - 1) * hTrack) : 0;
-    const wordGap = hw2 ? Math.round(hFs * 0.28) : 0;
-    const totHW = w1 + wordGap + w2;
-    const hStartX = P.cx - totHW / 2;
-    const hw2X = hStartX + w1 + wordGap;
-
-    // Recipient name
-    const recStr = String(state.recipient || "").trim().toUpperCase();
-    const recFs = computeFitFont(recStr, 64, 30, "800", "'Bricolage Grotesque', 'Outfit', sans-serif", -0.015, 1340);
-
-    // Body text lines
-    const bodyLines = wrapTextLines(state.bodyText, "600 22px 'Plus Jakarta Sans', sans-serif", 1180, 3);
-    const bodyLinesSvg = bodyLines.map((line, idx) =>
-        `<text x="${P.cx}" y="${P.bodyStartY + idx * 33}" text-anchor="middle" fill="${T.bodyCol}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="22">${escapeXml(line)}</text>`
-    ).join("");
-
-    // Topic box
-    let topicSvg = "";
-    if (state.showTopic && String(state.topicBox || "").trim()) {
-        const tpStr = String(state.topicBox).trim();
-        const tpFs = computeFitFont(tpStr, 23, 15, "700", "'Space Grotesk', 'Plus Jakarta Sans', sans-serif", 0, 1140);
-        ctx.font = `700 ${tpFs}px 'Space Grotesk', 'Plus Jakarta Sans', sans-serif`;
-        const tpW = Math.min(1260, Math.max(540, ctx.measureText(tpStr).width + 76));
-        const tpH = 58;
-        const tpX = P.cx - tpW / 2;
-        const tpY = P.topicY - tpH / 2;
-        topicSvg = `
-            <rect x="${tpX}" y="${tpY}" width="${tpW}" height="${tpH}" rx="${T.topicRad}" fill="${T.topicBg}" stroke="${T.topicBorder}" stroke-width="${state.theme === 'neubrutalism' ? 3 : 2}"/>
-            <text x="${P.cx}" y="${P.topicY + 8}" text-anchor="middle" fill="${T.topicText}" font-family="'Space Grotesk', 'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="${tpFs}">${escapeXml(tpStr)}</text>
+    // Top-Right Verification QR Box
+    let qrSvg = "";
+    if (state.showQr && S.qrMatrix) {
+        const q = S.qrBox;
+        const cell = q.gridSize / 21;
+        const qx0 = q.x + (q.w - q.gridSize) / 2;
+        const qy0 = q.y + 10;
+        const rects = [];
+        for (let r = 0; r < 21; r++) {
+            for (let c = 0; c < 21; c++) {
+                if (S.qrMatrix[r][c]) rects.push(`<rect x="${(qx0 + c * cell).toFixed(2)}" y="${(qy0 + r * cell).toFixed(2)}" width="${cell.toFixed(2)}" height="${cell.toFixed(2)}" fill="${T.qrInk}"/>`);
+            }
+        }
+        qrSvg = `
+            <rect x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}" rx="8" fill="#FFFFFF" stroke="${T.qrBorder}" stroke-width="1.8"/>
+            ${rects.join("")}
+            <text x="${q.x + q.w / 2}" y="${svgBaseline(q.y + q.h - 11, 10)}" text-anchor="middle" fill="${T.qrInk}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="10">${escapeXml(S.shortHash)}</text>
         `;
     }
 
-    // Signatures
+    // Skewed/Sharp Category Badge
+    const badgeX = S.cx - S.badgeW / 2;
+    const badgeSvg = `
+        <g transform="rotate(${T.badgeSkew} ${S.cx} ${S.badgeCy})">
+            ${T.badgeShd ? `<rect x="${badgeX + 4}" y="${S.badgeY + 4}" width="${S.badgeW}" height="${S.badgeH}" rx="${T.badgeRad}" fill="${T.badgeShd}"/>` : ""}
+            <rect x="${badgeX}" y="${S.badgeY}" width="${S.badgeW}" height="${S.badgeH}" rx="${T.badgeRad}" fill="${T.badgeFill}" ${T.badgeBW ? `stroke="${T.badgeBorder}" stroke-width="${T.badgeBW}"` : ""}/>
+            <text x="${S.cx}" y="${svgBaseline(S.badgeCy, S.badgeFs)}" text-anchor="middle" fill="${T.badgeText}" font-family="'Chakra Petch', sans-serif" font-weight="700" font-size="${S.badgeFs}" letter-spacing="2.4">${escapeXml(S.badgeStr)}</text>
+        </g>
+    `;
+
+    // Body lines
+    const bodyLinesSvg = S.bodyLines.map((line, idx) =>
+        `<text x="${S.cx}" y="${svgBaseline(S.bodyStartCy + idx * S.bodyLH, S.bodyFs)}" text-anchor="middle" fill="${T.bodyCol}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="${S.bodyFs}">${escapeXml(line)}</text>`
+    ).join("");
+
+    // Middle Highlight Cards (Topic + Bento Meta Strip)
+    let topicSvg = "";
+    if (S.topicRect) {
+        const tr = S.topicRect;
+        topicSvg = `
+            <g>
+                <rect x="${tr.x}" y="${tr.y}" width="${tr.w}" height="${tr.h}" rx="${T.topicRad}" fill="${T.topicBg}" stroke="${T.topicBorder}" stroke-width="${state.theme === "neubrutalism" ? 2.8 : 1.8}"/>
+                <rect x="${tr.x}" y="${tr.y}" width="10" height="${tr.h}" rx="${T.topicRad}" fill="${T.topicAccent}"/>
+                <text x="${S.cx}" y="${svgBaseline(tr.y + 22, 11)}" text-anchor="middle" fill="${T.metaLabel}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="11" letter-spacing="2">MATERI YANG DISAMPAIKAN</text>
+                <text x="${S.cx}" y="${svgBaseline(tr.y + tr.h - 24, tr.fs)}" text-anchor="middle" fill="${T.topicText}" font-family="'Space Grotesk', 'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="${tr.fs}">${escapeXml(tr.text)}</text>
+            </g>
+        `;
+    }
+
+    let metaSvg = "";
+    if (S.metaRect) {
+        const mr = S.metaRect;
+        const colW = mr.w / 3;
+        const colsSvg = S.metaCells.map((cell, idx) => {
+            const cellCx = mr.x + colW * (idx + 0.5);
+            const valFs = computeFitFont(cell.value, mr.h > 80 ? 19 : 16.5, 12, "700", "'Space Grotesk', sans-serif", 0, colW - 36);
+            const divLine = idx > 0
+                ? `<line x1="${mr.x + colW * idx}" y1="${mr.y + 14}" x2="${mr.x + colW * idx}" y2="${mr.y + mr.h - 14}" stroke="${T.metaBorder}" stroke-width="1.5"/>`
+                : "";
+            return `
+                ${divLine}
+                <text x="${cellCx}" y="${svgBaseline(mr.y + (mr.h > 80 ? 32 : 21), 11)}" text-anchor="middle" fill="${T.metaLabel}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="11" letter-spacing="1.6">${escapeXml(cell.label)}</text>
+                <text x="${cellCx}" y="${svgBaseline(mr.y + (mr.h > 80 ? 68 : 44), valFs)}" text-anchor="middle" fill="${T.metaVal}" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="${valFs}">${escapeXml(cell.value)}</text>
+            `;
+        }).join("");
+        metaSvg = `
+            <g>
+                <rect x="${mr.x}" y="${mr.y}" width="${mr.w}" height="${mr.h}" rx="${T.topicRad}" fill="${T.metaBg}" stroke="${T.metaBorder}" stroke-width="${state.theme === "neubrutalism" ? 2.5 : 1.5}"/>
+                ${colsSvg}
+            </g>
+        `;
+    }
+
+    // Signatures (Clean blank default, optional uploaded PNG, or refined calligraphic paraf when checked)
     const buildSigSvg = (idx, sigX, role, name, nim, imgData, vecCol) => {
         let sigArt = "";
         if (imgData) {
-            sigArt = `<image href="${imgData}" x="${sigX - 115}" y="${P.sigLineY - 76}" width="230" height="72" preserveAspectRatio="xMidYMid meet"/>`;
+            sigArt = `<image href="${imgData}" x="${sigX - 115}" y="${S.sigLineY - 82}" width="230" height="76" preserveAspectRatio="xMidYMid meet"/>`;
         } else if (state.showVectorSig) {
             sigArt = idx === 0
-                ? `<path d="M ${sigX - 88} ${P.sigLineY - 18} C ${sigX - 72} ${P.sigLineY - 62}, ${sigX - 48} ${P.sigLineY - 62}, ${sigX - 42} ${P.sigLineY - 22} C ${sigX - 36} ${P.sigLineY - 46}, ${sigX - 18} ${P.sigLineY - 52}, ${sigX - 8} ${P.sigLineY - 20} C ${sigX + 4} ${P.sigLineY - 40}, ${sigX + 22} ${P.sigLineY - 38}, ${sigX + 34} ${P.sigLineY - 24} Q ${sigX + 64} ${P.sigLineY - 30} ${sigX + 92} ${P.sigLineY - 18}" fill="none" stroke="${vecCol}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>`
-                : `<path d="M ${sigX - 84} ${P.sigLineY - 20} C ${sigX - 66} ${P.sigLineY - 60}, ${sigX - 42} ${P.sigLineY - 56}, ${sigX - 30} ${P.sigLineY - 22} C ${sigX - 18} ${P.sigLineY - 50}, ${sigX + 6} ${P.sigLineY - 48}, ${sigX + 18} ${P.sigLineY - 22} Q ${sigX + 54} ${P.sigLineY - 26} ${sigX + 86} ${P.sigLineY - 20}" fill="none" stroke="${vecCol}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+                ? `<path d="M ${sigX - 54} ${S.sigLineY - 18} C ${sigX - 42} ${S.sigLineY - 62}, ${sigX - 18} ${S.sigLineY - 58}, ${sigX - 24} ${S.sigLineY - 24} C ${sigX - 28} ${S.sigLineY - 10}, ${sigX - 4} ${S.sigLineY - 38}, ${sigX + 12} ${S.sigLineY - 34} L ${sigX + 58} ${S.sigLineY - 26}" fill="none" stroke="${vecCol}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`
+                : `<path d="M ${sigX - 48} ${S.sigLineY - 22} C ${sigX - 28} ${S.sigLineY - 64}, ${sigX - 8} ${S.sigLineY - 54}, ${sigX - 14} ${S.sigLineY - 20} C ${sigX - 18} ${S.sigLineY - 10}, ${sigX + 12} ${S.sigLineY - 36}, ${sigX + 52} ${S.sigLineY - 24}" fill="none" stroke="${vecCol}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
         }
         return `
-            <text x="${sigX}" y="${P.sigRoleY}" text-anchor="middle" fill="${T.sigRoleCol}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="19">${escapeXml(role)}</text>
+            <text x="${sigX}" y="${svgBaseline(S.sigRoleCy, 18.5)}" text-anchor="middle" fill="${T.sigRoleCol}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="18.5">${escapeXml(role)}</text>
             ${sigArt}
-            <line x1="${sigX - 160}" y1="${P.sigLineY}" x2="${sigX + 160}" y2="${P.sigLineY}" stroke="${T.sigLineCol}" stroke-width="2.5"/>
-            <text x="${sigX}" y="${P.sigLineY + 32}" text-anchor="middle" fill="${T.sigNameCol}" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="22" letter-spacing="0.8">${escapeXml(String(name || "").toUpperCase())}</text>
-            <text x="${sigX}" y="${P.sigLineY + 56}" text-anchor="middle" fill="${T.sigNimCol}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="15">${escapeXml(String(nim || "").toUpperCase())}</text>
+            <line x1="${sigX - 145}" y1="${S.sigLineY}" x2="${sigX + 145}" y2="${S.sigLineY}" stroke="${T.sigLineCol}" stroke-width="2.2"/>
+            <text x="${sigX}" y="${svgBaseline(S.sigNameCy, 21)}" text-anchor="middle" fill="${T.sigNameCol}" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="21" letter-spacing="0.7">${escapeXml(String(name || "").toUpperCase())}</text>
+            <text x="${sigX}" y="${svgBaseline(S.sigNimCy, 14.5)}" text-anchor="middle" fill="${T.sigNimCol}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="14.5">${escapeXml(String(nim || "").toUpperCase())}</text>
         `;
     };
 
-    const sig1Svg = buildSigSvg(0, 500, state.sig1Role, state.sig1Name, state.sig1Nim, state.sig1DataUrl, T.sigVec1);
-    const sig2Svg = buildSigSvg(1, CERT_W - 500, state.sig2Role, state.sig2Name, state.sig2Nim, state.sig2DataUrl, T.sigVec2);
-
-    const cardShadowFilter = T.hardShadowOff
-        ? `<rect x="${M.outerX + T.hardShadowOff}" y="${M.outerY + T.hardShadowOff}" width="${M.outerW}" height="${M.outerH}" rx="${T.cardRad}" fill="#000000"/>`
-        : `<rect x="${M.outerX}" y="${M.outerY + 14}" width="${M.outerW}" height="${M.outerH}" rx="${T.cardRad}" fill="${T.cardShadow}" opacity="0.55"/>`;
-
-    const backCardSvg = `<g transform="translate(${M.outerX + M.outerW / 2 - 8}, ${M.outerY + M.outerH / 2 + 6}) rotate(-1.1)">
-        <rect x="${-M.outerW / 2}" y="${-M.outerH / 2}" width="${M.outerW}" height="${M.outerH}" rx="${T.cardRad}" fill="${T.backCardFill}" ${T.backCardBW ? `stroke="${T.backCardBorder}" stroke-width="${T.backCardBW}"` : ''}/>
-    </g>`;
+    const sig1Svg = buildSigSvg(0, S.sig1X, state.sig1Role, state.sig1Name, state.sig1Nim, state.sig1DataUrl, T.sigVec1);
+    const sig2Svg = buildSigSvg(1, S.sig2X, state.sig2Role, state.sig2Name, state.sig2Nim, state.sig2DataUrl, T.sigVec2);
+    const sealSvg = state.showSeal ? buildSealSvg(S) : "";
 
     const gradDefs = T.bgMode === "grad"
         ? `<linearGradient id="certBgGrad" x1="0%" y1="0%" x2="55%" y2="100%">${T.stops.map(([p, c]) => `<stop offset="${p * 100}%" stop-color="${c}"/>`).join("")}</linearGradient>`
@@ -854,63 +1251,64 @@ function buildCertificateSvg() {
         <defs>
             ${gradDefs}
             <pattern id="certDotPat" width="24" height="24" patternUnits="userSpaceOnUse">
-                <circle cx="12" cy="12" r="1.8" fill="${T.bgDots || 'transparent'}"/>
+                <circle cx="12" cy="12" r="1.8" fill="${T.bgDots || "transparent"}"/>
             </pattern>
             <pattern id="certInnerGrid" width="32" height="32" patternUnits="userSpaceOnUse">
-                <path d="M 32 0 L 0 0 0 32" fill="none" stroke="${T.innerGrid}" stroke-width="1"/>
+                <path d="M 32 0 L 0 0 0 32" fill="none" stroke="${T.paperGrid}" stroke-width="1"/>
             </pattern>
             <clipPath id="certCardClip">
                 <rect x="${M.outerX}" y="${M.outerY}" width="${M.outerW}" height="${M.outerH}" rx="${T.cardRad}"/>
+            </clipPath>
+            <clipPath id="certPlateClip">
+                <rect x="${S.plateX}" y="${S.plateY}" width="${S.plateW}" height="${S.plateH}" rx="${T.topicRad}"/>
             </clipPath>
         </defs>
 
         ${bgSvg}
         <g opacity="1">${wallSvg}</g>
         ${accentsSvg}
-
-        ${backCardSvg}
-        ${cardShadowFilter}
+        ${topPillSvg}
+        ${stackCardsSvg}
+        ${frontShadowSvg}
 
         <g clip-path="url(#certCardClip)">
-            <rect x="${M.outerX}" y="${M.outerY}" width="${M.outerW}" height="${M.outerH}" fill="${T.cardFill}"/>
-            <!-- Top Retro Window Bar -->
+            <rect x="${M.outerX}" y="${M.outerY}" width="${M.outerW}" height="${M.outerH}" fill="${T.cardBg}"/>
             <rect x="${M.outerX}" y="${M.outerY}" width="${M.outerW}" height="${M.hdrH}" fill="${T.hdrBg}"/>
-            <line x1="${M.outerX}" y1="${M.outerY + M.hdrH}" x2="${M.outerX + M.outerW}" y2="${M.outerY + M.hdrH}" stroke="${T.hdrBorder}" stroke-width="${state.theme === 'neubrutalism' ? 3.5 : 2}"/>
+            <line x1="${M.outerX}" y1="${M.outerY + M.hdrH}" x2="${M.outerX + M.outerW}" y2="${M.outerY + M.hdrH}" stroke="${T.hdrBorder}" stroke-width="${state.theme === "neubrutalism" ? 3.5 : 2}"/>
+            ${dotsSvg}
+            <text x="${M.outerX + 116}" y="${svgBaseline(M.outerY + M.hdrH / 2, 14.5)}" fill="${T.hdrText}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="14.5" letter-spacing="0.4">${escapeXml(S.fileLabel)}</text>
+            <rect x="${S.noX}" y="${S.noY}" width="${S.noW}" height="${S.noH}" rx="7" fill="${T.noPillBg}" stroke="${T.noPillBorder}" stroke-width="1.8"/>
+            <text x="${S.noX + S.noW / 2}" y="${svgBaseline(S.noY + S.noH / 2, 14.5)}" text-anchor="middle" fill="${T.noPillText}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="14.5">${escapeXml(S.noText)}</text>
 
-            <rect x="${capX}" y="${capY}" width="${capW}" height="${capH}" rx="10" fill="${T.logoPillBg}" stroke="${T.logoPillBorder}" stroke-width="${T.logoPillBW}"/>
-            ${logosSvg}
-
-            <text x="${capX + capW + 20}" y="${M.outerY + 41}" fill="${T.orgTitleCol}" font-family="'Outfit', 'Space Grotesk', sans-serif" font-weight="900" font-size="24" letter-spacing="0.8">${escapeXml(String(state.orgTitle || "").toUpperCase())}</text>
-            <text x="${capX + capW + 20}" y="${M.outerY + 67}" fill="${T.orgSubCol}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="13.5" letter-spacing="1.6">${escapeXml(String(state.orgSub || "").toUpperCase())}</text>
-
-            ${winDotsSvg}
-            <rect x="${noX}" y="${noY}" width="${noW}" height="${noH}" rx="8" fill="${T.noPillBg}" stroke="${T.noPillBorder}" stroke-width="2"/>
-            <text x="${noX + noW / 2}" y="${noY + 24}" text-anchor="middle" fill="${T.noPillText}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="15.5">${escapeXml(noText)}</text>
-
-            <!-- Inner Framed Media Field -->
-            <rect x="${M.bodyX}" y="${M.bodyY}" width="${M.bodyW}" height="${M.bodyH}" rx="${Math.max(4, T.cardRad - 6)}" fill="${T.innerFill}"/>
+            <!-- Inner Paper Sheet -->
+            <rect x="${M.bodyX}" y="${M.bodyY}" width="${M.bodyW}" height="${M.bodyH}" rx="${Math.max(4, T.cardRad - 6)}" fill="${T.paperBg}"/>
             <rect x="${M.bodyX}" y="${M.bodyY}" width="${M.bodyW}" height="${M.bodyH}" rx="${Math.max(4, T.cardRad - 6)}" fill="url(#certInnerGrid)"/>
-            <rect x="${M.bodyX}" y="${M.bodyY}" width="${M.bodyW}" height="${M.bodyH}" rx="${Math.max(4, T.cardRad - 6)}" fill="none" stroke="${T.hdrBorder}" stroke-width="${state.theme === 'neubrutalism' ? 2.5 : 1.5}"/>
+            <rect x="${M.bodyX}" y="${M.bodyY}" width="${M.bodyW}" height="${M.bodyH}" rx="${Math.max(4, T.cardRad - 6)}" fill="none" stroke="${T.innerRule}" stroke-width="${state.theme === "neubrutalism" ? 2.5 : 1.5}"/>
+            <rect x="${inFx}" y="${inFy}" width="${inFw}" height="${inFh}" rx="${Math.max(2, T.cardRad - 10)}" fill="none" stroke="${T.innerRule}" stroke-width="1" opacity="0.75"/>
+            ${bracketsSvg}
+            ${wmSvg}
 
-            <!-- Role / Achievement Pill Badge -->
-            <rect x="${badgeX}" y="${P.badgeY}" width="${badgeW}" height="${P.badgeH}" rx="${T.badgeRad}" fill="${T.badgeFill}" ${T.badgeBW ? `stroke="${T.badgeBorder}" stroke-width="${T.badgeBW}"` : ''}/>
-            <text x="${P.cx}" y="${P.badgeY + 25}" text-anchor="middle" fill="${T.badgeText}" font-family="'Chakra Petch', sans-serif" font-weight="700" font-size="17" letter-spacing="2.2">${escapeXml(badgeStr)}</text>
+            <text x="${inFx + 28}" y="${svgBaseline(M.bodyY + 42, 12.5)}" fill="${T.tagMuted}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="12.5" letter-spacing="1.4">// OFFICIAL CREDENTIAL</text>
+            ${qrSvg}
 
-            <!-- Main Two-Tone Headline -->
-            <text x="${hStartX}" y="${P.headY}" text-anchor="start" font-family="'Outfit', 'Space Grotesk', sans-serif" font-weight="900" font-size="${hFs}" letter-spacing="${hTrack}" fill="${T.headWord1}">${escapeXml(hw1)}</text>
-            ${hw2 ? `<text x="${hw2X}" y="${P.headY}" text-anchor="start" font-family="'Outfit', 'Space Grotesk', sans-serif" font-weight="900" font-size="${hFs}" letter-spacing="${hTrack}" fill="${T.headWord2}">${escapeXml(hw2)}</text>` : ""}
+            ${badgeSvg}
+            <text x="${S.cx}" y="${svgBaseline(S.headCy, S.hFs)}" text-anchor="middle" font-family="'Outfit', 'Space Grotesk', sans-serif" font-weight="900" font-size="${S.hFs}" letter-spacing="${S.hTrack}"><tspan fill="${T.headWord1}">${escapeXml(S.hw1)}</tspan>${S.hw2 ? `<tspan dx="${S.wordGap}" fill="${T.headWord2}">${escapeXml(S.hw2)}</tspan>` : ""}</text>
 
-            <!-- Recipient -->
-            <text x="${P.cx}" y="${P.leadY}" text-anchor="middle" fill="${T.leadCol}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="21">Diberikan kepada:</text>
-            <text x="${P.cx}" y="${P.recY}" text-anchor="middle" fill="${T.recipientCol}" font-family="'Bricolage Grotesque', 'Outfit', sans-serif" font-weight="800" font-size="${recFs}" letter-spacing="-0.6">${escapeXml(recStr)}</text>
-            <line x1="${P.cx - 380}" y1="${P.recLineY}" x2="${P.cx + 380}" y2="${P.recLineY}" stroke="${T.recLineCol}" stroke-width="2" opacity="0.65"/>
+            <rect x="${S.cx - 72}" y="${S.accentBarY}" width="110" height="6" rx="3" fill="${T.accentBar1}"/>
+            <rect x="${S.cx + 46}" y="${S.accentBarY}" width="26" height="6" rx="3" fill="${T.accentBar2}"/>
 
-            <!-- Body Paragraph + Optional Topic -->
+            <text x="${S.cx}" y="${svgBaseline(S.leadCy, 19.5)}" text-anchor="middle" fill="${T.leadCol}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="19.5">Dengan bangga diberikan kepada:</text>
+
+            <rect x="${S.plateX}" y="${S.plateY}" width="${S.plateW}" height="${S.plateH}" rx="${T.topicRad}" fill="${T.plateBg}"/>
+            <rect x="${S.plateX}" y="${S.plateY + S.plateH - 4.5}" width="${S.plateW}" height="6" fill="${T.plateBottom}" clip-path="url(#certPlateClip)"/>
+            <rect x="${S.plateX}" y="${S.plateY}" width="${S.plateW}" height="${S.plateH}" rx="${T.topicRad}" fill="none" stroke="${T.plateBorder}" stroke-width="1.6"/>
+            <text x="${S.cx}" y="${svgBaseline(S.recCy, S.recFs)}" text-anchor="middle" fill="${T.recipientCol}" font-family="'Bricolage Grotesque', 'Outfit', sans-serif" font-weight="800" font-size="${S.recFs}" letter-spacing="-0.6">${escapeXml(S.recStr)}</text>
+
             ${bodyLinesSvg}
             ${topicSvg}
-
-            <!-- Signatures -->
+            ${metaSvg}
             ${sig1Svg}
+            ${sealSvg}
             ${sig2Svg}
         </g>
 
@@ -918,20 +1316,15 @@ function buildCertificateSvg() {
 
         <!-- Bottom Bar -->
         <rect x="0" y="${M.ftrY}" width="${CERT_W}" height="${M.ftrH}" fill="${T.ftrBg}"/>
-        ${T.ftrBorder !== "transparent" ? `<line x1="0" y1="${M.ftrY}" x2="${CERT_W}" y2="${M.ftrY}" stroke="${T.ftrBorder}" stroke-width="3"/>` : ''}
-
-        <g transform="translate(56, ${M.ftrY + 17})">
+        ${T.ftrBorder !== "transparent" ? `<line x1="0" y1="${M.ftrY}" x2="${CERT_W}" y2="${M.ftrY}" stroke="${T.ftrBorder}" stroke-width="3"/>` : ""}
+        <g transform="translate(94, ${M.ftrY + 16})">
             <rect x="0" y="0" width="24" height="24" rx="6" fill="none" stroke="${T.ftrIcon}" stroke-width="2.4"/>
             <circle cx="12" cy="12" r="5" fill="none" stroke="${T.ftrIcon}" stroke-width="2.2"/>
             <circle cx="18" cy="6" r="1.4" fill="${T.ftrIcon}"/>
-            <text x="36" y="18" fill="${T.ftrText}" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="20">${escapeXml(state.igHandle)}</text>
+            <text x="36" y="18" fill="${T.ftrText}" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="19">${escapeXml(state.igHandle)}</text>
         </g>
-
-        <text x="${CERT_W / 2}" y="${M.ftrY + 36}" text-anchor="middle" fill="${T.ftrText}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="16" letter-spacing="1.6">${escapeXml(String(state.cityDate || "").toUpperCase())}</text>
-
-        <g transform="translate(${CERT_W - 56}, ${M.ftrY + 35})">
-            <text x="0" y="1" text-anchor="end" fill="${T.ftrText}" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="19" letter-spacing="0.6">${escapeXml(String(state.website || "").toUpperCase())}</text>
-        </g>
+        <text x="${S.cx}" y="${svgBaseline(M.ftrY + M.ftrH / 2, 16)}" text-anchor="middle" fill="${T.ftrText}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="16" letter-spacing="1.6">${escapeXml(String(state.cityDate || "").toUpperCase())}</text>
+        <text x="${CERT_W - 94}" y="${svgBaseline(M.ftrY + M.ftrH / 2, 19)}" text-anchor="end" fill="${T.ftrText}" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="19" letter-spacing="0.6">${escapeXml(String(state.website || "").toUpperCase())}</text>
     </svg>`;
 }
 
@@ -965,9 +1358,8 @@ async function renderCertificateToCanvas(scale = 2) {
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
 
-    const T = CERT_THEMES[state.theme] || CERT_THEMES["dark-code"];
-    const M = getLayoutMetrics();
-    const P = computeBodyPositions(M, state.showTopic);
+    const S = computeCertificateScene();
+    const { T, M } = S;
 
     const rrPath = (x, y, w, h, r) => {
         const rr = Math.min(r, w / 2, h / 2);
@@ -991,11 +1383,11 @@ async function renderCertificateToCanvas(scale = 2) {
         const chars = Array.from(String(text || ""));
         const ws = chars.map(c => ctx.measureText(c).width);
         const tot = ws.reduce((a, b) => a + b, 0) + track * Math.max(0, chars.length - 1);
-        let cx = align === "center" ? x - tot / 2 : (align === "right" ? x - tot : x);
+        let cx0 = align === "center" ? x - tot / 2 : (align === "right" ? x - tot : x);
         ctx.textAlign = "left";
         chars.forEach((ch, idx) => {
-            ctx.fillText(ch, cx, y);
-            cx += ws[idx] + track;
+            ctx.fillText(ch, cx0, y);
+            cx0 += ws[idx] + track;
         });
     };
 
@@ -1021,17 +1413,17 @@ async function renderCertificateToCanvas(scale = 2) {
         }
     }
 
-    // 2. Kinetic Background Wall & Code Accents
+    // 2. Kinetic Watermark Wall & Code Accents
     buildWallLines(state.wallWords).forEach((line, i) => {
-        drawTextTrack(line, -30, 80 + i * 165, '800 168px "Space Grotesk", sans-serif', T.wallCol, -6, "left");
+        drawTextTrack(line, -30, 84 + i * 165 - 57, '800 168px "Space Grotesk", sans-serif', T.wallCol, -6, "left");
     });
 
     if (state.showAccents) {
         [
-            [">_", 26, 310, -12, 30, T.codeA],
-            ["</>", CERT_W - 44, 220, 10, 28, T.codeB],
-            ["{ }", 24, CERT_H - 120, 8, 32, T.codeB],
-            ["01;", CERT_W - 58, CERT_H - 110, -10, 28, T.codeA]
+            [">_", 20, 320, -12, 28, T.codeA],
+            ["</>", CERT_W - 62, 220, 10, 26, T.codeB],
+            ["{ }", 18, CERT_H - 120, 8, 30, T.codeB],
+            ["01;", CERT_W - 66, CERT_H - 115, -10, 26, T.codeA]
         ].forEach(([txt, ax, ay, rot, sz, col]) => {
             ctx.save();
             ctx.translate(ax, ay);
@@ -1045,200 +1437,306 @@ async function renderCertificateToCanvas(scale = 2) {
         });
     }
 
-    // 3. Back Stack Card + Shadow
-    ctx.save();
-    ctx.translate(M.outerX + M.outerW / 2 - 8, M.outerY + M.outerH / 2 + 6);
-    ctx.rotate((-1.1 * Math.PI) / 180);
-    rrPath(-M.outerW / 2, -M.outerH / 2, M.outerW, M.outerH, T.cardRad);
-    ctx.fillStyle = T.backCardFill;
-    ctx.fill();
-    if (T.backCardBW > 0 && T.backCardBorder !== "transparent") {
-        ctx.lineWidth = T.backCardBW;
-        ctx.strokeStyle = T.backCardBorder;
-        ctx.stroke();
+    // 3. Top Floating Org Pill
+    if (T.pillShadowOff) {
+        ctx.fillStyle = T.pillShadowCol;
+        rrPath(S.pillX + T.pillShadowOff, S.pillY + T.pillShadowOff, S.pillW, S.pillH, T.pillRad);
+        ctx.fill();
+    } else {
+        ctx.save();
+        ctx.globalAlpha = 0.45;
+        ctx.fillStyle = T.pillShadowCol;
+        rrPath(S.pillX, S.pillY + 8, S.pillW, S.pillH, T.pillRad);
+        ctx.fill();
+        ctx.restore();
     }
-    ctx.restore();
+    rrPath(S.pillX, S.pillY, S.pillW, S.pillH, T.pillRad);
+    ctx.fillStyle = T.pillBg; ctx.fill();
+    ctx.lineWidth = T.pillBW; ctx.strokeStyle = T.pillBorder; ctx.stroke();
+
+    [l0, l1, l2].forEach((im, idx) => {
+        if (!im) return;
+        const lx = S.pillX + 24 + idx * (S.logoSz + S.logoGap);
+        const ly = S.pillY + (S.pillH - S.logoSz) / 2;
+        const sc = Math.min(S.logoSz / im.width, S.logoSz / im.height);
+        ctx.drawImage(im, lx + (S.logoSz - im.width * sc) / 2, ly + (S.logoSz - im.height * sc) / 2, im.width * sc, im.height * sc);
+    });
+    const pillDivX = S.pillX + 24 + S.logoSz * 3 + S.logoGap * 2 + 18;
+    const pillTxtX = pillDivX + 20;
+    ctx.strokeStyle = T.pillDiv; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(pillDivX, S.pillY + 14); ctx.lineTo(pillDivX, S.pillY + S.pillH - 14); ctx.stroke();
+    drawTextTrack(S.orgTitle, pillTxtX, S.pillY + 26, '900 22px "Outfit", "Space Grotesk", sans-serif', T.pillTitle, 0.7, "left");
+    drawTextTrack(S.orgSub, pillTxtX, S.pillY + 51, '700 12px "JetBrains Mono", monospace', T.pillSub, 1.4, "left");
+
+    // 4. Stacked Back Card Layers
+    const stackCx = M.outerX + M.outerW / 2;
+    const stackCy = M.outerY + M.outerH / 2;
+    const drawStackLayer = (dx, dy, deg, bgCol, brCol, brW) => {
+        ctx.save();
+        ctx.translate(stackCx + dx, stackCy + dy);
+        ctx.rotate((deg * Math.PI) / 180);
+        rrPath(-M.outerW / 2, -M.outerH / 2, M.outerW, M.outerH, T.cardRad);
+        ctx.fillStyle = bgCol; ctx.fill();
+        if (brW > 0 && brCol !== "transparent") {
+            ctx.lineWidth = brW; ctx.strokeStyle = brCol; ctx.stroke();
+        }
+        ctx.restore();
+    };
+    drawStackLayer(8, 4, 1.35, T.stack2Bg, T.stack2Border, T.stack2BW);
+    drawStackLayer(-6, 3, -1.15, T.stack1Bg, T.stack1Border, T.stack1BW);
 
     if (T.hardShadowOff) {
-        ctx.fillStyle = "#000000";
+        ctx.fillStyle = T.cardShadowCol;
         rrPath(M.outerX + T.hardShadowOff, M.outerY + T.hardShadowOff, M.outerW, M.outerH, T.cardRad);
         ctx.fill();
     } else {
         ctx.save();
-        ctx.globalAlpha = 0.55;
-        ctx.fillStyle = T.cardShadow;
+        ctx.globalAlpha = 0.52;
+        ctx.fillStyle = T.cardShadowCol;
         rrPath(M.outerX, M.outerY + 14, M.outerW, M.outerH, T.cardRad);
         ctx.fill();
         ctx.restore();
     }
 
-    // 4. Main Certificate Card (Clipped)
+    // 5. Front Certificate Card (Clipped)
     ctx.save();
     rrPath(M.outerX, M.outerY, M.outerW, M.outerH, T.cardRad);
     ctx.clip();
 
-    ctx.fillStyle = T.cardFill;
+    ctx.fillStyle = T.cardBg;
     ctx.fillRect(M.outerX, M.outerY, M.outerW, M.outerH);
 
-    // Top Retro Window Bar
+    // Compact Window Bar
     ctx.fillStyle = T.hdrBg;
     ctx.fillRect(M.outerX, M.outerY, M.outerW, M.hdrH);
     ctx.strokeStyle = T.hdrBorder;
     ctx.lineWidth = state.theme === "neubrutalism" ? 3.5 : 2;
     ctx.beginPath(); ctx.moveTo(M.outerX, M.outerY + M.hdrH); ctx.lineTo(M.outerX + M.outerW, M.outerY + M.hdrH); ctx.stroke();
 
-    const logoSize = 46;
-    const capPadX = 12;
-    const capGap = 10;
-    const capW = capPadX * 2 + logoSize * 3 + capGap * 2;
-    const capH = 58;
-    const capX = M.outerX + 26;
-    const capY = M.outerY + (M.hdrH - capH) / 2;
-
-    rrPath(capX, capY, capW, capH, 10);
-    ctx.fillStyle = T.logoPillBg;
-    ctx.fill();
-    if (T.logoPillBW > 0) {
-        ctx.lineWidth = T.logoPillBW;
-        ctx.strokeStyle = T.logoPillBorder;
-        ctx.stroke();
-    }
-    [l0, l1, l2].forEach((im, idx) => {
-        if (!im) return;
-        const lx = capX + capPadX + idx * (logoSize + capGap);
-        const ly = capY + (capH - logoSize) / 2;
-        const sc = Math.min(logoSize / im.width, logoSize / im.height);
-        ctx.drawImage(im, lx + (logoSize - im.width * sc) / 2, ly + (logoSize - im.height * sc) / 2, im.width * sc, im.height * sc);
-    });
-
-    drawTextTrack(String(state.orgTitle || "").toUpperCase(), capX + capW + 20, M.outerY + 34, '900 24px "Outfit", "Space Grotesk", sans-serif', T.orgTitleCol, 0.8, "left");
-    drawTextTrack(String(state.orgSub || "").toUpperCase(), capX + capW + 20, M.outerY + 62, '700 13.5px "JetBrains Mono", monospace', T.orgSubCol, 1.6, "left");
-
-    const noText = String(state.certNo || "").trim().toUpperCase();
-    ctx.font = '700 15.5px "JetBrains Mono", monospace';
-    const noW = Math.max(280, ctx.measureText(noText).width + 38);
-    const noH = 38;
-    const noX = M.outerX + M.outerW - 26 - noW;
-    const noY = M.outerY + (M.hdrH - noH) / 2;
-    const dotsX = noX - 82;
-    const dotsY = M.outerY + M.hdrH / 2;
     T.winDots.forEach((c, idx) => {
+        const dx = M.outerX + 34 + idx * 22;
+        const dy = M.outerY + M.hdrH / 2;
         ctx.fillStyle = c;
-        ctx.beginPath(); ctx.arc(dotsX + idx * 22, dotsY, 7.5, 0, Math.PI * 2); ctx.fill();
-        if (state.theme === "neubrutalism") {
-            ctx.lineWidth = 2; ctx.strokeStyle = "#000000"; ctx.stroke();
+        if (T.wdSq) {
+            ctx.fillRect(dx - 7, dy - 7, 14, 14);
+            ctx.lineWidth = 1.8; ctx.strokeStyle = "#000000"; ctx.strokeRect(dx - 7, dy - 7, 14, 14);
+        } else {
+            ctx.beginPath(); ctx.arc(dx, dy, 7.5, 0, Math.PI * 2); ctx.fill();
         }
     });
-    rrPath(noX, noY, noW, noH, 8);
-    ctx.fillStyle = T.noPillBg; ctx.fill();
-    ctx.lineWidth = 2; ctx.strokeStyle = T.noPillBorder; ctx.stroke();
-    drawTextTrack(noText, noX + noW / 2, noY + noH / 2 + 1, '700 15.5px "JetBrains Mono", monospace', T.noPillText, 0, "center");
+    drawTextTrack(S.fileLabel, M.outerX + 116, M.outerY + M.hdrH / 2, '700 14.5px "JetBrains Mono", monospace', T.hdrText, 0.4, "left");
 
-    // Inner Framed Viewport
+    rrPath(S.noX, S.noY, S.noW, S.noH, 7);
+    ctx.fillStyle = T.noPillBg; ctx.fill();
+    ctx.lineWidth = 1.8; ctx.strokeStyle = T.noPillBorder; ctx.stroke();
+    drawTextTrack(S.noText, S.noX + S.noW / 2, S.noY + S.noH / 2, '700 14.5px "JetBrains Mono", monospace', T.noPillText, 0, "center");
+
+    // Inner Paper Sheet
     const inRad = Math.max(4, T.cardRad - 6);
     ctx.save();
     rrPath(M.bodyX, M.bodyY, M.bodyW, M.bodyH, inRad);
-    ctx.fillStyle = T.innerFill; ctx.fill();
+    ctx.fillStyle = T.paperBg; ctx.fill();
     ctx.clip();
-    ctx.strokeStyle = T.innerGrid; ctx.lineWidth = 1;
+    ctx.strokeStyle = T.paperGrid; ctx.lineWidth = 1;
     for (let gx = M.bodyX; gx < M.bodyX + M.bodyW; gx += 32) { ctx.beginPath(); ctx.moveTo(gx, M.bodyY); ctx.lineTo(gx, M.bodyY + M.bodyH); ctx.stroke(); }
     for (let gy = M.bodyY; gy < M.bodyY + M.bodyH; gy += 32) { ctx.beginPath(); ctx.moveTo(M.bodyX, gy); ctx.lineTo(M.bodyX + M.bodyW, gy); ctx.stroke(); }
     ctx.restore();
+
     rrPath(M.bodyX, M.bodyY, M.bodyW, M.bodyH, inRad);
     ctx.lineWidth = state.theme === "neubrutalism" ? 2.5 : 1.5;
-    ctx.strokeStyle = T.hdrBorder; ctx.stroke();
+    ctx.strokeStyle = T.innerRule; ctx.stroke();
 
-    // Badge Pill
-    const badgeStr = String(state.badge || "SERTIFIKAT").trim().toUpperCase();
-    ctx.font = '700 17px "Chakra Petch", sans-serif';
-    const badgeW = ctx.measureText(badgeStr).width + 44 + Math.max(0, badgeStr.length - 1) * 2.2;
-    rrPath(P.cx - badgeW / 2, P.badgeY, badgeW, P.badgeH, T.badgeRad);
+    const inFx = M.bodyX + 12, inFy = M.bodyY + 12, inFw = M.bodyW - 24, inFh = M.bodyH - 24;
+    ctx.save();
+    ctx.globalAlpha = 0.75;
+    rrPath(inFx, inFy, inFw, inFh, Math.max(2, T.cardRad - 10));
+    ctx.lineWidth = 1; ctx.strokeStyle = T.innerRule; ctx.stroke();
+    ctx.restore();
+
+    const br = 24;
+    ctx.strokeStyle = T.cornerCol; ctx.lineWidth = 3.2; ctx.lineCap = "square";
+    ctx.beginPath();
+    ctx.moveTo(inFx, inFy + br); ctx.lineTo(inFx, inFy); ctx.lineTo(inFx + br, inFy);
+    ctx.moveTo(inFx + inFw - br, inFy); ctx.lineTo(inFx + inFw, inFy); ctx.lineTo(inFx + inFw, inFy + br);
+    ctx.moveTo(inFx, inFy + inFh - br); ctx.lineTo(inFx, inFy + inFh); ctx.lineTo(inFx + br, inFy + inFh);
+    ctx.moveTo(inFx + inFw - br, inFy + inFh); ctx.lineTo(inFx + inFw, inFy + inFh); ctx.lineTo(inFx + inFw, inFy + inFh - br);
+    ctx.stroke();
+
+    // Watermark HIMA IF Logo
+    if (state.showQr && l1) {
+        ctx.save();
+        ctx.globalAlpha = 0.048;
+        const sc = Math.min(420 / l1.width, 420 / l1.height);
+        ctx.drawImage(l1, S.cx - (l1.width * sc) / 2, M.bodyY + M.bodyH / 2 - 10 - (l1.height * sc) / 2, l1.width * sc, l1.height * sc);
+        ctx.restore();
+    }
+
+    drawTextTrack("// OFFICIAL CREDENTIAL", inFx + 28, M.bodyY + 42, '700 12.5px "JetBrains Mono", monospace', T.tagMuted, 1.4, "left");
+
+    // Top-Right Verification QR Box
+    if (state.showQr && S.qrMatrix) {
+        const q = S.qrBox;
+        rrPath(q.x, q.y, q.w, q.h, 8);
+        ctx.fillStyle = "#FFFFFF"; ctx.fill();
+        ctx.lineWidth = 1.8; ctx.strokeStyle = T.qrBorder; ctx.stroke();
+        const cell = q.gridSize / 21;
+        const qx0 = q.x + (q.w - q.gridSize) / 2;
+        const qy0 = q.y + 10;
+        ctx.fillStyle = T.qrInk;
+        for (let r = 0; r < 21; r++) {
+            for (let c = 0; c < 21; c++) {
+                if (S.qrMatrix[r][c]) ctx.fillRect(qx0 + c * cell, qy0 + r * cell, cell, cell);
+            }
+        }
+        drawTextTrack(S.shortHash, q.x + q.w / 2, q.y + q.h - 11, '700 10px "JetBrains Mono", monospace', T.qrInk, 0, "center");
+    }
+
+    // Skewed/Sharp Category Badge
+    ctx.save();
+    ctx.translate(S.cx, S.badgeCy);
+    ctx.rotate((T.badgeSkew * Math.PI) / 180);
+    if (T.badgeShd) {
+        rrPath(-S.badgeW / 2 + 4, -S.badgeH / 2 + 4, S.badgeW, S.badgeH, T.badgeRad);
+        ctx.fillStyle = T.badgeShd; ctx.fill();
+    }
+    rrPath(-S.badgeW / 2, -S.badgeH / 2, S.badgeW, S.badgeH, T.badgeRad);
     ctx.fillStyle = T.badgeFill; ctx.fill();
     if (T.badgeBW > 0) {
         ctx.lineWidth = T.badgeBW; ctx.strokeStyle = T.badgeBorder; ctx.stroke();
     }
-    drawTextTrack(badgeStr, P.cx, P.badgeY + P.badgeH / 2 + 1, '700 17px "Chakra Petch", sans-serif', T.badgeText, 2.2, "center");
-
-    // Two-Tone Headline (explicit wordGap matching SVG output)
-    const [hw1, hw2] = splitHeadlineTwoTone(state.headline);
-    const hFs = computeFitFont(hw1 + (hw2 ? " " + hw2 : ""), 68, 36, "900", '"Outfit", "Space Grotesk", sans-serif', 0.02, 1280);
-    const hFont = `900 ${hFs}px "Outfit", "Space Grotesk", sans-serif`;
-    ctx.font = hFont;
-    const hTrack = 1.2;
-    const w1 = ctx.measureText(hw1).width + Math.max(0, hw1.length - 1) * hTrack;
-    const w2 = hw2 ? (ctx.measureText(hw2).width + Math.max(0, hw2.length - 1) * hTrack) : 0;
-    const wordGap = hw2 ? Math.round(hFs * 0.28) : 0;
-    const hStartX = P.cx - (w1 + wordGap + w2) / 2;
-    drawTextTrack(hw1, hStartX, P.headY - 18, hFont, T.headWord1, hTrack, "left");
-    if (hw2) {
-        drawTextTrack(hw2, hStartX + w1 + wordGap, P.headY - 18, hFont, T.headWord2, hTrack, "left");
-    }
-
-    // Recipient + Underline
-    drawTextTrack("Diberikan kepada:", P.cx, P.leadY - 7, '600 21px "Plus Jakarta Sans", sans-serif', T.leadCol, 0, "center");
-    const recStr = String(state.recipient || "").trim().toUpperCase();
-    const recFs = computeFitFont(recStr, 64, 30, "800", '"Bricolage Grotesque", "Outfit", sans-serif', -0.015, 1340);
-    drawTextTrack(recStr, P.cx, P.recY - 16, `800 ${recFs}px "Bricolage Grotesque", "Outfit", sans-serif`, T.recipientCol, -0.6, "center");
-    ctx.save();
-    ctx.globalAlpha = 0.65;
-    ctx.strokeStyle = T.recLineCol; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(P.cx - 380, P.recLineY); ctx.lineTo(P.cx + 380, P.recLineY); ctx.stroke();
+    drawTextTrack(S.badgeStr, 0, 0, `700 ${S.badgeFs}px "Chakra Petch", sans-serif`, T.badgeText, 2.4, "center");
     ctx.restore();
 
+    // Main Two-Tone Headline + Geometric Underline
+    const hFont = `900 ${S.hFs}px "Outfit", "Space Grotesk", sans-serif`;
+    drawTextTrack(S.hw1, S.hStartX, S.headCy, hFont, T.headWord1, S.hTrack, "left");
+    if (S.hw2) {
+        drawTextTrack(S.hw2, S.hw2X, S.headCy, hFont, T.headWord2, S.hTrack, "left");
+    }
+    rrPath(S.cx - 72, S.accentBarY, 110, 6, 3); ctx.fillStyle = T.accentBar1; ctx.fill();
+    rrPath(S.cx + 46, S.accentBarY, 26, 6, 3); ctx.fillStyle = T.accentBar2; ctx.fill();
+
+    // Lead + Recipient Nameplate
+    drawTextTrack("Dengan bangga diberikan kepada:", S.cx, S.leadCy, '600 19.5px "Plus Jakarta Sans", sans-serif', T.leadCol, 0, "center");
+    rrPath(S.plateX, S.plateY, S.plateW, S.plateH, T.topicRad);
+    ctx.fillStyle = T.plateBg; ctx.fill();
+    ctx.save();
+    rrPath(S.plateX, S.plateY, S.plateW, S.plateH, T.topicRad);
+    ctx.clip();
+    ctx.fillStyle = T.plateBottom;
+    ctx.fillRect(S.plateX, S.plateY + S.plateH - 4.5, S.plateW, 6);
+    ctx.restore();
+    rrPath(S.plateX, S.plateY, S.plateW, S.plateH, T.topicRad);
+    ctx.lineWidth = 1.6; ctx.strokeStyle = T.plateBorder; ctx.stroke();
+    drawTextTrack(S.recStr, S.cx, S.recCy, `800 ${S.recFs}px "Bricolage Grotesque", "Outfit", sans-serif`, T.recipientCol, -0.6, "center");
+
     // Body Paragraph
-    const bodyLines = wrapTextLines(state.bodyText, '600 22px "Plus Jakarta Sans", sans-serif', 1180, 3);
-    bodyLines.forEach((line, idx) => {
-        drawTextTrack(line, P.cx, P.bodyStartY + idx * 33 - 7, '600 22px "Plus Jakarta Sans", sans-serif', T.bodyCol, 0, "center");
+    S.bodyLines.forEach((line, idx) => {
+        drawTextTrack(line, S.cx, S.bodyStartCy + idx * S.bodyLH, `600 ${S.bodyFs}px "Plus Jakarta Sans", sans-serif`, T.bodyCol, 0, "center");
     });
 
-    // Optional Topic Box
-    if (state.showTopic && String(state.topicBox || "").trim()) {
-        const tpStr = String(state.topicBox).trim();
-        const tpFs = computeFitFont(tpStr, 23, 15, "700", '"Space Grotesk", "Plus Jakarta Sans", sans-serif', 0, 1140);
-        const tpFont = `700 ${tpFs}px "Space Grotesk", "Plus Jakarta Sans", sans-serif`;
-        ctx.font = tpFont;
-        const tpW = Math.min(1260, Math.max(540, ctx.measureText(tpStr).width + 76));
-        const tpH = 58;
-        rrPath(P.cx - tpW / 2, P.topicY - tpH / 2, tpW, tpH, T.topicRad);
+    // Middle Highlight Cards (Topic + Bento Meta Strip)
+    if (S.topicRect) {
+        const tr = S.topicRect;
+        rrPath(tr.x, tr.y, tr.w, tr.h, T.topicRad);
         ctx.fillStyle = T.topicBg; ctx.fill();
-        ctx.lineWidth = state.theme === "neubrutalism" ? 3 : 2;
-        ctx.strokeStyle = T.topicBorder; ctx.stroke();
-        drawTextTrack(tpStr, P.cx, P.topicY + 1, tpFont, T.topicText, 0, "center");
+        ctx.lineWidth = state.theme === "neubrutalism" ? 2.8 : 1.8; ctx.strokeStyle = T.topicBorder; ctx.stroke();
+        ctx.save();
+        rrPath(tr.x, tr.y, tr.w, tr.h, T.topicRad);
+        ctx.clip();
+        ctx.fillStyle = T.topicAccent;
+        ctx.fillRect(tr.x, tr.y, 10, tr.h);
+        ctx.restore();
+        drawTextTrack("MATERI YANG DISAMPAIKAN", S.cx, tr.y + 22, '700 11px "JetBrains Mono", monospace', T.metaLabel, 2, "center");
+        drawTextTrack(tr.text, S.cx, tr.y + tr.h - 24, `700 ${tr.fs}px "Space Grotesk", "Plus Jakarta Sans", sans-serif`, T.topicText, 0, "center");
+    }
+
+    if (S.metaRect) {
+        const mr = S.metaRect;
+        rrPath(mr.x, mr.y, mr.w, mr.h, T.topicRad);
+        ctx.fillStyle = T.metaBg; ctx.fill();
+        ctx.lineWidth = state.theme === "neubrutalism" ? 2.5 : 1.5; ctx.strokeStyle = T.metaBorder; ctx.stroke();
+        const colW = mr.w / 3;
+        S.metaCells.forEach((cell, idx) => {
+            const cellCx = mr.x + colW * (idx + 0.5);
+            if (idx > 0) {
+                ctx.strokeStyle = T.metaBorder; ctx.lineWidth = 1.5;
+                ctx.beginPath(); ctx.moveTo(mr.x + colW * idx, mr.y + 14); ctx.lineTo(mr.x + colW * idx, mr.y + mr.h - 14); ctx.stroke();
+            }
+            const valFs = computeFitFont(cell.value, mr.h > 80 ? 19 : 16.5, 12, "700", '"Space Grotesk", sans-serif', 0, colW - 36);
+            drawTextTrack(cell.label, cellCx, mr.y + (mr.h > 80 ? 32 : 21), '700 11px "JetBrains Mono", monospace', T.metaLabel, 1.6, "center");
+            drawTextTrack(cell.value, cellCx, mr.y + (mr.h > 80 ? 68 : 44), `700 ${valFs}px "Space Grotesk", sans-serif`, T.metaVal, 0, "center");
+        });
+    }
+
+    // Center Circular Official Seal
+    if (state.showSeal) {
+        const { cx: sx, cy: sy, r: sr, hash } = S.seal;
+        const ink = T.sealInk;
+        const trackR = sr - 16.5;
+        ctx.save();
+        ctx.globalAlpha = 0.88;
+        ctx.translate(sx, sy);
+        ctx.rotate((-8 * Math.PI) / 180);
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 3.2; ctx.beginPath(); ctx.arc(0, 0, sr, 0, Math.PI * 2); ctx.stroke();
+        ctx.save(); ctx.setLineDash([4, 3.5]); ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(0, 0, sr - 6, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+        ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(0, 0, sr - 27, 0, Math.PI * 2); ctx.stroke();
+
+        const topStr = "* HIMA INFORMATIKA *";
+        const botStr = "IDE LPKIA BANDUNG";
+        ctx.fillStyle = ink; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.font = '700 9px "Chakra Petch", sans-serif';
+        Array.from(topStr).forEach((ch, i) => {
+            const deg = (i - (topStr.length - 1) / 2) * 8.6;
+            ctx.save(); ctx.rotate((deg * Math.PI) / 180); ctx.fillText(ch, 0, -trackR); ctx.restore();
+        });
+        ctx.font = '700 8.8px "Chakra Petch", sans-serif';
+        Array.from(botStr).forEach((ch, i) => {
+            const deg = ((botStr.length - 1) / 2 - i) * 8.8;
+            ctx.save(); ctx.rotate((deg * Math.PI) / 180); ctx.fillText(ch, 0, trackR); ctx.restore();
+        });
+
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(-26, -14); ctx.lineTo(26, -14); ctx.moveTo(-26, 12); ctx.lineTo(26, 12); ctx.stroke();
+        drawTextTrack("HMIF", 0, -1, '900 18.5px "Outfit", sans-serif', ink, 1.2, "center");
+        drawTextTrack("VERIFIED 2026", 0, 21.5, '700 7.4px "JetBrains Mono", monospace', ink, 0.2, "center");
+        ctx.restore();
+        drawTextTrack(`DIGITAL SEAL • ${hash}`, S.cx, S.sigNimCy, '700 11px "JetBrains Mono", monospace', T.tagMuted, 1.1, "center");
     }
 
     // 2 Signatures
     const drawSigCanvas = (idx, sigX, role, name, nim, im, vecCol) => {
-        drawTextTrack(role, sigX, P.sigRoleY - 6, '600 19px "Plus Jakarta Sans", sans-serif', T.sigRoleCol, 0, "center");
+        drawTextTrack(role, sigX, S.sigRoleCy, '600 18.5px "Plus Jakarta Sans", sans-serif', T.sigRoleCol, 0, "center");
         if (im) {
-            const bw = 230, bh = 72;
+            const bw = 230, bh = 76;
             const sc = Math.min(bw / im.width, bh / im.height);
-            ctx.drawImage(im, sigX - (im.width * sc) / 2, P.sigLineY - 76 + (bh - im.height * sc) / 2, im.width * sc, im.height * sc);
+            ctx.drawImage(im, sigX - (im.width * sc) / 2, S.sigLineY - 82 + (bh - im.height * sc) / 2, im.width * sc, im.height * sc);
         } else if (state.showVectorSig) {
             ctx.save();
-            ctx.strokeStyle = vecCol; ctx.lineWidth = 4.2; ctx.lineCap = "round"; ctx.lineJoin = "round";
+            ctx.strokeStyle = vecCol; ctx.lineWidth = 2.4; ctx.lineCap = "round"; ctx.lineJoin = "round";
             ctx.beginPath();
             if (idx === 0) {
-                ctx.moveTo(sigX - 88, P.sigLineY - 18);
-                ctx.bezierCurveTo(sigX - 72, P.sigLineY - 62, sigX - 48, P.sigLineY - 62, sigX - 42, P.sigLineY - 22);
-                ctx.bezierCurveTo(sigX - 36, P.sigLineY - 46, sigX - 18, P.sigLineY - 52, sigX - 8, P.sigLineY - 20);
-                ctx.bezierCurveTo(sigX + 4, P.sigLineY - 40, sigX + 22, P.sigLineY - 38, sigX + 34, P.sigLineY - 24);
-                ctx.quadraticCurveTo(sigX + 64, P.sigLineY - 30, sigX + 92, P.sigLineY - 18);
+                ctx.moveTo(sigX - 54, S.sigLineY - 18);
+                ctx.bezierCurveTo(sigX - 42, S.sigLineY - 62, sigX - 18, S.sigLineY - 58, sigX - 24, S.sigLineY - 24);
+                ctx.bezierCurveTo(sigX - 28, S.sigLineY - 10, sigX - 4, S.sigLineY - 38, sigX + 12, S.sigLineY - 34);
+                ctx.lineTo(sigX + 58, S.sigLineY - 26);
             } else {
-                ctx.moveTo(sigX - 84, P.sigLineY - 20);
-                ctx.bezierCurveTo(sigX - 66, P.sigLineY - 60, sigX - 42, P.sigLineY - 56, sigX - 30, P.sigLineY - 22);
-                ctx.bezierCurveTo(sigX - 18, P.sigLineY - 50, sigX + 6, P.sigLineY - 48, sigX + 18, P.sigLineY - 22);
-                ctx.quadraticCurveTo(sigX + 54, P.sigLineY - 26, sigX + 86, P.sigLineY - 20);
+                ctx.moveTo(sigX - 48, S.sigLineY - 22);
+                ctx.bezierCurveTo(sigX - 28, S.sigLineY - 64, sigX - 8, S.sigLineY - 54, sigX - 14, S.sigLineY - 20);
+                ctx.bezierCurveTo(sigX - 18, S.sigLineY - 10, sigX + 12, S.sigLineY - 36, sigX + 52, S.sigLineY - 24);
             }
             ctx.stroke();
             ctx.restore();
         }
-        ctx.strokeStyle = T.sigLineCol; ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.moveTo(sigX - 160, P.sigLineY); ctx.lineTo(sigX + 160, P.sigLineY); ctx.stroke();
-        drawTextTrack(String(name || "").toUpperCase(), sigX, P.sigLineY + 25, '800 22px "Space Grotesk", sans-serif', T.sigNameCol, 0.8, "center");
-        drawTextTrack(String(nim || "").toUpperCase(), sigX, P.sigLineY + 51, '700 15px "JetBrains Mono", monospace', T.sigNimCol, 0, "center");
+        ctx.strokeStyle = T.sigLineCol; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(sigX - 145, S.sigLineY); ctx.lineTo(sigX + 145, S.sigLineY); ctx.stroke();
+        drawTextTrack(String(name || "").toUpperCase(), sigX, S.sigNameCy, '800 21px "Space Grotesk", sans-serif', T.sigNameCol, 0.7, "center");
+        drawTextTrack(String(nim || "").toUpperCase(), sigX, S.sigNimCy, '700 14.5px "JetBrains Mono", monospace', T.sigNimCol, 0, "center");
     };
-    drawSigCanvas(0, 500, state.sig1Role, state.sig1Name, state.sig1Nim, s0, T.sigVec1);
-    drawSigCanvas(1, CERT_W - 500, state.sig2Role, state.sig2Name, state.sig2Nim, s1, T.sigVec2);
+    drawSigCanvas(0, S.sig1X, state.sig1Role, state.sig1Name, state.sig1Nim, s0, T.sigVec1);
+    drawSigCanvas(1, S.sig2X, state.sig2Role, state.sig2Name, state.sig2Nim, s1, T.sigVec2);
 
     ctx.restore();
 
@@ -1248,7 +1746,7 @@ async function renderCertificateToCanvas(scale = 2) {
     ctx.strokeStyle = T.cardBorder;
     ctx.stroke();
 
-    // 5. Full-Width Bottom Bar
+    // 6. Full-Width Bottom Bar
     ctx.fillStyle = T.ftrBg;
     ctx.fillRect(0, M.ftrY, CERT_W, M.ftrH);
     if (T.ftrBorder !== "transparent") {
@@ -1257,12 +1755,12 @@ async function renderCertificateToCanvas(scale = 2) {
     }
     const fMid = M.ftrY + M.ftrH / 2;
     ctx.strokeStyle = T.ftrIcon; ctx.lineWidth = 2.4;
-    rrPath(56, fMid - 12, 24, 24, 6); ctx.stroke();
-    ctx.beginPath(); ctx.arc(68, fMid, 5, 0, Math.PI * 2); ctx.stroke();
-    ctx.fillStyle = T.ftrIcon; ctx.beginPath(); ctx.arc(74, fMid - 6, 1.4, 0, Math.PI * 2); ctx.fill();
-    drawTextTrack(state.igHandle, 92, fMid + 1, '700 20px "Space Grotesk", sans-serif', T.ftrText, 0, "left");
-    drawTextTrack(String(state.cityDate || "").toUpperCase(), CERT_W / 2, fMid + 1, '700 16px "JetBrains Mono", monospace', T.ftrText, 1.6, "center");
-    drawTextTrack(String(state.website || "").toUpperCase(), CERT_W - 56, fMid + 1, '700 19px "Space Grotesk", sans-serif', T.ftrText, 0.6, "right");
+    rrPath(94, fMid - 12, 24, 24, 6); ctx.stroke();
+    ctx.beginPath(); ctx.arc(106, fMid, 5, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = T.ftrIcon; ctx.beginPath(); ctx.arc(112, fMid - 6, 1.4, 0, Math.PI * 2); ctx.fill();
+    drawTextTrack(state.igHandle, 130, fMid, '700 19px "Space Grotesk", sans-serif', T.ftrText, 0, "left");
+    drawTextTrack(String(state.cityDate || "").toUpperCase(), S.cx, fMid, '700 16px "JetBrains Mono", monospace', T.ftrText, 1.6, "center");
+    drawTextTrack(String(state.website || "").toUpperCase(), CERT_W - 94, fMid, '700 19px "Space Grotesk", sans-serif', T.ftrText, 0.6, "right");
 
     return canvas;
 }
@@ -1433,6 +1931,8 @@ function syncInputsFromState() {
     setV("inRecipient", state.recipient);
     setV("inBodyText", state.bodyText);
     setV("inTopicBox", state.topicBox);
+    setV("inMetaEvent", state.metaEvent);
+    setV("inMetaRole", state.metaRole);
     setV("inWallWords", state.wallWords);
     setV("inSig1Role", state.sig1Role);
     setV("inSig1Name", state.sig1Name);
@@ -1443,9 +1943,13 @@ function syncInputsFromState() {
 
     const chkT = document.getElementById("chkShowTopic");
     if (chkT) chkT.checked = Boolean(state.showTopic);
+    const chkM = document.getElementById("chkShowMeta");
+    if (chkM) chkM.checked = Boolean(state.showMeta);
     const chkV = document.getElementById("chkVectorSig");
     if (chkV) chkV.checked = Boolean(state.showVectorSig);
     document.getElementById("inTopicBox")?.classList.toggle("opacity-45", !state.showTopic);
+    document.getElementById("inMetaEvent")?.classList.toggle("opacity-45", !state.showMeta);
+    document.getElementById("inMetaRole")?.classList.toggle("opacity-45", !state.showMeta);
 
     [0, 1, 2].forEach(i => {
         const prev = document.getElementById(`prevLogo${i + 1}`);
@@ -1469,8 +1973,11 @@ function onFieldEdit() {
     state.recipient = val("inRecipient", state.recipient);
     state.bodyText = val("inBodyText", state.bodyText);
     state.topicBox = val("inTopicBox", state.topicBox);
+    state.metaEvent = val("inMetaEvent", state.metaEvent);
+    state.metaRole = val("inMetaRole", state.metaRole);
     state.wallWords = val("inWallWords", state.wallWords);
     state.showTopic = Boolean(document.getElementById("chkShowTopic")?.checked);
+    state.showMeta = Boolean(document.getElementById("chkShowMeta")?.checked);
     state.showVectorSig = Boolean(document.getElementById("chkVectorSig")?.checked);
     state.sig1Role = val("inSig1Role", state.sig1Role);
     state.sig1Name = val("inSig1Name", state.sig1Name);
@@ -1479,6 +1986,8 @@ function onFieldEdit() {
     state.sig2Name = val("inSig2Name", state.sig2Name);
     state.sig2Nim = val("inSig2Nim", state.sig2Nim);
     document.getElementById("inTopicBox")?.classList.toggle("opacity-45", !state.showTopic);
+    document.getElementById("inMetaEvent")?.classList.toggle("opacity-45", !state.showMeta);
+    document.getElementById("inMetaRole")?.classList.toggle("opacity-45", !state.showMeta);
     saveState();
     renderPreview();
 }
@@ -1502,6 +2011,20 @@ function setTheme(themeKey) {
 
 function toggleAccents() {
     state.showAccents = !state.showAccents;
+    updateButtons();
+    saveState();
+    renderPreview();
+}
+
+function toggleSeal() {
+    state.showSeal = !state.showSeal;
+    updateButtons();
+    saveState();
+    renderPreview();
+}
+
+function toggleQr() {
+    state.showQr = !state.showQr;
     updateButtons();
     saveState();
     renderPreview();
@@ -1563,6 +2086,15 @@ function resetDefaults() {
     renderPreview();
 }
 
+function updateToggleButton(btnId, lblId, isOn) {
+    const btn = document.getElementById(btnId);
+    const lbl = document.getElementById(lblId);
+    if (!btn || !lbl) return;
+    btn.classList.toggle("bg-[#15803D]", isOn);
+    btn.classList.toggle("bg-[#CA2C2A]", !isOn);
+    lbl.textContent = isOn ? "ON" : "OFF";
+}
+
 function updateButtons() {
     ["pemateri", "kader"].forEach(k => {
         const b = document.getElementById(`btn-preset-${k}`);
@@ -1577,13 +2109,9 @@ function updateButtons() {
             ? "thm-btn btn-brutal px-2.5 py-2 bg-[#FCD34D] text-black border-2 border-black shadow-[3px_3px_0_#000] flex items-center justify-between cursor-pointer"
             : "thm-btn btn-brutal px-2.5 py-2 bg-[#162C4E] text-white border-2 border-black shadow-[2px_2px_0_#000] flex items-center justify-between cursor-pointer";
     });
-    const acBtn = document.getElementById("btnAccents");
-    const acLbl = document.getElementById("lblAccentsState");
-    if (acBtn && acLbl) {
-        acBtn.classList.toggle("bg-[#15803D]", state.showAccents);
-        acBtn.classList.toggle("bg-[#CA2C2A]", !state.showAccents);
-        acLbl.textContent = state.showAccents ? "ON" : "OFF";
-    }
+    updateToggleButton("btnSeal", "lblSealState", state.showSeal);
+    updateToggleButton("btnQr", "lblQrState", state.showQr);
+    updateToggleButton("btnAccents", "lblAccentsState", state.showAccents);
     const thLbl = document.getElementById("lblActiveTheme");
     if (thLbl) thLbl.textContent = state.theme;
 }
