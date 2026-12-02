@@ -737,6 +737,141 @@
         }
         .layout-4 .l4-logos-left { display: flex; align-items: center; gap: 8px; }
 
+        /* ================= LAYOUT 4: PROFIL PEMATERI MODE (IG FEED 4:5 & REELS 9:16) ================= */
+        .sp-only { display: none !important; }
+        .poster-canvas.layout-4.mode-profil-pemateri .sp-only { display: block !important; }
+        .poster-canvas.layout-4.mode-profil-pemateri .sp-only-flex { display: flex !important; }
+        .poster-canvas.layout-4.mode-profil-pemateri .sp-hide { display: none !important; }
+
+        .poster-canvas.layout-4.mode-profil-pemateri .l4-stack-stage { width: 760px; height: 940px; }
+        .poster-canvas.layout-4.mode-profil-pemateri.ratio-9-16 .l4-stack-stage { width: 820px; height: 1280px; }
+        .poster-canvas.layout-4.mode-profil-pemateri.ratio-1-1  .l4-stack-stage { width: 700px; height: 730px; }
+
+        .poster-canvas.layout-4.mode-profil-pemateri .l4-card-hdr { height: 74px; }
+        .poster-canvas.layout-4.mode-profil-pemateri.ratio-9-16 .l4-card-hdr { height: 82px; }
+        .poster-canvas.layout-4.mode-profil-pemateri.ratio-1-1  .l4-card-hdr { height: 64px; }
+
+        .poster-canvas.layout-4.mode-profil-pemateri .l4-card-ftr { height: 156px; padding: 6px 24px 0 24px; }
+        .poster-canvas.layout-4.mode-profil-pemateri.ratio-9-16 .l4-card-ftr { height: 184px; padding: 8px 26px 0 26px; }
+        .poster-canvas.layout-4.mode-profil-pemateri.ratio-1-1  .l4-card-ftr { height: 136px; padding: 4px 20px 0 20px; }
+
+        .poster-canvas.layout-4.mode-profil-pemateri .l4-props-cluster { right: -52px; bottom: 52px; width: 192px; height: 192px; }
+        .poster-canvas.layout-4.mode-profil-pemateri.ratio-9-16 .l4-props-cluster { right: -56px; bottom: 70px; width: 214px; height: 214px; }
+        .poster-canvas.layout-4.mode-profil-pemateri.ratio-1-1  .l4-props-cluster { right: -44px; bottom: 42px; width: 164px; height: 164px; }
+
+        .l4-win-slot { margin-left: 4px; padding: 1px 7px; border-radius: 4px; background: rgba(255, 255, 255, 0.16); font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 11.5px; letter-spacing: 0.08em; opacity: 0.92; }
+
+        .l4-sp-body { position: relative; z-index: 2; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+        .l4-sp-photo-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .l4-sp-photo-img { position: absolute; max-width: none; pointer-events: none; z-index: 2; }
+
+        .l4-sp-placeholder { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 20px; }
+        .l4-sp-hole-overlay {
+            position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center;
+            background-color: #FFFFFF;
+            background-image:
+                linear-gradient(45deg, #DDE6F2 25%, transparent 25%),
+                linear-gradient(-45deg, #DDE6F2 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #DDE6F2 75%),
+                linear-gradient(-45deg, transparent 75%, #DDE6F2 75%);
+            background-size: 32px 32px;
+            background-position: 0 0, 0 16px, 16px -16px, -16px 0;
+        }
+        .l4-sp-hole-overlay::after { content: ''; position: absolute; inset: 14px; border: 2px dashed rgba(15, 23, 42, 0.35); pointer-events: none; }
+
+        .l4-sp-nameplate {
+            position: relative; z-index: 5; height: 148px; flex-shrink: 0;
+            padding: 24px 22px 14px; box-sizing: border-box;
+            display: flex; flex-direction: column; justify-content: center; gap: 5px;
+        }
+        .ratio-9-16 .l4-sp-nameplate { height: 184px; padding: 28px 26px 16px; gap: 7px; }
+        .ratio-1-1  .l4-sp-nameplate { height: 128px; padding: 20px 18px 12px; gap: 4px; }
+
+        .l4-sp-role-tag {
+            position: absolute; left: 22px; top: -19px; z-index: 8;
+            height: 36px; padding: 0 16px; display: inline-flex; align-items: center; gap: 8px;
+            font-family: 'Silkscreen', monospace; font-weight: 700; font-size: 16px; letter-spacing: 0.09em;
+            line-height: 1; text-transform: uppercase; transform: rotate(-1.5deg); box-sizing: border-box;
+        }
+        .ratio-9-16 .l4-sp-role-tag { left: 26px; top: -21px; height: 40px; padding: 0 18px; font-size: 18px; }
+        .ratio-1-1  .l4-sp-role-tag { left: 18px; top: -17px; height: 32px; padding: 0 14px; font-size: 14px; }
+
+        .l4-sp-ev-tag {
+            position: absolute; right: 22px; top: 10px;
+            font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85;
+        }
+        .ratio-9-16 .l4-sp-ev-tag { right: 26px; top: 12px; font-size: 14px; }
+
+        .l4-sp-name {
+            font-family: 'Barlow Condensed', 'Space Grotesk', sans-serif; font-weight: 900;
+            line-height: 0.98; letter-spacing: 0.01em; text-transform: uppercase;
+            display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .l4-sp-title {
+            font-family: 'Plus Jakarta Sans', 'Space Grotesk', sans-serif; font-weight: 700;
+            font-size: 18px; line-height: 1.24;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .ratio-9-16 .l4-sp-title { font-size: 21px; }
+        .ratio-1-1  .l4-sp-title { font-size: 16px; }
+
+        .l4-sp-ftr { padding-right: 132px; }
+        .ratio-9-16 .l4-sp-ftr { padding-right: 142px; }
+        .ratio-1-1  .l4-sp-ftr { padding-right: 114px; }
+        .l4-sp-ftr-kicker { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+        .l4-sp-materi-pill {
+            display: inline-flex; align-items: center; padding: 2px 8px;
+            font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+        }
+        .l4-sp-ftr-topic {
+            font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif; font-weight: 700;
+            font-size: 17px; line-height: 1.26;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .ratio-9-16 .l4-sp-ftr-topic { font-size: 19px; }
+        .ratio-1-1  .l4-sp-ftr-topic { font-size: 15px; -webkit-line-clamp: 2; }
+        .poster-canvas.mode-profil-pemateri .l4-loc { margin-top: 4px; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .poster-canvas.mode-profil-pemateri.ratio-9-16 .l4-loc { font-size: 15.5px; margin-top: 6px; }
+
+        /* Theme Tokens: Profil Pemateri Layout 4 */
+        .layout-4.style-neubrutalism .l4-win-slot,
+        .layout-4.style-dark-code .l4-win-slot { background: rgba(255, 255, 255, 0.16); }
+        .layout-4.style-glass .l4-win-slot,
+        .layout-4.style-modern .l4-win-slot { background: rgba(18, 48, 90, 0.10); }
+
+        .layout-4.style-neubrutalism .l4-sp-photo-stage { border-bottom: 3.5px solid #000000; }
+        .layout-4.style-neubrutalism .l4-sp-nameplate { background: #1A467C; color: #FFFFFF; }
+        .layout-4.style-neubrutalism .l4-sp-role-tag { background: #CA2C2A; color: #FFFFFF; border: 3px solid #000000; box-shadow: 4px 4px 0 #000000; border-radius: 0; }
+        .layout-4.style-neubrutalism .l4-sp-ev-tag { color: #FCD34D; }
+        .layout-4.style-neubrutalism .l4-sp-title { color: #FCD34D; }
+        .layout-4.style-neubrutalism .l4-sp-materi-pill { background: #CA2C2A; color: #FFFFFF; border: 2px solid #000000; border-radius: 0; }
+        .layout-4.style-neubrutalism .l4-sp-sil { color: #1A467C; }
+
+        .layout-4.style-glass .l4-sp-photo-stage { border-bottom: 1.5px solid rgba(255,255,255,0.95); }
+        .layout-4.style-glass .l4-sp-nameplate { background: rgba(255, 255, 255, 0.88); color: #0F294A; }
+        .layout-4.style-glass .l4-sp-role-tag { background: #2563EB; color: #FFFFFF; border: 1.5px solid rgba(255,255,255,0.92); box-shadow: 0 8px 18px rgba(37, 99, 235, 0.30); border-radius: 8px; font-family: 'Space Grotesk', sans-serif; }
+        .layout-4.style-glass .l4-sp-ev-tag { color: #1E40AF; }
+        .layout-4.style-glass .l4-sp-name { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; }
+        .layout-4.style-glass .l4-sp-title { color: #2563EB; }
+        .layout-4.style-glass .l4-sp-materi-pill { background: #2563EB; color: #FFFFFF; border-radius: 6px; }
+        .layout-4.style-glass .l4-sp-sil { color: #1E40AF; }
+
+        .layout-4.style-dark-code .l4-sp-photo-stage { border-bottom: 2.5px solid rgba(56, 189, 248, 0.65); }
+        .layout-4.style-dark-code .l4-sp-nameplate { background: #0F2342; color: #F8FAFC; }
+        .layout-4.style-dark-code .l4-sp-role-tag { background: #FCD34D; color: #0B192E; border: 2.5px solid #000000; box-shadow: 4px 4px 0 #000000; border-radius: 6px; }
+        .layout-4.style-dark-code .l4-sp-ev-tag { color: #38BDF8; }
+        .layout-4.style-dark-code .l4-sp-title { color: #38BDF8; }
+        .layout-4.style-dark-code .l4-sp-materi-pill { background: #1A365D; color: #38BDF8; border: 1.5px solid #38BDF8; border-radius: 5px; }
+        .layout-4.style-dark-code .l4-sp-sil { color: #38BDF8; }
+
+        .layout-4.style-modern .l4-sp-photo-stage { border-bottom: 2px solid rgba(255, 255, 255, 0.25); }
+        .layout-4.style-modern .l4-sp-nameplate { background: #12305A; color: #FFFFFF; }
+        .layout-4.style-modern .l4-sp-role-tag { background: #FDD34D; color: #12305A; box-shadow: 0 8px 18px rgba(6, 20, 44, 0.34); border-radius: 8px; }
+        .layout-4.style-modern .l4-sp-ev-tag { color: #93C5FD; }
+        .layout-4.style-modern .l4-sp-title { color: #FDD34D; }
+        .layout-4.style-modern .l4-sp-materi-pill { background: #FDD34D; color: #12305A; border-radius: 6px; }
+        .layout-4.style-modern .l4-sp-sil { color: #FDD34D; }
+
         /* ================= LAYOUT 5: PINNED NOTE / MADING PIN 3D ================= */
         .poster-canvas.mode-coming-soon .layout-5-root .l5-countdown-only { display: none !important; }
 
@@ -2960,6 +3095,10 @@
                         <span class="w-2.5 h-2.5 rounded-full bg-[#EF4444] border border-white inline-block"></span>
                         <span>LIVE REPORT (Frame Bolong 1-5)</span>
                     </button>
+                    <button type="button" onclick="setHeroPreset('PROFIL PEMATERI')" id="preset-PROFIL PEMATERI" class="btn-brutal w-full py-1.5 bg-[#162C4E] text-white border-2 border-black text-[11px] font-extrabold uppercase tracking-wider shadow-[2px_2px_0_#000000] flex items-center justify-center gap-2 cursor-pointer">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8] border border-white inline-block"></span>
+                        <span>PROFIL PEMATERI (Layout 4 IG/Reels)</span>
+                    </button>
                 </div>
 
                 <!-- PANEL KHUSUS LIVE REPORT (MUNCUL SAAT MODE LIVE REPORT) -->
@@ -2992,6 +3131,87 @@
                     </div>
                 </div>
 
+                <!-- PANEL KHUSUS PROFIL PEMATERI (MUNCUL SAAT MODE PROFIL PEMATERI) -->
+                <div id="speakerFieldsWrap" class="hidden bg-[#0B192E] border-2 border-[#38BDF8] p-2.5 space-y-2.5 shadow-[3px_3px_0_#000000]">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#38BDF8] flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-[#38BDF8] inline-block"></span> Profil Pemateri
+                        </span>
+                        <span class="text-[9px] font-code text-[#FCD34D]">Layout 4 • IG/Reels</span>
+                    </div>
+
+                    <!-- Switcher 3 Slot Pemateri -->
+                    <div class="space-y-1">
+                        <span class="text-[9px] font-bold uppercase text-white/60 block">Slot Cepat (3 Pemateri)</span>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <button type="button" onclick="selectSpeakerSlot(0)" id="btnSpeakerSlot0" class="btn-brutal py-1 bg-[#38BDF8] text-[#0B192E] border border-black text-[10px] font-extrabold uppercase cursor-pointer">Pemateri 1</button>
+                            <button type="button" onclick="selectSpeakerSlot(1)" id="btnSpeakerSlot1" class="btn-brutal py-1 bg-[#162C4E] text-white border border-black text-[10px] font-extrabold uppercase cursor-pointer">Pemateri 2</button>
+                            <button type="button" onclick="selectSpeakerSlot(2)" id="btnSpeakerSlot2" class="btn-brutal py-1 bg-[#162C4E] text-white border border-black text-[10px] font-extrabold uppercase cursor-pointer">Pemateri 3</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="text-[9.5px] font-bold uppercase text-white/75 block mb-1">Badge Peran</label>
+                            <input id="inSpeakerRole" type="text" value="PEMATERI 01" oninput="handleSpeakerFieldInput()" class="w-full px-2 py-1.5 bg-[#122645] border border-black text-xs font-bold text-white focus:border-[#38BDF8] focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="text-[9.5px] font-bold uppercase text-white/75 block mb-1">Tab Window</label>
+                            <input id="inSpeakerFile" type="text" value="pemateri_01.tsx" oninput="handleSpeakerFieldInput()" class="w-full px-2 py-1.5 bg-[#122645] border border-black text-xs font-code text-white focus:border-[#38BDF8] focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-[9.5px] font-bold uppercase text-white/75 block mb-1">Nama Lengkap &amp; Gelar</label>
+                        <input id="inSpeakerName" type="text" value="NAMA PEMATERI 1" oninput="handleSpeakerFieldInput()" class="w-full px-2 py-1.5 bg-[#122645] border border-black text-xs font-bold text-white focus:border-[#38BDF8] focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="text-[9.5px] font-bold uppercase text-white/75 block mb-1">Jabatan / Instansi</label>
+                        <input id="inSpeakerTitle" type="text" value="Software Engineer • Alumni HIMA IF" oninput="handleSpeakerFieldInput()" class="w-full px-2 py-1.5 bg-[#122645] border border-black text-xs font-bold text-white focus:border-[#38BDF8] focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="text-[9.5px] font-bold uppercase text-white/75 block mb-1">Judul / Topik Materi</label>
+                        <input id="inSpeakerTopic" type="text" value="Membangun Mindset Mahasiswa Informatika di Era Digital" oninput="handleSpeakerFieldInput()" class="w-full px-2 py-1.5 bg-[#122645] border border-black text-xs font-bold text-white focus:border-[#38BDF8] focus:outline-none">
+                    </div>
+
+                    <div class="pt-1.5 border-t border-white/10 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[9.5px] font-bold uppercase text-white/80">Foto Pemateri</span>
+                            <button type="button" onclick="clearSpeakerPhoto()" id="btnClearSpeakerPhoto" class="hidden px-2 py-0.5 bg-[#CA2C2A] text-white border border-black text-[9px] font-extrabold uppercase cursor-pointer">Hapus Foto</button>
+                        </div>
+                        <input id="inSpeakerPhotoFile" type="file" accept="image/*" onchange="handleSpeakerPhotoUpload(this)" class="w-full text-[10px] text-white/80 file:mr-2 file:py-1 file:px-2 file:border file:border-black file:bg-[#38BDF8] file:text-[#0B192E] file:text-[9.5px] file:font-extrabold file:uppercase file:cursor-pointer cursor-pointer">
+
+                        <!-- Framing Controls: Zoom, Pan X, Pan Y -->
+                        <div class="bg-[#071120] border border-white/10 p-2 space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[9px] font-bold uppercase text-[#93C5FD]">Framing Foto</span>
+                                <button type="button" onclick="resetSpeakerCrop()" class="text-[9px] font-bold text-[#FCD34D] hover:underline cursor-pointer">Reset Posisi</button>
+                            </div>
+                            <label class="block text-[9.5px] font-semibold text-white/80">
+                                <span class="flex justify-between"><span>Zoom</span><span id="lblSpeakerZoom" class="font-code text-[#38BDF8]">100%</span></span>
+                                <input id="inSpeakerZoom" type="range" min="100" max="260" step="2" value="100" oninput="handleSpeakerFieldInput()" class="w-full accent-[#38BDF8] h-1.5 cursor-pointer">
+                            </label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <label class="block text-[9.5px] font-semibold text-white/80">
+                                    <span class="flex justify-between"><span>Geser X</span><span id="lblSpeakerPanX" class="font-code text-[#38BDF8]">0%</span></span>
+                                    <input id="inSpeakerPanX" type="range" min="-50" max="50" step="1" value="0" oninput="handleSpeakerFieldInput()" class="w-full accent-[#38BDF8] h-1.5 cursor-pointer">
+                                </label>
+                                <label class="block text-[9.5px] font-semibold text-white/80">
+                                    <span class="flex justify-between"><span>Geser Y</span><span id="lblSpeakerPanY" class="font-code text-[#38BDF8]">0%</span></span>
+                                    <input id="inSpeakerPanY" type="range" min="-50" max="50" step="1" value="0" oninput="handleSpeakerFieldInput()" class="w-full accent-[#38BDF8] h-1.5 cursor-pointer">
+                                </label>
+                            </div>
+                        </div>
+
+                        <label class="flex items-center gap-2 text-[10px] font-semibold text-[#93C5FD] cursor-pointer select-none">
+                            <input id="chkSpeakerHole" type="checkbox" onchange="handleSpeakerFieldInput()" class="accent-[#38BDF8]">
+                            <span>Mode Frame Bolong (Transparan PNG untuk Canva/CapCut)</span>
+                        </label>
+                    </div>
+                </div>
+
                 <div class="grid grid-cols-2 gap-2.5">
                     <div id="heroTextFieldWrap" class="transition-opacity">
                         <label class="text-[10px] font-bold uppercase text-white/70 block mb-1">Teks Hero</label>
@@ -3004,7 +3224,7 @@
                 </div>
 
                 <div id="countdownFieldsWrap" class="space-y-2.5 transition-opacity">
-                    <div class="grid grid-cols-2 gap-2.5">
+                    <div id="cdMenujuRow" class="grid grid-cols-2 gap-2.5 transition-opacity">
                         <div>
                             <label class="text-[10px] font-bold uppercase text-white/70 block mb-1">Badge Atas</label>
                             <input id="inCountdown" type="text" value="COUNTDOWN" oninput="syncAllDom()" class="w-full px-2.5 py-1.5 bg-[#0B192E] border-2 border-black text-xs font-bold text-white focus:border-[#38BDF8] focus:outline-none">
@@ -3953,10 +4173,11 @@
                                         <div class="l4-win-bar">
                                             <div class="l4-win-dots"><span class="l4-win-dot l4-wd-1"></span><span class="l4-win-dot l4-wd-2"></span><span class="l4-win-dot l4-wd-3"></span></div>
                                             <span id="l4OutFile" class="l4-win-file">countdown.exe</span>
+                                            <span id="l4OutSpSlot" class="l4-win-slot sp-only">01 / 03</span>
                                         </div>
-                                        <span class="code-accent l4-media-code l4-cb lr-hide" style="left: 16px;">&gt;_</span>
+                                        <span class="code-accent l4-media-code l4-cb lr-hide sp-hide" style="left: 16px;">&gt;_</span>
 
-                                        <div class="l4-media-body lr-hide">
+                                        <div class="l4-media-body lr-hide sp-hide">
                                             <span id="l4OutBadge" class="l4-badge">COUNTDOWN</span>
                                             <span id="l4OutHero" class="l4-hero-txt" style="font-size: 250px;">H-7</span>
                                             <span id="l4OutScript" class="l4-script-txt font-script" style="font-size: 70px;">Menuju</span>
@@ -3966,6 +4187,30 @@
                                                     <path stroke-linecap="square" d="M12 7v5l3 2"></path>
                                                 </svg>
                                                 <span id="l4OutStamp">KADERISASI</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Mode Profil Pemateri: Photo Viewport + Identity Nameplate -->
+                                        <div class="l4-sp-body sp-only-flex">
+                                            <div id="l4SpPhotoStage" class="l4-sp-photo-stage">
+                                                <img id="l4SpPhotoImg" class="l4-sp-photo-img hidden" src="" alt="Foto Pemateri">
+                                                <div id="l4SpPlaceholder" class="l4-sp-placeholder">
+                                                    <svg class="l4-sp-sil w-28 h-28 opacity-85" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                                                        <circle cx="60" cy="60" r="52" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6" opacity="0.55"/>
+                                                        <circle cx="60" cy="44" r="18" stroke="currentColor" stroke-width="4.5" fill="currentColor" fill-opacity="0.14"/>
+                                                        <path d="M26 98c4-19 18-30 34-30s30 11 34 30" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" fill="currentColor" fill-opacity="0.14"/>
+                                                    </svg>
+                                                    <span class="font-code text-[13px] font-extrabold uppercase tracking-widest opacity-60">Upload Foto di Sidebar</span>
+                                                </div>
+                                                <div id="l4SpHoleOverlay" class="l4-sp-hole-overlay hidden">
+                                                    <span class="lr-hole-hint">AREA FOTO TRANSPARAN</span>
+                                                </div>
+                                            </div>
+                                            <div class="l4-sp-nameplate">
+                                                <span id="l4OutSpBadge" class="l4-sp-role-tag">PEMATERI 01</span>
+                                                <span id="l4OutSpEvent" class="l4-sp-ev-tag">// KADERISASI</span>
+                                                <h3 id="l4OutSpName" class="l4-sp-name" style="font-size: 48px;">NAMA PEMATERI 1</h3>
+                                                <p id="l4OutSpTitle" class="l4-sp-title">Software Engineer • Alumni HIMA IF</p>
                                             </div>
                                         </div>
                                     </div>
@@ -3982,17 +4227,29 @@
                                             <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                                                 <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
                                             </svg>
-                                            <div class="l4-dots">
+                                            <div class="l4-dots sp-hide">
                                                 <span class="l4-dot-active w-2.5 h-2.5 rounded-full block"></span>
                                                 <span class="w-2 h-2 rounded-full bg-current opacity-25 block"></span>
                                                 <span class="w-2 h-2 rounded-full bg-current opacity-25 block"></span>
                                                 <span class="w-2 h-2 rounded-full bg-current opacity-25 block"></span>
                                             </div>
+                                            <div id="l4SpDots" class="l4-dots sp-only-flex">
+                                                <span class="l4-dot-active w-2.5 h-2.5 rounded-full block"></span>
+                                                <span class="w-2 h-2 rounded-full bg-current opacity-25 block"></span>
+                                                <span class="w-2 h-2 rounded-full bg-current opacity-25 block"></span>
+                                            </div>
                                         </div>
-                                        <p class="l4-likes">1,024 likes</p>
-                                        <p class="l4-cap">
+                                        <p class="l4-likes sp-hide">1,024 likes</p>
+                                        <p class="l4-cap sp-hide">
                                             <span id="l4OutIgCap" class="font-extrabold mr-1.5">hmif_LPKIA</span><span id="l4OutCaption" class="font-semibold opacity-90">Kaderisasi HIMA IF • Jumat, 04 Des 2026 (08.00 WIB)</span>
                                         </p>
+                                        <div class="l4-sp-ftr sp-only">
+                                            <div class="l4-sp-ftr-kicker">
+                                                <span class="l4-sp-materi-pill">MATERI</span>
+                                                <span id="l4OutSpFtrEvent" class="font-display text-[13.5px] font-extrabold uppercase tracking-wider opacity-85 truncate">KADERISASI • HIMA IF</span>
+                                            </div>
+                                            <p id="l4OutSpTopic" class="l4-sp-ftr-topic">Membangun Mindset Mahasiswa Informatika di Era Digital</p>
+                                        </div>
                                         <p class="l4-loc l4-countdown-only">
                                             <svg class="w-4 h-4 shrink-0 text-[#EF4444]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                                 <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>
@@ -4413,6 +4670,226 @@
             return Boolean(livePhotoDataUrl && chk && chk.checked);
         }
 
+        const SPEAKER_STORAGE_KEY = 'flyerKader_speakerSlots_v1';
+        const DEFAULT_SPEAKER_SLOTS = [
+            {
+                role: 'PEMATERI 01',
+                fileName: 'pemateri_01.tsx',
+                name: 'NAMA PEMATERI 1',
+                title: 'Software Engineer • Alumni HIMA IF',
+                topic: 'Membangun Mindset Mahasiswa Informatika di Era Digital',
+                photoDataUrl: null,
+                zoom: 100,
+                panX: 0,
+                panY: 0,
+                transparentHole: false
+            },
+            {
+                role: 'PEMATERI 02',
+                fileName: 'pemateri_02.tsx',
+                name: 'NAMA PEMATERI 2',
+                title: 'Fullstack Developer • Praktisi IT',
+                topic: 'Kolaborasi Tim & Problem Solving di Dunia Teknologi',
+                photoDataUrl: null,
+                zoom: 100,
+                panX: 0,
+                panY: 0,
+                transparentHole: false
+            },
+            {
+                role: 'PEMATERI 03',
+                fileName: 'pemateri_03.tsx',
+                name: 'NAMA PEMATERI 3',
+                title: 'Tech Lead • Komunitas Developer',
+                topic: 'Dari Ilmu Akademik Menjadi Karya Nyata',
+                photoDataUrl: null,
+                zoom: 100,
+                panX: 0,
+                panY: 0,
+                transparentHole: false
+            }
+        ];
+        let speakerSlots = DEFAULT_SPEAKER_SLOTS.map((s) => ({ ...s }));
+        let activeSpeakerSlot = 0;
+
+        function saveSpeakerSlotsToStorage() {
+            try {
+                const payload = { activeSlot: activeSpeakerSlot, slots: speakerSlots };
+                localStorage.setItem(SPEAKER_STORAGE_KEY, JSON.stringify(payload));
+            } catch (err) {
+                try {
+                    const slim = {
+                        activeSlot: activeSpeakerSlot,
+                        slots: speakerSlots.map((s) => ({ ...s, photoDataUrl: null }))
+                    };
+                    localStorage.setItem(SPEAKER_STORAGE_KEY, JSON.stringify(slim));
+                } catch (_) {}
+            }
+        }
+
+        function loadSpeakerSlotsFromStorage() {
+            try {
+                const raw = localStorage.getItem(SPEAKER_STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed?.slots) && parsed.slots.length === 3) {
+                    speakerSlots = parsed.slots.map((s, idx) => ({ ...DEFAULT_SPEAKER_SLOTS[idx], ...s }));
+                }
+                if (typeof parsed?.activeSlot === 'number' && parsed.activeSlot >= 0 && parsed.activeSlot < 3) {
+                    activeSpeakerSlot = parsed.activeSlot;
+                }
+            } catch (_) {}
+        }
+
+        function updateSpeakerSlotButtons() {
+            [0, 1, 2].forEach((idx) => {
+                const btn = document.getElementById('btnSpeakerSlot' + idx);
+                if (!btn) return;
+                if (idx === activeSpeakerSlot) {
+                    btn.classList.remove('bg-[#162C4E]', 'text-white');
+                    btn.classList.add('bg-[#38BDF8]', 'text-[#0B192E]');
+                } else {
+                    btn.classList.remove('bg-[#38BDF8]', 'text-[#0B192E]');
+                    btn.classList.add('bg-[#162C4E]', 'text-white');
+                }
+            });
+        }
+
+        function applySpeakerSlotToInputs(idx = activeSpeakerSlot) {
+            const sp = speakerSlots[idx] || DEFAULT_SPEAKER_SLOTS[0];
+            const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+            setVal('inSpeakerRole', sp.role);
+            setVal('inSpeakerFile', sp.fileName);
+            setVal('inSpeakerName', sp.name);
+            setVal('inSpeakerTitle', sp.title);
+            setVal('inSpeakerTopic', sp.topic);
+            setVal('inSpeakerZoom', sp.zoom ?? 100);
+            setVal('inSpeakerPanX', sp.panX ?? 0);
+            setVal('inSpeakerPanY', sp.panY ?? 0);
+            const chkHole = document.getElementById('chkSpeakerHole');
+            if (chkHole) chkHole.checked = Boolean(sp.transparentHole);
+            const zLbl = document.getElementById('lblSpeakerZoom');
+            const xLbl = document.getElementById('lblSpeakerPanX');
+            const yLbl = document.getElementById('lblSpeakerPanY');
+            if (zLbl) zLbl.textContent = (sp.zoom ?? 100) + '%';
+            if (xLbl) xLbl.textContent = (sp.panX ?? 0) + '%';
+            if (yLbl) yLbl.textContent = (sp.panY ?? 0) + '%';
+            const clr = document.getElementById('btnClearSpeakerPhoto');
+            if (clr) clr.classList.toggle('hidden', !sp.photoDataUrl);
+            const fileInp = document.getElementById('inSpeakerPhotoFile');
+            if (fileInp && !sp.photoDataUrl) fileInp.value = '';
+            updateSpeakerSlotButtons();
+        }
+
+        function selectSpeakerSlot(idx) {
+            if (idx < 0 || idx > 2) return;
+            activeSpeakerSlot = idx;
+            applySpeakerSlotToInputs(idx);
+            saveSpeakerSlotsToStorage();
+            syncAllDom();
+        }
+
+        function handleSpeakerFieldInput() {
+            const cur = speakerSlots[activeSpeakerSlot] || { ...DEFAULT_SPEAKER_SLOTS[0] };
+            const val = (id, fb) => document.getElementById(id)?.value ?? fb;
+            cur.role = val('inSpeakerRole', cur.role);
+            cur.fileName = val('inSpeakerFile', cur.fileName);
+            cur.name = val('inSpeakerName', cur.name);
+            cur.title = val('inSpeakerTitle', cur.title);
+            cur.topic = val('inSpeakerTopic', cur.topic);
+            cur.zoom = Number(val('inSpeakerZoom', 100));
+            cur.panX = Number(val('inSpeakerPanX', 0));
+            cur.panY = Number(val('inSpeakerPanY', 0));
+            cur.transparentHole = Boolean(document.getElementById('chkSpeakerHole')?.checked);
+            speakerSlots[activeSpeakerSlot] = cur;
+            const zLbl = document.getElementById('lblSpeakerZoom');
+            const xLbl = document.getElementById('lblSpeakerPanX');
+            const yLbl = document.getElementById('lblSpeakerPanY');
+            if (zLbl) zLbl.textContent = cur.zoom + '%';
+            if (xLbl) xLbl.textContent = cur.panX + '%';
+            if (yLbl) yLbl.textContent = cur.panY + '%';
+            saveSpeakerSlotsToStorage();
+            syncAllDom();
+        }
+
+        function handleSpeakerPhotoUpload(input) {
+            const file = input?.files?.[0];
+            if (!file) return;
+            const slotIdx = activeSpeakerSlot;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                speakerSlots[slotIdx].photoDataUrl = e.target.result;
+                if (slotIdx === activeSpeakerSlot) {
+                    const clr = document.getElementById('btnClearSpeakerPhoto');
+                    if (clr) clr.classList.remove('hidden');
+                }
+                saveSpeakerSlotsToStorage();
+                syncAllDom();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearSpeakerPhoto() {
+            speakerSlots[activeSpeakerSlot].photoDataUrl = null;
+            const fileInp = document.getElementById('inSpeakerPhotoFile');
+            const clr = document.getElementById('btnClearSpeakerPhoto');
+            if (fileInp) fileInp.value = '';
+            if (clr) clr.classList.add('hidden');
+            saveSpeakerSlotsToStorage();
+            syncAllDom();
+        }
+
+        function resetSpeakerCrop() {
+            const cur = speakerSlots[activeSpeakerSlot];
+            cur.zoom = 100;
+            cur.panX = 0;
+            cur.panY = 0;
+            applySpeakerSlotToInputs(activeSpeakerSlot);
+            saveSpeakerSlotsToStorage();
+            syncAllDom();
+        }
+
+        function computeSpeakerCoverRect(iw, ih, bw, bh, zoomPct = 100, panX = 0, panY = 0) {
+            if (!iw || !ih || !bw || !bh) return { dx: 0, dy: 0, dw: bw, dh: bh };
+            const z = Math.max(1, Number(zoomPct || 100) / 100);
+            const baseScale = Math.max(bw / iw, bh / ih);
+            const dw = iw * baseScale * z;
+            const dh = ih * baseScale * z;
+            const tX = (50 - Math.max(-50, Math.min(50, Number(panX || 0)))) / 100;
+            const tY = (50 - Math.max(-50, Math.min(50, Number(panY || 0)))) / 100;
+            return {
+                dx: (bw - dw) * tX,
+                dy: (bh - dh) * tY,
+                dw,
+                dh
+            };
+        }
+
+        function getL4SpeakerSpec(ratio) {
+            const is916 = ratio === '9-16';
+            const is11 = ratio === '1-1';
+            const S = is916
+                ? { cw: 820, ch: 1280, hdrH: 82, ftrH: 184, mxm: 22, avS: 42 }
+                : (is11
+                    ? { cw: 700, ch: 730, hdrH: 64, ftrH: 136, mxm: 16, avS: 34 }
+                    : { cw: 760, ch: 940, hdrH: 74, ftrH: 156, mxm: 20, avS: 40 });
+            const P = is916
+                ? { mega: 214, r: 56, b: 70 }
+                : (is11
+                    ? { mega: 164, r: 44, b: 42 }
+                    : { mega: 192, r: 52, b: 52 });
+            const npH = is916 ? 184 : (is11 ? 128 : 148);
+            const tbH = 36;
+            const mW = S.cw - S.mxm * 2;
+            const mH = S.ch - S.hdrH - S.ftrH;
+            const photoH = mH - tbH - npH;
+            return { is916, is11, S, P, npH, tbH, mW, mH, photoH };
+        }
+
+        function shouldBakeSpeakerPhoto(sp) {
+            return Boolean(sp && sp.photoDataUrl && !sp.transparentHole);
+        }
+
         function drawCoverImage(ctx, img, x, y, w, h) {
             if (!img || !img.width || !img.height) return;
             const ir = img.width / img.height;
@@ -4617,19 +5094,38 @@
             const liveTopic = (document.getElementById('inLiveTopic')?.value || 'OPENING CEREMONY').trim().toUpperCase() || 'OPENING CEREMONY';
             const isCS = posterMode === 'coming-soon';
             const isLR = posterMode === 'live-report';
+            const isSP = posterMode === 'profil-pemateri';
+            const spRaw = speakerSlots[activeSpeakerSlot] || DEFAULT_SPEAKER_SLOTS[0];
+            const spDef = DEFAULT_SPEAKER_SLOTS[activeSpeakerSlot] || DEFAULT_SPEAKER_SLOTS[0];
+            const speaker = {
+                slotIndex: activeSpeakerSlot,
+                slotCount: speakerSlots.length,
+                role: (spRaw.role || spDef.role).trim().toUpperCase() || spDef.role,
+                fileName: (spRaw.fileName || spDef.fileName).trim() || spDef.fileName,
+                name: (spRaw.name || spDef.name).trim().toUpperCase() || spDef.name,
+                title: (spRaw.title || spDef.title).trim() || spDef.title,
+                topic: (spRaw.topic || spDef.topic).trim() || spDef.topic,
+                photoDataUrl: spRaw.photoDataUrl || null,
+                zoom: Number(spRaw.zoom ?? 100),
+                panX: Number(spRaw.panX ?? 0),
+                panY: Number(spRaw.panY ?? 0),
+                transparentHole: Boolean(spRaw.transparentHole)
+            };
             return {
                 isCS,
                 isLR,
+                isSP,
+                speaker,
                 title,
                 liveLabel,
                 liveTopic,
                 hero: isCS ? title : rawHero,
-                cd: isLR ? liveLabel : (isCS ? 'COMING SOON' : rawCd),
+                cd: isSP ? speaker.role : (isLR ? liveLabel : (isCS ? 'COMING SOON' : rawCd)),
                 mn: isLR ? title : (isCS ? '' : rawMn),
                 l2Banner: isLR ? liveLabel : (isCS ? 'COMING SOON' : `${rawCd} • ${rawMn}`),
                 stamp: isLR ? liveTopic : (isCS ? 'STAY TUNED' : title),
                 l2Stamp: isLR ? liveTopic : (isCS ? 'STAY TUNED' : title),
-                bgWord1: isLR ? liveLabel.replace(/\s+/g, '') : (isCS ? 'COMINGSOON' : rawCd),
+                bgWord1: isSP ? (speaker.role.replace(/[0-9\s]+/g, '') || 'SPEAKER') : (isLR ? liveLabel.replace(/\s+/g, '') : (isCS ? 'COMINGSOON' : rawCd)),
                 bgWord2: title,
                 num, date, time, loc, igHandle, cta
             };
@@ -4737,19 +5233,22 @@
             if (canvas) {
                 canvas.classList.toggle('mode-coming-soon', E.isCS);
                 canvas.classList.toggle('mode-live-report', E.isLR);
+                canvas.classList.toggle('mode-profil-pemateri', E.isSP);
                 canvas.classList.toggle('hide-schedule', !showSchedule);
             }
 
             const modeLbl = document.getElementById('lblActiveMode');
             if (modeLbl) modeLbl.textContent = posterMode;
             const heroWrap = document.getElementById('heroTextFieldWrap');
-            const cdWrap = document.getElementById('countdownFieldsWrap');
+            const cdRow = document.getElementById('cdMenujuRow');
             const lrWrap = document.getElementById('liveReportFieldsWrap');
+            const spWrap = document.getElementById('speakerFieldsWrap');
             const schedWrapEl = document.getElementById('scheduleFieldsWrap');
-            if (heroWrap) heroWrap.classList.toggle('opacity-50', E.isCS || E.isLR);
-            if (cdWrap) cdWrap.classList.toggle('opacity-50', E.isCS);
+            if (heroWrap) heroWrap.classList.toggle('opacity-50', E.isCS || E.isLR || E.isSP);
+            if (cdRow) cdRow.classList.toggle('opacity-50', E.isCS || E.isSP);
             if (schedWrapEl) schedWrapEl.classList.toggle('opacity-40', !showSchedule || (E.isLR && !E.isCS));
             if (lrWrap) lrWrap.classList.toggle('hidden', !E.isLR);
+            if (spWrap) spWrap.classList.toggle('hidden', !E.isSP);
 
             document.querySelectorAll('.lr-hole').forEach((hole) => {
                 const img = hole.querySelector('.lr-preview-img');
@@ -4766,7 +5265,7 @@
 
             const dlBtn = document.getElementById('btnDownload');
             if (dlBtn && !dlBtn.disabled) {
-                dlBtn.textContent = (E.isLR && !shouldBakeLivePhoto())
+                dlBtn.textContent = ((E.isLR && !shouldBakeLivePhoto()) || (E.isSP && E.speaker.transparentHole))
                     ? 'Download PNG Frame Bolong (1080px)'
                     : 'Download PNG (1080px)';
             }
@@ -5171,9 +5670,72 @@
             setIf('l4OutStamp', l4M.stampTxt);
             setIf('l4OutFile', l4M.fileName);
             setIf('l4OutIgCard', E.igHandle); setIf('l4OutIgCap', E.igHandle); setIf('l4OutIgBar', E.igHandle);
-            setIf('l4OutCta', E.cta); setIf('l4OutCaption', l4M.caption); setIf('l4OutLoc', toTitleCase(E.loc));
+            setIf('l4OutCta', E.cta); setIf('l4OutCaption', l4M.caption);
+            setIf('l4OutLoc', E.isSP ? `${E.date} • ${E.time} • ${toTitleCase(E.loc)}` : toTitleCase(E.loc));
             const l4Wall = document.getElementById('l4BgWall');
             if (l4Wall) l4Wall.innerHTML = getL2BgRows(E.bgWord1, E.bgWord2).map((line) => `<div class="l4-bg-row">${line}</div>`).join('');
+
+            if (E.isSP) {
+                const spL = getL4SpeakerSpec(currentRatio);
+                setIf('l4OutSpSlot', `0${E.speaker.slotIndex + 1} / 0${E.speaker.slotCount}`);
+                setIf('l4OutSpBadge', E.speaker.role);
+                setIf('l4OutSpEvent', `// ${E.title}`);
+                const spNameEl = document.getElementById('l4OutSpName');
+                if (spNameEl) {
+                    const nFam = currentStyle === 'glass' ? '"Outfit", "Plus Jakarta Sans", sans-serif' : '"Barlow Condensed", "Space Grotesk", sans-serif';
+                    const nBase = spL.is916 ? 56 : (spL.is11 ? 42 : 48);
+                    const nPad = spL.is916 ? 52 : (spL.is11 ? 36 : 44);
+                    const nFs = computeFitFont(E.speaker.name, nBase, 20, '900', nFam, 0.01, spL.mW - nPad);
+                    spNameEl.textContent = E.speaker.name;
+                    spNameEl.style.fontSize = nFs + 'px';
+                }
+                setIf('l4OutSpTitle', E.speaker.title);
+                setIf('l4OutSpFtrEvent', `${E.title} • HIMA IF`);
+                setIf('l4OutSpTopic', E.speaker.topic);
+
+                const spDotsWrap = document.getElementById('l4SpDots');
+                if (spDotsWrap) {
+                    const dots = spDotsWrap.querySelectorAll('span');
+                    dots.forEach((dot, idx) => {
+                        const isAct = idx === E.speaker.slotIndex;
+                        dot.className = isAct
+                            ? 'l4-dot-active w-2.5 h-2.5 rounded-full block'
+                            : 'w-2 h-2 rounded-full bg-current opacity-25 block';
+                    });
+                }
+
+                const spImg = document.getElementById('l4SpPhotoImg');
+                const spPh = document.getElementById('l4SpPlaceholder');
+                const spHole = document.getElementById('l4SpHoleOverlay');
+                const positionSpImg = () => {
+                    if (!spImg || !spImg.naturalWidth) return;
+                    const curSpec = getL4SpeakerSpec(currentRatio);
+                    const curSp = getEffectiveContent().speaker;
+                    const rect = computeSpeakerCoverRect(spImg.naturalWidth, spImg.naturalHeight, curSpec.mW, curSpec.photoH, curSp.zoom, curSp.panX, curSp.panY);
+                    spImg.style.width = rect.dw + 'px';
+                    spImg.style.height = rect.dh + 'px';
+                    spImg.style.left = rect.dx + 'px';
+                    spImg.style.top = rect.dy + 'px';
+                };
+                if (E.speaker.transparentHole) {
+                    if (spHole) spHole.classList.remove('hidden');
+                    if (spImg) spImg.classList.add('hidden');
+                    if (spPh) spPh.classList.add('hidden');
+                } else if (E.speaker.photoDataUrl && spImg) {
+                    if (spHole) spHole.classList.add('hidden');
+                    if (spPh) spPh.classList.add('hidden');
+                    spImg.classList.remove('hidden');
+                    spImg.onload = positionSpImg;
+                    if (spImg.getAttribute('src') !== E.speaker.photoDataUrl) {
+                        spImg.src = E.speaker.photoDataUrl;
+                    }
+                    if (spImg.complete && spImg.naturalWidth > 0) positionSpImg();
+                } else {
+                    if (spHole) spHole.classList.add('hidden');
+                    if (spImg) { spImg.classList.add('hidden'); spImg.removeAttribute('src'); }
+                    if (spPh) spPh.classList.remove('hidden');
+                }
+            }
 
             if (E.isLR && currentLayout === 4) {
                 const sp4 = getL4LrSpec(currentRatio);
@@ -5400,7 +5962,7 @@
                 script: E.isCS ? '' : (isNeu ? (E.mn || 'MENUJU').toUpperCase() : toTitleCase(E.mn || 'Menuju')),
                 badgeTxt: E.isCS ? E.title : E.cd,
                 stampTxt: E.isCS ? 'STAY TUNED' : E.title,
-                fileName: E.isLR ? 'live_report.exe' : (E.isCS ? 'coming_soon.exe' : 'countdown.exe'),
+                fileName: E.isLR ? 'live_report.exe' : (E.isSP ? E.speaker.fileName : (E.isCS ? 'coming_soon.exe' : 'countdown.exe')),
                 caption: E.isLR
                     ? `${E.liveTopic} • ${toTitleCase(E.title)} HIMA IF`
                     : (E.isCS
@@ -5491,6 +6053,11 @@
         function setLayout(layoutNum) {
             const n = Number(layoutNum);
             currentLayout = [1, 2, 3, 4, 5].includes(n) ? n : 1;
+            if (posterMode === 'profil-pemateri' && currentLayout !== 4) {
+                posterMode = 'countdown';
+                const clean = (document.getElementById('inHero')?.value || 'H-7').trim().toUpperCase() || 'H-7';
+                updatePresetButtons(clean);
+            }
             const canvas = document.getElementById('posterCanvas');
             canvas.classList.remove('layout-1', 'layout-2', 'layout-3', 'layout-4', 'layout-5');
             canvas.classList.add('layout-' + currentLayout);
@@ -5647,6 +6214,16 @@
                     lrBtn.classList.add('bg-[#162C4E]', 'text-white');
                 }
             }
+            const spBtn = document.getElementById('preset-PROFIL PEMATERI');
+            if (spBtn) {
+                if (activeVal === 'PROFIL PEMATERI') {
+                    spBtn.classList.remove('bg-[#162C4E]', 'text-white');
+                    spBtn.classList.add('bg-[#38BDF8]', 'text-[#0B192E]');
+                } else {
+                    spBtn.classList.remove('bg-[#38BDF8]', 'text-[#0B192E]');
+                    spBtn.classList.add('bg-[#162C4E]', 'text-white');
+                }
+            }
         }
 
         function setHeroPreset(val) {
@@ -5661,6 +6238,20 @@
                 updatePresetButtons('LIVE REPORT');
                 if (currentRatio !== '9-16') {
                     setRatio('9-16');
+                } else {
+                    syncAllDom();
+                }
+                return;
+            }
+            if (val === 'PROFIL PEMATERI') {
+                posterMode = 'profil-pemateri';
+                updatePresetButtons('PROFIL PEMATERI');
+                applySpeakerSlotToInputs(activeSpeakerSlot);
+                if (currentLayout !== 4) {
+                    setLayout(4);
+                }
+                if (currentRatio === '1-1') {
+                    setRatio('4-5');
                 } else {
                     syncAllDom();
                 }
@@ -5726,6 +6317,10 @@
             const chk = document.getElementById('chkIncludeLivePhoto');
             if (chk) chk.checked = false;
             clearLivePhoto();
+            speakerSlots = DEFAULT_SPEAKER_SLOTS.map((s) => ({ ...s }));
+            activeSpeakerSlot = 0;
+            try { localStorage.removeItem(SPEAKER_STORAGE_KEY); } catch (_) {}
+            applySpeakerSlotToInputs(0);
             setHeroPreset('H-7');
             clearLogo3();
             if (!showAccents) toggleAccents();
@@ -8526,11 +9121,15 @@
                 img.onerror = () => resolve(null);
                 img.src = src;
             });
-            const [himaImg, lpkiaImg, kabinetImg, liveImg] = await Promise.all([
+            const spActive = speakerSlots[activeSpeakerSlot] || DEFAULT_SPEAKER_SLOTS[0];
+            const [himaImg, lpkiaImg, kabinetImg, liveImg, speakerImg] = await Promise.all([
                 loadImg(document.querySelector('#himaLogoSlot img').src),
                 loadImg(document.querySelector('#lpkiaLogoSlot img').src),
                 loadImg(document.querySelector('#kabinetLogoSlot img').src),
-                livePhotoDataUrl ? loadImg(livePhotoDataUrl) : Promise.resolve(null)
+                livePhotoDataUrl ? loadImg(livePhotoDataUrl) : Promise.resolve(null),
+                (posterMode === 'profil-pemateri' && shouldBakeSpeakerPhoto(spActive))
+                    ? loadImg(spActive.photoDataUrl)
+                    : Promise.resolve(null)
             ]);
 
             function rrPath(x, y, w, h, r) {
@@ -8726,6 +9325,60 @@
                 }
             };
             const L = L4_THEMES[currentStyle] || L4_THEMES['neubrutalism'];
+            const L4_SP_THEMES = {
+                'neubrutalism': {
+                    divCol: '#000000', divW: 3.5, npBg: '#1A467C', nameCol: '#FFFFFF', titleCol: '#FCD34D', evCol: '#FCD34D',
+                    badgeFill: '#CA2C2A', badgeTxt: '#FFFFFF', badgeBorder: 3, badgeBorderCol: '#000000', badgeShd: 4, badgeSoft: null, badgeRad: 0,
+                    badgeFam: '"Silkscreen", monospace', nameFam: '"Barlow Condensed", "Space Grotesk", sans-serif',
+                    matFill: '#CA2C2A', matTxt: '#FFFFFF', matBorder: 2, matBorderCol: '#000000', matRad: 0, silCol: '#1A467C'
+                },
+                'glass': {
+                    divCol: 'rgba(255,255,255,0.95)', divW: 1.5, npBg: 'rgba(255,255,255,0.88)', nameCol: '#0F294A', titleCol: '#2563EB', evCol: '#1E40AF',
+                    badgeFill: '#2563EB', badgeTxt: '#FFFFFF', badgeBorder: 1.5, badgeBorderCol: 'rgba(255,255,255,0.92)', badgeShd: 0, badgeSoft: 'rgba(37,99,235,0.30)', badgeRad: 8,
+                    badgeFam: '"Space Grotesk", sans-serif', nameFam: '"Outfit", "Plus Jakarta Sans", sans-serif',
+                    matFill: '#2563EB', matTxt: '#FFFFFF', matBorder: 0, matBorderCol: 'transparent', matRad: 6, silCol: '#1E40AF'
+                },
+                'dark-code': {
+                    divCol: 'rgba(56,189,248,0.65)', divW: 2.5, npBg: '#0F2342', nameCol: '#F8FAFC', titleCol: '#38BDF8', evCol: '#38BDF8',
+                    badgeFill: '#FCD34D', badgeTxt: '#0B192E', badgeBorder: 2.5, badgeBorderCol: '#000000', badgeShd: 4, badgeSoft: null, badgeRad: 6,
+                    badgeFam: '"Silkscreen", monospace', nameFam: '"Barlow Condensed", "Space Grotesk", sans-serif',
+                    matFill: '#1A365D', matTxt: '#38BDF8', matBorder: 1.5, matBorderCol: '#38BDF8', matRad: 5, silCol: '#38BDF8'
+                },
+                'modern': {
+                    divCol: 'rgba(255,255,255,0.25)', divW: 2, npBg: '#12305A', nameCol: '#FFFFFF', titleCol: '#FDD34D', evCol: '#93C5FD',
+                    badgeFill: '#FDD34D', badgeTxt: '#12305A', badgeBorder: 0, badgeBorderCol: 'transparent', badgeShd: 0, badgeSoft: 'rgba(6,20,44,0.34)', badgeRad: 8,
+                    badgeFam: '"Silkscreen", monospace', nameFam: '"Barlow Condensed", "Space Grotesk", sans-serif',
+                    matFill: '#FDD34D', matTxt: '#12305A', matBorder: 0, matBorderCol: 'transparent', matRad: 6, silCol: '#FDD34D'
+                }
+            };
+            const SPT = L4_SP_THEMES[currentStyle] || L4_SP_THEMES['neubrutalism'];
+            const wrapTextLines = (text, font, maxW, maxLines = 2) => {
+                const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+                if (!words.length) return [];
+                ctx.font = font;
+                const lines = [];
+                let cur = '';
+                for (let i = 0; i < words.length; i++) {
+                    const cand = cur ? cur + ' ' + words[i] : words[i];
+                    if (ctx.measureText(cand).width <= maxW || !cur) {
+                        cur = cand;
+                    } else {
+                        lines.push(cur);
+                        cur = words[i];
+                        if (lines.length === maxLines - 1) {
+                            const rest = [cur, ...words.slice(i + 1)].join(' ');
+                            let trimmed = rest;
+                            while (trimmed.length > 1 && ctx.measureText(trimmed + '…').width > maxW) {
+                                trimmed = trimmed.slice(0, -1).trimEnd();
+                            }
+                            lines.push(trimmed === rest ? rest : (trimmed + '…'));
+                            return lines;
+                        }
+                    }
+                }
+                if (cur) lines.push(cur);
+                return lines.slice(0, maxLines);
+            };
             const E = getEffectiveContent();
             if (E.isLR) {
                 const sp4 = getL4LrSpec(currentRatio);
@@ -9007,17 +9660,20 @@
             ctx.beginPath(); ctx.ellipse(gX, barMidY, 4.5, 10, 0, 0, Math.PI * 2); ctx.stroke();
             drawTextTrack(E.cta, gX + 20, barMidY + 1, '700 18px "Space Grotesk", sans-serif', L.barText, 0.5, 'left');
 
-            // 7. Stacked Card (Poster) OR Clean Straight Edge-to-Edge Story Frame (Live Report)
+            // 7. Stacked Card (Poster / Profil Pemateri) OR Clean Straight Edge-to-Edge Story Frame (Live Report)
+            const spLayout = E.isSP ? getL4SpeakerSpec(currentRatio) : null;
             const S = E.isLR
                 ? (is916 ? { cw: 1044, ch: 1824, hdrH: 62, ftrH: 108, mxm: 12, avS: 32 }
                     : (is11 ? { cw: 1044, ch: 996,  hdrH: 54, ftrH: 92,  mxm: 12, avS: 28 }
                     : { cw: 1044, ch: 1260, hdrH: 62, ftrH: 108, mxm: 12, avS: 32 }))
-                : (is916 ? { cw: 760, ch: 820, hdrH: 82, ftrH: 150, mxm: 20, avS: 40 }
-                    : (is11 ? { cw: 640, ch: 640, hdrH: 64, ftrH: 124, mxm: 16, avS: 34 }
-                    : { cw: 700, ch: 740, hdrH: 76, ftrH: 140, mxm: 20, avS: 40 }));
+                : (E.isSP ? spLayout.S
+                    : (is916 ? { cw: 760, ch: 820, hdrH: 82, ftrH: 150, mxm: 20, avS: 40 }
+                        : (is11 ? { cw: 640, ch: 640, hdrH: 64, ftrH: 124, mxm: 16, avS: 34 }
+                        : { cw: 700, ch: 740, hdrH: 76, ftrH: 140, mxm: 20, avS: 40 })));
             const P = E.isLR
                 ? (is916 ? { mega: 164, r: 6, b: 92 } : (is11 ? { mega: 136, r: 8, b: 76 } : { mega: 154, r: 8, b: 88 }))
-                : (is916 ? { mega: 224, r: 60, b: 72 } : (is11 ? { mega: 176, r: 46, b: 44 } : { mega: 205, r: 56, b: 58 }));
+                : (E.isSP ? spLayout.P
+                    : (is916 ? { mega: 224, r: 60, b: 72 } : (is11 ? { mega: 176, r: 46, b: 44 } : { mega: 205, r: 56, b: 58 })));
             const stackCX = W / 2;
             const areaTop = E.isLR ? 0 : (topY + pillH);
             const stackCY = areaTop + (barY - areaTop) / 2;
@@ -9147,13 +9803,123 @@
                     }
                 });
                 drawTextTrack(M.fileName, mX + 90, mY + tbH / 2 + 1, '800 14px "JetBrains Mono", monospace', L.tbText, 0.56, 'left');
+                if (E.isSP) {
+                    const fnFont = '800 14px "JetBrains Mono", monospace';
+                    ctx.font = fnFont;
+                    const fnW = ctx.measureText(M.fileName).width + Math.max(0, M.fileName.length - 1) * 0.56;
+                    const slotStr = `0${E.speaker.slotIndex + 1} / 0${E.speaker.slotCount}`;
+                    const slFont = '800 11.5px "JetBrains Mono", monospace';
+                    ctx.font = slFont;
+                    const slTrack = 0.08 * 11.5;
+                    const slW = ctx.measureText(slotStr).width + Math.max(0, slotStr.length - 1) * slTrack + 14;
+                    const slX = mX + 90 + fnW + 12;
+                    ctx.save();
+                    ctx.fillStyle = (currentStyle === 'glass' || currentStyle === 'modern') ? 'rgba(18,48,90,0.10)' : 'rgba(255,255,255,0.16)';
+                    rrPath(slX, mY + tbH / 2 - 10, slW, 20, 4);
+                    ctx.fill();
+                    ctx.globalAlpha = 0.92;
+                    drawTextTrack(slotStr, slX + slW / 2, mY + tbH / 2 + 0.5, slFont, L.tbText, slTrack, 'center');
+                    ctx.restore();
+                }
             } else {
                 punchLiveHole(ctx, () => {
                     rrPath(mX, mY, mW, mH, L.mediaRad);
                 }, { x: mX, y: mY, w: mW, h: mH }, liveImg, null, 0);
             }
 
-            if (!E.isLR) {
+            if (E.isSP) {
+                const photoY = mY + tbH;
+                const photoH = spLayout.photoH;
+                const npY = photoY + photoH;
+                const npH = spLayout.npH;
+                const npPadX = is916 ? 26 : (is11 ? 18 : 22);
+
+                if (E.speaker.transparentHole) {
+                    ctx.save();
+                    ctx.globalCompositeOperation = 'destination-out';
+                    ctx.fillStyle = '#000000';
+                    ctx.fillRect(mX, photoY, mW, photoH);
+                    ctx.restore();
+                } else if (speakerImg) {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.rect(mX, photoY, mW, photoH);
+                    ctx.clip();
+                    const cr = computeSpeakerCoverRect(speakerImg.width, speakerImg.height, mW, photoH, E.speaker.zoom, E.speaker.panX, E.speaker.panY);
+                    ctx.drawImage(speakerImg, mX + cr.dx, photoY + cr.dy, cr.dw, cr.dh);
+                    ctx.restore();
+                } else {
+                    const scx = mX + mW / 2;
+                    const scy = photoY + photoH / 2 - 12;
+                    ctx.save();
+                    ctx.strokeStyle = SPT.silCol;
+                    ctx.fillStyle = SPT.silCol;
+                    ctx.globalAlpha = 0.48;
+                    ctx.setLineDash([7, 7]);
+                    ctx.lineWidth = 3;
+                    ctx.beginPath(); ctx.arc(scx, scy, 50, 0, Math.PI * 2); ctx.stroke();
+                    ctx.setLineDash([]);
+                    ctx.globalAlpha = 0.80;
+                    ctx.lineWidth = 4.5;
+                    ctx.beginPath(); ctx.arc(scx, scy - 16, 18, 0, Math.PI * 2); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(scx - 32, scy + 34); ctx.bezierCurveTo(scx - 28, scy + 12, scx + 28, scy + 12, scx + 32, scy + 34); ctx.stroke();
+                    ctx.globalAlpha = 0.14;
+                    ctx.beginPath(); ctx.arc(scx, scy - 16, 18, 0, Math.PI * 2); ctx.fill();
+                    ctx.beginPath(); ctx.moveTo(scx - 32, scy + 34); ctx.bezierCurveTo(scx - 28, scy + 12, scx + 28, scy + 12, scx + 32, scy + 34); ctx.fill();
+                    ctx.globalAlpha = 0.55;
+                    drawTextTrack('UPLOAD FOTO DI SIDEBAR', scx, scy + 68, '800 13px "JetBrains Mono", monospace', SPT.silCol, 1.4, 'center');
+                    ctx.restore();
+                }
+
+                // Divider & Identity Nameplate
+                ctx.fillStyle = SPT.divCol;
+                ctx.fillRect(mX, npY - SPT.divW, mW, SPT.divW);
+                ctx.fillStyle = resolveFill(SPT.npBg, mX, npY, mW, npH);
+                ctx.fillRect(mX, npY, mW, npH);
+
+                // Event tag top-right of nameplate
+                ctx.save();
+                ctx.globalAlpha = 0.85;
+                drawTextTrack(`// ${E.title}`, mX + mW - npPadX, npY + (is916 ? 20 : 17), `800 ${is916 ? 14 : 12.5}px "JetBrains Mono", monospace`, SPT.evCol, 1.0, 'right');
+                ctx.restore();
+
+                // Speaker Name & Title
+                const nBase = is916 ? 56 : (is11 ? 42 : 48);
+                const nFs = computeFitFont(E.speaker.name, nBase, 20, '900', SPT.nameFam, 0.01, mW - npPadX * 2);
+                const nFont = `900 ${nFs}px ${SPT.nameFam}`;
+                const tFs = is916 ? 21 : (is11 ? 16 : 18);
+                const tFont = `700 ${tFs}px "Plus Jakarta Sans", "Space Grotesk", sans-serif`;
+                const tLines = wrapTextLines(E.speaker.title, tFont, mW - npPadX * 2, 2);
+                const tLineH = tFs * 1.24;
+                const npGap = is916 ? 7 : (is11 ? 4 : 5);
+                const npPadTop = is916 ? 28 : (is11 ? 20 : 24);
+                const npPadBot = is916 ? 16 : (is11 ? 12 : 14);
+                const blockH = nFs * 0.98 + npGap + tLines.length * tLineH;
+                const startY = npY + npPadTop + Math.max(0, (npH - npPadTop - npPadBot - blockH) / 2);
+                drawTextTrack(E.speaker.name, mX + npPadX, startY + (nFs * 0.98) / 2, nFont, SPT.nameCol, 0.01 * nFs, 'left');
+                tLines.forEach((line, idx) => {
+                    drawTextTrack(line, mX + npPadX, startY + nFs * 0.98 + npGap + tLineH * (idx + 0.5), tFont, SPT.titleCol, 0, 'left');
+                });
+
+                // Role Badge straddling Photo/Nameplate seam
+                const rbFs = is916 ? 18 : (is11 ? 14 : 16);
+                const rbH = is916 ? 40 : (is11 ? 32 : 36);
+                const rbPx = is916 ? 18 : (is11 ? 14 : 16);
+                const rbFont = `700 ${rbFs}px ${SPT.badgeFam}`;
+                const rbTrack = 0.09 * rbFs;
+                ctx.font = rbFont;
+                const rbTxtW = ctx.measureText(E.speaker.role).width + rbTrack * Math.max(0, E.speaker.role.length - 1);
+                const rbW = rbTxtW + rbPx * 2;
+                ctx.save();
+                ctx.translate(mX + npPadX + rbW / 2, npY - 1);
+                ctx.rotate((-1.5 * Math.PI) / 180);
+                drawBox(-rbW / 2, -rbH / 2, rbW, rbH, {
+                    fill: SPT.badgeFill, border: SPT.badgeBorder, borderCol: SPT.badgeBorderCol,
+                    shadow: SPT.badgeShd, radius: SPT.badgeRad, soft: SPT.badgeSoft, blur: 18, sy: 8
+                });
+                drawTextTrack(E.speaker.role, 0, 1, rbFont, SPT.badgeTxt, rbTrack, 'center');
+                ctx.restore();
+            } else if (!E.isLR) {
             // Corner code accent inside media
             if (showAccents) {
                 drawTextTrack('>_', mX + 16, mY + mH - 22, '800 22px "JetBrains Mono", monospace', L.codeM || L.codeB, 0, 'left');
@@ -9287,29 +10053,77 @@
                 ctx.strokeStyle = L.cardText; ctx.lineWidth = 2; ctx.lineJoin = 'round';
                 ctx.beginPath(); ctx.arc(actX + 56, actY - 1, 11, 0, Math.PI * 2); ctx.stroke();
                 ctx.beginPath(); ctx.moveTo(actX + 86, actY - 10); ctx.lineTo(actX + 108, actY - 2); ctx.lineTo(actX + 92, actY + 10); ctx.closePath(); ctx.stroke();
-                for (let d = 0; d < 4; d++) {
+                const dotCount = E.isSP ? E.speaker.slotCount : 4;
+                const activeDot = E.isSP ? E.speaker.slotIndex : 0;
+                const dotSpan = (dotCount - 1) * 14;
+                for (let d = 0; d < dotCount; d++) {
                     ctx.save();
-                    ctx.fillStyle = d === 0 ? L.dotCol : L.cardText;
-                    ctx.globalAlpha = d === 0 ? 1 : 0.25;
-                    ctx.beginPath(); ctx.arc(cx0 + S.cw / 2 - 21 + d * 14, actY, d === 0 ? 5 : 4, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = d === activeDot ? L.dotCol : L.cardText;
+                    ctx.globalAlpha = d === activeDot ? 1 : 0.25;
+                    ctx.beginPath(); ctx.arc(cx0 + S.cw / 2 - dotSpan / 2 + d * 14, actY, d === activeDot ? 5 : 4, 0, Math.PI * 2); ctx.fill();
                     ctx.restore();
                 }
-                drawTextTrack('1,024 likes', cx0 + 24, fY + 58, `800 16px ${L.uiFam}`, L.cardText, 0, 'left');
-                const capLead = E.igHandle + '  ';
-                ctx.font = `800 16px ${L.uiFam}`;
-                const leadW = ctx.measureText(capLead).width;
-                drawTextTrack(capLead, cx0 + 24, fY + 83, `800 16px ${L.uiFam}`, L.cardText, 0, 'left');
-                drawTextTrack(M.caption, cx0 + 24 + leadW, fY + 83, `600 16px ${L.uiFam}`, L.cardText, 0, 'left');
-                if (!E.isCS && showSchedule) {
-                    const px = cx0 + 24;
-                    const py = fY + 108;
+                if (E.isSP) {
+                    const fxPad = is11 ? 20 : (is916 ? 26 : 24);
+                    const ftrClearRight = is916 ? 142 : (is11 ? 114 : 132);
+                    const ftrMaxW = S.cw - fxPad - ftrClearRight;
+                    const pillFs = 11;
+                    const pillFont = `800 ${pillFs}px "JetBrains Mono", monospace`;
+                    ctx.font = pillFont;
+                    const mTxtW = ctx.measureText('MATERI').width + 5 * 0.88;
+                    const mpW = mTxtW + 16;
+                    const mpH = 19;
+                    const kY = fY + (is11 ? 48 : 54);
+                    drawBox(cx0 + fxPad, kY, mpW, mpH, {
+                        fill: SPT.matFill, border: SPT.matBorder, borderCol: SPT.matBorderCol, shadow: 0, radius: SPT.matRad
+                    });
+                    drawTextTrack('MATERI', cx0 + fxPad + mpW / 2, kY + mpH / 2 + 0.5, pillFont, SPT.matTxt, 0.88, 'center');
                     ctx.save();
-                    ctx.translate(px + 8, py);
-                    ctx.fillStyle = '#EF4444';
-                    ctx.beginPath(); ctx.arc(0, -2, 6.5, Math.PI, 0, false); ctx.quadraticCurveTo(6.5, 2, 0, 9); ctx.quadraticCurveTo(-6.5, 2, -6.5, -2); ctx.closePath(); ctx.fill();
-                    ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(0, -2, 2.4, 0, Math.PI * 2); ctx.fill();
+                    ctx.globalAlpha = 0.85;
+                    drawTextTrack(`${E.title} • HIMA IF`, cx0 + fxPad + mpW + 8, kY + mpH / 2 + 0.5, '800 13.5px "Space Grotesk", sans-serif', L.cardText, 0.6, 'left');
                     ctx.restore();
-                    drawTextTrack(toTitleCase(E.loc), px + 22, py + 1, `700 15.5px ${L.uiFam}`, L.cardText, 0, 'left');
+
+                    const tpFs = is916 ? 19 : (is11 ? 15 : 17);
+                    const tpFont = `700 ${tpFs}px "Space Grotesk", "Plus Jakarta Sans", sans-serif`;
+                    const tpLines = wrapTextLines(E.speaker.topic, tpFont, ftrMaxW, 2);
+                    const tpLineH = tpFs * 1.26;
+                    const tpStartY = kY + mpH + (is11 ? 6 : 8);
+                    tpLines.forEach((line, idx) => {
+                        drawTextTrack(line, cx0 + fxPad, tpStartY + tpLineH * (idx + 0.5), tpFont, L.cardText, 0, 'left');
+                    });
+
+                    if (showSchedule) {
+                        const px = cx0 + fxPad;
+                        const schedStr = `${E.date} • ${E.time} • ${toTitleCase(E.loc)}`;
+                        const locBase = is916 ? 15.5 : 14;
+                        const locFs = computeFitFont(schedStr, locBase, 11.5, '700', L.uiFam, 0, ftrMaxW - 24);
+                        const py = tpStartY + Math.max(1, tpLines.length) * tpLineH + (is916 ? 12 : 9);
+                        ctx.save();
+                        ctx.translate(px + 8, py);
+                        ctx.fillStyle = '#EF4444';
+                        ctx.beginPath(); ctx.arc(0, -2, 6.5, Math.PI, 0, false); ctx.quadraticCurveTo(6.5, 2, 0, 9); ctx.quadraticCurveTo(-6.5, 2, -6.5, -2); ctx.closePath(); ctx.fill();
+                        ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(0, -2, 2.4, 0, Math.PI * 2); ctx.fill();
+                        ctx.restore();
+                        drawTextTrack(schedStr, px + 22, py + 1, `700 ${locFs}px ${L.uiFam}`, L.cardText, 0, 'left');
+                    }
+                } else {
+                    drawTextTrack('1,024 likes', cx0 + 24, fY + 58, `800 16px ${L.uiFam}`, L.cardText, 0, 'left');
+                    const capLead = E.igHandle + '  ';
+                    ctx.font = `800 16px ${L.uiFam}`;
+                    const leadW = ctx.measureText(capLead).width;
+                    drawTextTrack(capLead, cx0 + 24, fY + 83, `800 16px ${L.uiFam}`, L.cardText, 0, 'left');
+                    drawTextTrack(M.caption, cx0 + 24 + leadW, fY + 83, `600 16px ${L.uiFam}`, L.cardText, 0, 'left');
+                    if (!E.isCS && showSchedule) {
+                        const px = cx0 + 24;
+                        const py = fY + 108;
+                        ctx.save();
+                        ctx.translate(px + 8, py);
+                        ctx.fillStyle = '#EF4444';
+                        ctx.beginPath(); ctx.arc(0, -2, 6.5, Math.PI, 0, false); ctx.quadraticCurveTo(6.5, 2, 0, 9); ctx.quadraticCurveTo(-6.5, 2, -6.5, -2); ctx.closePath(); ctx.fill();
+                        ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(0, -2, 2.4, 0, Math.PI * 2); ctx.fill();
+                        ctx.restore();
+                        drawTextTrack(toTitleCase(E.loc), px + 22, py + 1, `700 15.5px ${L.uiFam}`, L.cardText, 0, 'left');
+                    }
                 }
             }
             ctx.restore();
@@ -10482,7 +11296,9 @@
                 const E = getEffectiveContent();
                 const heroSlug = E.isLR
                     ? 'live-report'
-                    : (E.isCS ? 'coming-soon' : E.hero.toLowerCase().replace(/\s+/g, '-'));
+                    : (E.isSP
+                        ? `pemateri-${E.speaker.slotIndex + 1}`
+                        : (E.isCS ? 'coming-soon' : E.hero.toLowerCase().replace(/\s+/g, '-')));
                 const layoutTag = currentLayout === 2 ? 'layout2-' : (currentLayout === 3 ? 'layout3-' : (currentLayout === 4 ? 'layout4-' : (currentLayout === 5 ? 'layout5-' : '')));
                 link.download = `poster-${heroSlug}-${layoutTag}${currentStyle}-${currentRatio}.png`;
                 link.href = rendered.toDataURL('image/png');
@@ -10515,6 +11331,8 @@
             document.querySelectorAll('.lr-logo-hima').forEach((el) => { el.src = himaSrc; });
             document.querySelectorAll('.lr-logo-kab').forEach((el) => { el.src = kabinetSrc; });
             document.querySelectorAll('.lr-logo-lpkia').forEach((el) => { el.src = lpkiaSrc; });
+            loadSpeakerSlotsFromStorage();
+            applySpeakerSlotToInputs(activeSpeakerSlot);
             renderL2CursorSvg();
             syncAllDom();
             applyScale();
