@@ -673,14 +673,14 @@
             background-color: #0B192E;
             background-image: radial-gradient(rgba(56, 189, 248, 0.24) 2px, transparent 2px);
             background-size: 24px 24px;
-            --l4-mega-hi: #7DD3FC; --l4-mega-mid: #0EA5E9; --l4-mega-dark: #0369A1; --l4-mega-deep: #061326; --l4-mega-edge: #38BDF8; --l4-mega-ew: 2; --l4-wave-col: #38BDF8;
+            --l4-mega-hi: #7DD3FC; --l4-mega-mid: #0EA5E9; --l4-mega-dark: #0369A1; --l4-mega-deep: #061326; --l4-mega-edge: #061326; --l4-mega-ew: 2.2; --l4-wave-col: #38BDF8;
         }
         .layout-4.style-dark-code .l4-bg-row { color: rgba(56, 189, 248, 0.09); }
         .layout-4.style-dark-code .l4-star-poly { fill: rgba(56, 189, 248, 0.16); stroke: #38BDF8; stroke-width: 7; stroke-linejoin: round; }
         .layout-4.style-dark-code .l4-ca { color: rgba(56, 189, 248, 0.50); }
         .layout-4.style-dark-code .l4-cb { color: rgba(252, 211, 77, 0.60); }
-        .layout-4.style-dark-code .l4-top-pill { background: #122645; color: #FFFFFF; border: 2.5px solid #38BDF8; box-shadow: 5px 5px 0 #000000; border-radius: 8px; }
-        .layout-4.style-dark-code .l4-top-sub { color: #38BDF8; }
+        .layout-4.style-dark-code .l4-top-pill { background: #F8FAFC; color: #0B192E; border: 2.5px solid #38BDF8; box-shadow: 5px 5px 0 #000000; border-radius: 8px; }
+        .layout-4.style-dark-code .l4-top-sub { color: #0284C7; }
         .layout-4.style-dark-code .l4-card-mid { background: #1A365D; border: 3px solid rgba(56, 189, 248, 0.72); box-shadow: 6px 6px 0 #000000; border-radius: 12px; }
         .layout-4.style-dark-code .l4-card-back { background: #0E1F3A; border: 3px solid rgba(56, 189, 248, 0.55); box-shadow: 8px 8px 0 #000000; border-radius: 12px; }
         .layout-4.style-dark-code .l4-card-front { background: #122645; color: #F8FAFC; border: 3.5px solid #38BDF8; box-shadow: 12px 12px 0 #000000; border-radius: 12px; }
@@ -727,9 +727,8 @@
         .layout-4.style-modern .l4-bottom-bar { background: #0A2044; color: #FFFFFF; }
         .layout-4.style-modern .l4-bar-icon { color: #FDD34D; }
 
-        /* Shared Dark-Code White Logo Chip (Layouts 3, 4) */
-        .layout-3.style-dark-code .l3-logo-chip,
-        .layout-4.style-dark-code .l4-logo-chip {
+        /* Shared Dark-Code White Logo Chip (Layout 3) */
+        .layout-3.style-dark-code .l3-logo-chip {
             background: #FFFFFF;
             border-radius: 8px;
             padding: 3px;
@@ -742,6 +741,8 @@
         .poster-canvas.layout-4.mode-profil-pemateri .sp-only { display: block !important; }
         .poster-canvas.layout-4.mode-profil-pemateri .sp-only-flex { display: flex !important; }
         .poster-canvas.layout-4.mode-profil-pemateri .sp-hide { display: none !important; }
+        .poster-canvas.layout-4.mode-profil-pemateri .l4-star-tr,
+        .poster-canvas.layout-4.mode-profil-pemateri .l4-star-bl { display: none !important; }
 
         .poster-canvas.layout-4.mode-profil-pemateri .l4-stack-stage { width: 760px; height: 940px; }
         .poster-canvas.layout-4.mode-profil-pemateri.ratio-9-16 .l4-stack-stage { width: 820px; height: 1280px; }
@@ -755,9 +756,9 @@
         .poster-canvas.layout-4.mode-profil-pemateri.ratio-9-16 .l4-card-ftr { height: 184px; padding: 8px 26px 0 26px; }
         .poster-canvas.layout-4.mode-profil-pemateri.ratio-1-1  .l4-card-ftr { height: 136px; padding: 4px 20px 0 20px; }
 
-        .poster-canvas.layout-4.mode-profil-pemateri .l4-props-cluster { right: -52px; bottom: 52px; width: 192px; height: 192px; }
-        .poster-canvas.layout-4.mode-profil-pemateri.ratio-9-16 .l4-props-cluster { right: -56px; bottom: 70px; width: 214px; height: 214px; }
-        .poster-canvas.layout-4.mode-profil-pemateri.ratio-1-1  .l4-props-cluster { right: -44px; bottom: 42px; width: 164px; height: 164px; }
+        .poster-canvas.layout-4.mode-profil-pemateri .l4-props-cluster { right: -58px; bottom: 16px; width: 168px; height: 168px; transform: rotate(-12deg); }
+        .poster-canvas.layout-4.mode-profil-pemateri.ratio-9-16 .l4-props-cluster { right: -64px; bottom: 26px; width: 186px; height: 186px; transform: rotate(-12deg); }
+        .poster-canvas.layout-4.mode-profil-pemateri.ratio-1-1  .l4-props-cluster { right: -48px; bottom: 12px; width: 144px; height: 144px; transform: rotate(-12deg); }
 
         .l4-win-slot { margin-left: 4px; padding: 1px 7px; border-radius: 4px; background: rgba(255, 255, 255, 0.16); font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 11.5px; letter-spacing: 0.08em; opacity: 0.92; }
 
@@ -815,9 +816,9 @@
         .ratio-9-16 .l4-sp-title { font-size: 21px; }
         .ratio-1-1  .l4-sp-title { font-size: 16px; }
 
-        .l4-sp-ftr { padding-right: 132px; }
-        .ratio-9-16 .l4-sp-ftr { padding-right: 142px; }
-        .ratio-1-1  .l4-sp-ftr { padding-right: 114px; }
+        .l4-sp-ftr { padding-right: 122px; }
+        .ratio-9-16 .l4-sp-ftr { padding-right: 132px; }
+        .ratio-1-1  .l4-sp-ftr { padding-right: 106px; }
         .l4-sp-ftr-kicker { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
         .l4-sp-materi-pill {
             display: inline-flex; align-items: center; padding: 2px 8px;
@@ -4272,8 +4273,8 @@
                                             <stop offset="0%" stop-color="#FEF08A"/><stop offset="55%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#B45309"/>
                                         </linearGradient>
                                     </defs>
-                                    <g style="filter: drop-shadow(0 16px 20px rgba(7,20,44,0.38));">
-                                        <g class="lr-hide" transform="translate(152 -12) rotate(18 32 32)">
+                                    <g stroke-linejoin="round" stroke-linecap="round" style="filter: drop-shadow(0 16px 20px rgba(7,20,44,0.38));">
+                                        <g class="lr-hide sp-hide" transform="translate(152 -12) rotate(18 32 32)">
                                             <circle cx="32" cy="54" r="7" fill="#B45309"/>
                                             <path d="M16 42 Q16 14 32 14 Q48 14 48 42 L54 50 L10 50 Z" fill="url(#l4BellGold)" stroke="#78350F" stroke-width="2"/>
                                             <circle cx="32" cy="11" r="4" fill="#F59E0B"/>
@@ -4874,10 +4875,10 @@
                     ? { cw: 700, ch: 730, hdrH: 64, ftrH: 136, mxm: 16, avS: 34 }
                     : { cw: 760, ch: 940, hdrH: 74, ftrH: 156, mxm: 20, avS: 40 });
             const P = is916
-                ? { mega: 214, r: 56, b: 70 }
+                ? { mega: 186, r: 64, b: 26 }
                 : (is11
-                    ? { mega: 164, r: 44, b: 42 }
-                    : { mega: 192, r: 52, b: 52 });
+                    ? { mega: 144, r: 48, b: 12 }
+                    : { mega: 168, r: 58, b: 16 });
             const npH = is916 ? 184 : (is11 ? 128 : 148);
             const tbH = 36;
             const mW = S.cw - S.mxm * 2;
@@ -9289,7 +9290,7 @@
                     bgMode: 'dots', bg: '#0B192E', dot: 'rgba(56,189,248,0.24)', wallCol: 'rgba(56,189,248,0.09)',
                     star: { fill: 'rgba(56,189,248,0.16)', stroke: '#38BDF8', sw: 5, soft: null },
                     codeA: 'rgba(56,189,248,0.50)', codeB: 'rgba(252,211,77,0.60)', softCol: null,
-                    topFill: '#122645', topText: '#FFFFFF', topSub: '#38BDF8', topBorder: 2.5, topBorderCol: '#38BDF8', topShadow: 5, topRad: 8,
+                    topFill: '#F8FAFC', topText: '#0B192E', topSub: '#0284C7', topBorder: 2.5, topBorderCol: '#38BDF8', topShadow: 5, topRad: 8,
                     midFill: '#1A365D', midBorder: 3, midBorderCol: 'rgba(56,189,248,0.72)', midShadow: 6,
                     backFill: '#0E1F3A', backBorder: 3, backBorderCol: 'rgba(56,189,248,0.55)', backShadow: 8,
                     cardFill: '#122645', cardText: '#F8FAFC', cardBorder: 3.5, cardBorderCol: '#38BDF8', cardShadow: 12, cardRad: 12,
@@ -9302,7 +9303,7 @@
                     scriptFill: '#FCD34D', scriptStroke: null, scriptSW: 0, scriptShd: null, scriptGlow: { col: 'rgba(0,0,0,0.50)', blur: 12, sy: 4 },
                     stFam: '"Space Grotesk", sans-serif', stFill: '#CA2C2A', stBorder: 3, stBorderCol: '#FFFFFF', stShadow: 6, stRad: 8, stSoft: null,
                     dotCol: '#38BDF8', barFill: '#071120', barText: '#F8FAFC', barIcon: '#38BDF8', barBorder: '#38BDF8',
-                    mega: { hi: '#7DD3FC', mid: '#0EA5E9', dark: '#0369A1', deep: '#061326', edge: '#38BDF8', ew: 2, wave: '#38BDF8' }
+                    mega: { hi: '#7DD3FC', mid: '#0EA5E9', dark: '#0369A1', deep: '#061326', edge: '#061326', ew: 2.2, wave: '#38BDF8' }
                 },
                 'modern': {
                     bgMode: 'radial', stops: [[0, '#2E7BD1'], [0.46, '#16488E'], [1, '#0D2D5E']], wallCol: 'rgba(255,255,255,0.055)',
@@ -9578,8 +9579,10 @@
                     : (is11
                         ? { tr: { s: 240, x: W + 40 - 240, y: 0.12 * H }, bl: { s: 260, x: -50, y: H - 56 - 260 } }
                         : { tr: { s: 300, x: W + 46 - 300, y: 0.13 * H }, bl: { s: 320, x: -60, y: H - 70 - 320 } });
-                drawStar(starCfg.tr.x, starCfg.tr.y, starCfg.tr.s);
-                drawStar(starCfg.bl.x, starCfg.bl.y, starCfg.bl.s);
+                if (!E.isSP) {
+                    drawStar(starCfg.tr.x, starCfg.tr.y, starCfg.tr.s);
+                    drawStar(starCfg.bl.x, starCfg.bl.y, starCfg.bl.s);
+                }
             }
 
             if (showAccents && !E.isLR) {
@@ -9606,7 +9609,7 @@
             // 5. Top 3-Logo Header Pill (skip top pill on Live Report — logos rendered cleanly inside card header)
             const topY = is916 ? 66 : (is11 ? 24 : 38);
             const logoS = is916 ? 52 : (is11 ? 34 : 44);
-            const chipWrap4 = currentStyle === 'dark-code';
+            const chipWrap4 = false;
             const slot4 = chipWrap4 ? logoS + 6 : logoS;
             const pillPy = is916 ? 12 : (is11 ? 7 : 10);
             const pillPx = is916 ? 28 : (is11 ? 18 : 24);
@@ -10065,7 +10068,7 @@
                 }
                 if (E.isSP) {
                     const fxPad = is11 ? 20 : (is916 ? 26 : 24);
-                    const ftrClearRight = is916 ? 142 : (is11 ? 114 : 132);
+                    const ftrClearRight = is916 ? 132 : (is11 ? 106 : 122);
                     const ftrMaxW = S.cw - fxPad - ftrClearRight;
                     const pillFs = 11;
                     const pillFont = `800 ${pillFs}px "JetBrains Mono", monospace`;
@@ -10128,13 +10131,13 @@
             }
             ctx.restore();
 
-            // 9. Props: 3D Megaphone (and Bell hanya mode poster, di-hide di Live Report)
+            // 9. Props: 3D Megaphone (and Bell hanya mode countdown poster, di-hide di Live Report & Profil Pemateri)
             const MP = L.mega;
             const pX = stackCX + S.cw / 2 + P.r - P.mega / 2;
             const pY = stackCY + S.ch / 2 - P.b - P.mega / 2;
             ctx.save();
             ctx.translate(pX, pY);
-            ctx.rotate((-10 * Math.PI) / 180);
+            ctx.rotate(((E.isSP ? -12 : -10) * Math.PI) / 180);
             ctx.scale(P.mega / 220, P.mega / 220);
             ctx.translate(-110, -110);
 
@@ -10145,7 +10148,7 @@
             ctx.restore();
 
             ctx.shadowColor = 'rgba(7,20,44,0.38)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 14;
-            if (!E.isLR) {
+            if (!E.isLR && !E.isSP) {
                 ctx.save(); ctx.translate(184, 20); ctx.rotate((18 * Math.PI) / 180); ctx.translate(-32, -32);
                 const bG = ctx.createLinearGradient(10, 10, 54, 54);
                 bG.addColorStop(0, '#FEF08A'); bG.addColorStop(0.55, '#F59E0B'); bG.addColorStop(1, '#B45309');
