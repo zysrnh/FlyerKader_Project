@@ -352,7 +352,7 @@ const LOGO_LPKIA_B64 = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANgAAADYCA
 
 const CERT_W = 1754;
 const CERT_H = 1240;
-const STORAGE_KEY = "hmif_sertifikat_studio_v2";
+const STORAGE_KEY = "hmif_sertifikat_studio_v3";
 
 const DEFAULT_LOGOS = [LOGO_LPKIA_B64, LOGO_HIMA_B64, LOGO_KABINET_B64];
 const logoImgs = [new Image(), new Image(), new Image()];
@@ -394,7 +394,7 @@ function createDefaultState() {
         preset: "pemateri",
         theme: "dark-code",
         orgTitle: "HIMA INFORMATIKA — IDE LPKIA",
-        orgSub: "KABINET AKSARA NIRMANA • IDE LPKIA BANDUNG",
+        orgSub: "KABINET AKSARA NIRMANA",
         igHandle: "hmif_LPKIA",
         website: "GO.HMIF-LPKIA.MY.ID",
         cityDate: "BANDUNG, 04 DESEMBER 2026",
@@ -1060,7 +1060,549 @@ function buildSealSvg(S) {
     `;
 }
 
+function fitWrappedParagraph(text, startFs, minFs, weight, fam, maxW, maxLines = 2) {
+    const ctx = getMeasureCtx();
+    const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return { fs: startFs, lines: [] };
+    for (let fs = startFs; fs >= minFs; fs -= 0.5) {
+        const font = `${weight} ${fs}px ${fam}`;
+        ctx.font = font;
+        const lines = [];
+        let cur = "";
+        for (let i = 0; i < words.length; i++) {
+            const cand = cur ? cur + " " + words[i] : words[i];
+            if (ctx.measureText(cand).width <= maxW || !cur) {
+                cur = cand;
+            } else {
+                lines.push(cur);
+                cur = words[i];
+            }
+        }
+        if (cur) lines.push(cur);
+        if (lines.length <= maxLines) return { fs, lines };
+    }
+    const minFont = `${weight} ${minFs}px ${fam}`;
+    return { fs: minFs, lines: wrapTextLines(text, minFont, maxW, maxLines) };
+}
+
+function canvasRoundRectPath(ctx, x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.lineTo(x + w - rr, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+    ctx.lineTo(x + w, y + h - rr);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+    ctx.lineTo(x + rr, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+    ctx.lineTo(x, y + rr);
+    ctx.quadraticCurveTo(x, y, x + rr, y);
+    ctx.closePath();
+}
+
+function canvasDrawTextTrack(ctx, text, x, y, font, color, track = 0, align = "left") {
+    ctx.font = font;
+    ctx.fillStyle = color;
+    ctx.textBaseline = "middle";
+    const chars = Array.from(String(text || ""));
+    const ws = chars.map(c => ctx.measureText(c).width);
+    const tot = ws.reduce((a, b) => a + b, 0) + track * Math.max(0, chars.length - 1);
+    let cx0 = align === "center" ? x - tot / 2 : (align === "right" ? x - tot : x);
+    ctx.textAlign = "left";
+    chars.forEach((ch, idx) => {
+        ctx.fillText(ch, cx0, y);
+        cx0 += ws[idx] + track;
+    });
+}
+
+// Dark Code Neubrutalism Clean Palette (Strictly existing CSS hexes, WCAG AA verified)
+const DARK_BRUTAL_TOKENS = {
+    pageBg: "#0F233C",
+    ink: "#081426",
+    mutedInk: "#334155",
+    paper: "#F8FAFC",
+    surface: "#FFFFFF",
+    cyanLarge: "#0284C7",
+    cyanSmall: "#0369A1",
+    yellow: "#FCD34D",
+    footerText: "#F8FAFC",
+    footerIcon: "#38BDF8"
+};
+
+function computeDarkCodeScene() {
+    const P = DARK_BRUTAL_TOKENS;
+    const ctx = getMeasureCtx();
+    const cx = CERT_W / 2;
+
+    // Single crisp A4 paper frame
+    const card = { x: 88, y: 62, w: CERT_W - 176, h: 1084, rx: 3, bw: 4, shd: 10 };
+    const padX = 88;
+    const innerLeft = card.x + padX;
+    const innerRight = card.x + card.w - padX;
+
+    // Strict 4-size typographic scale (Title 62, Name 50, Body 20, Small 13.5)
+    const FS_TITLE = 62;
+    const FS_NAME = 50;
+    const FS_BODY = 20;
+    const FS_SMALL = 13.5;
+
+    // 1. Single-row header inside paper
+    const logoSz = 48;
+    const logoGap = 12;
+    const logoStartX = innerLeft;
+    const logoY = card.y + 50;
+    const logoEndX = logoStartX + logoSz * 3 + logoGap * 2;
+    const hdrRuleY = card.y + 134;
+
+    const noText = String(state.certNo || "").trim().toUpperCase();
+    const noFs = computeFitFont(noText, FS_SMALL, 10.5, "700", '"JetBrains Mono", monospace', 0, 440);
+    ctx.font = `700 ${noFs}px "JetBrains Mono", monospace`;
+    const noW = Math.min(480, Math.max(220, Math.round(ctx.measureText(noText).width + 32)));
+    const noH = 36;
+    const noBox = { x: innerRight - noW, y: logoY + (logoSz - noH) / 2, w: noW, h: noH, fs: noFs, text: noText };
+
+    const hdrDivX = logoEndX + 20;
+    const orgX = hdrDivX + 22;
+    const orgMaxW = Math.max(260, noBox.x - 28 - orgX);
+    const orgTitle = String(state.orgTitle || "").trim().toUpperCase();
+    const orgSub = String(state.orgSub || "").trim().toUpperCase();
+    const orgTitleFs = computeFitFont(orgTitle, FS_BODY, 14, "900", '"Outfit", "Space Grotesk", sans-serif', 0.02, orgMaxW);
+    const orgSubFs = computeFitFont(orgSub, FS_SMALL, 10.5, "600", '"Plus Jakarta Sans", sans-serif', 0.04, orgMaxW);
+
+    // 2. Small yellow badge (optional) + single-line two-tone headline
+    const badgeStr = String(state.badge || "").trim().toUpperCase();
+    const hasBadge = Boolean(badgeStr);
+    let badgeBox = null;
+    if (hasBadge) {
+        ctx.font = `800 ${FS_SMALL}px "Plus Jakarta Sans", sans-serif`;
+        const bTrack = 1.6;
+        const bw = Math.min(540, Math.round(ctx.measureText(badgeStr).width + Math.max(0, badgeStr.length - 1) * bTrack + 40));
+        badgeBox = { x: cx - bw / 2, y: hdrRuleY + 34, w: bw, h: 32, cy: hdrRuleY + 50, text: badgeStr, fs: FS_SMALL, track: bTrack };
+    }
+
+    const headCy = hasBadge ? (hdrRuleY + 118) : (hdrRuleY + 86);
+    const [hw1, hw2] = splitHeadlineTwoTone(state.headline);
+    const hTrack = 1.0;
+    const hFs = computeFitFont(hw1 + (hw2 ? " " + hw2 : ""), FS_TITLE, 34, "900", '"Outfit", "Space Grotesk", sans-serif', 0.015, 1340);
+    ctx.font = `900 ${hFs}px "Outfit", "Space Grotesk", sans-serif`;
+    const w1 = ctx.measureText(hw1).width + Math.max(0, hw1.length - 1) * hTrack;
+    const w2 = hw2 ? (ctx.measureText(hw2).width + Math.max(0, hw2.length - 1) * hTrack) : 0;
+    const wordGap = hw2 ? Math.round(hFs * 0.28) : 0;
+    const hStartX = cx - (w1 + wordGap + w2) / 2;
+    const hw2X = hStartX + w1 + wordGap;
+
+    // 3. Recipient (largest element after headline, thick yellow underline, NO surrounding box)
+    const leadCy = headCy + 64;
+    const recCy = leadCy + 62;
+    const recStr = String(state.recipient || "").trim().toUpperCase();
+    const recFs = computeFitFont(recStr, FS_NAME, 26, "800", '"Bricolage Grotesque", "Outfit", sans-serif', -0.015, 1340);
+    ctx.font = `800 ${recFs}px "Bricolage Grotesque", "Outfit", sans-serif`;
+    const recW = ctx.measureText(recStr).width;
+    const uW = Math.min(1140, Math.max(360, Math.round(recW + 40)));
+    const underline = { x: cx - uW / 2, y: recCy + 34, w: uW, h: 8 };
+
+    // 4. Redaksi paragraph (max 2 lines, centered)
+    const bodyStartCy = recCy + 84;
+    const bodyPara = fitWrappedParagraph(state.bodyText, FS_BODY, 16, "600", '"Plus Jakarta Sans", sans-serif', 1060, 2);
+    const bodyLH = Math.round(bodyPara.fs * 1.5);
+    const bodyBottom = bodyStartCy + Math.max(0, bodyPara.lines.length - 1) * bodyLH + 16;
+
+    // 5. Optional single topic box (border 3px + hard shadow 4px 4px 0, zero 3-col bento)
+    const hasTopic = Boolean(state.showTopic && String(state.topicBox || "").trim());
+    let topicBox = null;
+    if (hasTopic) {
+        const tpPara = fitWrappedParagraph(state.topicBox, FS_BODY, 14.5, "700", '"Space Grotesk", "Plus Jakarta Sans", sans-serif', 940, 2);
+        const tpLineW = tpPara.lines.reduce((mx, ln) => {
+            ctx.font = `700 ${tpPara.fs}px "Space Grotesk", "Plus Jakarta Sans", sans-serif`;
+            return Math.max(mx, ctx.measureText(ln).width);
+        }, 0);
+        const tpW = Math.min(1060, Math.max(580, Math.round(tpLineW + 96)));
+        const tpLH = Math.round(tpPara.fs * 1.38);
+        const tpH = tpPara.lines.length > 1 ? 114 : 84;
+        const tpY = Math.max(612, bodyBottom + 28);
+        topicBox = {
+            x: cx - tpW / 2,
+            y: tpY,
+            w: tpW,
+            h: tpH,
+            rx: 2,
+            fs: tpPara.fs,
+            lh: tpLH,
+            lines: tpPara.lines,
+            labelCy: tpY + 23,
+            textStartCy: tpPara.lines.length > 1 ? (tpY + 54) : (tpY + 56)
+        };
+    }
+
+    // 6. Signature Area (cityDate appears ONLY ONCE, open blank TTD, line, name, role + NIM below line, small seal center, small QR bottom-right)
+    const sigLineY = topicBox ? 978 : 930;
+    const dateCy = sigLineY - 142;
+    const sig1X = 468;
+    const sig2X = CERT_W - 468;
+    const sigNameCy = sigLineY + 28;
+    const sigRoleCy = sigLineY + 54;
+    const sigNimCy = sigLineY + 76;
+    const seal = { cx, cy: sigLineY - 24, r: 54 };
+    const qrMatrix = state.showQr ? generateQrMatrix(`${noText}|${recStr}|${state.cityDate}`) : null;
+    const qrBox = { x: card.x + card.w - 122, y: card.y + card.h - 118, size: 84, gridSize: 70 };
+
+    // 7. Footer outside card (1 row: IG left, Website right, NO date)
+    const footerY = 1192;
+
+    return {
+        P, cx, card, innerLeft, innerRight, hdrRuleY,
+        logoSz, logoGap, logoStartX, logoY, hdrDivX, orgX, orgTitle, orgSub, orgTitleFs, orgSubFs, noBox,
+        badgeBox, headCy, hw1, hw2, hFs, hTrack, wordGap, hStartX, hw2X,
+        leadCy, recCy, recStr, recFs, underline,
+        bodyStartCy, bodyLH, bodyPara,
+        topicBox,
+        dateCy, sigLineY, sig1X, sig2X, sigNameCy, sigRoleCy, sigNimCy, seal, qrMatrix, qrBox,
+        footerY
+    };
+}
+
+function buildDarkCodeSealSvg(S) {
+    const { cx, cy, r } = S.seal;
+    const ink = S.P.cyanSmall;
+    const topStr = "* HIMA INFORMATIKA *";
+    const botStr = "IDE LPKIA BANDUNG";
+    const trackR = r - 13;
+    const topChars = Array.from(topStr).map((ch, i) => {
+        const deg = (i - (topStr.length - 1) / 2) * 8.8;
+        return `<text x="0" y="${-trackR}" text-anchor="middle" dominant-baseline="central" fill="${ink}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="7.5" transform="rotate(${deg})">${escapeXml(ch)}</text>`;
+    }).join("");
+    const botChars = Array.from(botStr).map((ch, i) => {
+        const deg = ((botStr.length - 1) / 2 - i) * 9.0;
+        return `<text x="0" y="${trackR}" text-anchor="middle" dominant-baseline="central" fill="${ink}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="7.5" transform="rotate(${deg})">${escapeXml(ch)}</text>`;
+    }).join("");
+    return `
+        <g transform="translate(${cx}, ${cy}) rotate(-8)" opacity="0.9">
+            <circle cx="0" cy="0" r="${r}" fill="none" stroke="${ink}" stroke-width="2.6"/>
+            <circle cx="0" cy="0" r="${r - 5}" fill="none" stroke="${ink}" stroke-width="1.2" stroke-dasharray="3.5 3"/>
+            <circle cx="0" cy="0" r="${r - 21}" fill="none" stroke="${ink}" stroke-width="1.5"/>
+            ${topChars}
+            ${botChars}
+            <line x1="-20" y1="-10" x2="20" y2="-10" stroke="${ink}" stroke-width="1.2"/>
+            <text x="0" y="0" text-anchor="middle" dominant-baseline="central" fill="${ink}" font-family="'Outfit', sans-serif" font-weight="900" font-size="14" letter-spacing="1">HMIF</text>
+            <line x1="-20" y1="10" x2="20" y2="10" stroke="${ink}" stroke-width="1.2"/>
+        </g>
+    `;
+}
+
+function buildDarkCodeCertificateSvg() {
+    const S = computeDarkCodeScene();
+    const { P, card } = S;
+
+    const logosSvg = [0, 1, 2].map(i => {
+        const lx = S.logoStartX + i * (S.logoSz + S.logoGap);
+        return `<image href="${state.logos[i] || DEFAULT_LOGOS[i]}" x="${lx}" y="${S.logoY}" width="${S.logoSz}" height="${S.logoSz}" preserveAspectRatio="xMidYMid meet"/>`;
+    }).join("");
+
+    const badgeSvg = S.badgeBox ? `
+        <g>
+            <rect x="${S.badgeBox.x + 4}" y="${S.badgeBox.y + 4}" width="${S.badgeBox.w}" height="${S.badgeBox.h}" rx="2" fill="${P.ink}"/>
+            <rect x="${S.badgeBox.x}" y="${S.badgeBox.y}" width="${S.badgeBox.w}" height="${S.badgeBox.h}" rx="2" fill="${P.yellow}" stroke="${P.ink}" stroke-width="3"/>
+            <text x="${S.cx}" y="${svgBaseline(S.badgeBox.cy, S.badgeBox.fs)}" text-anchor="middle" fill="${P.ink}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="${S.badgeBox.fs}" letter-spacing="${S.badgeBox.track}">${escapeXml(S.badgeBox.text)}</text>
+        </g>
+    ` : "";
+
+    const bodySvg = S.bodyPara.lines.map((line, idx) =>
+        `<text x="${S.cx}" y="${svgBaseline(S.bodyStartCy + idx * S.bodyLH, S.bodyPara.fs)}" text-anchor="middle" fill="${P.ink}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="${S.bodyPara.fs}">${escapeXml(line)}</text>`
+    ).join("");
+
+    let topicSvg = "";
+    if (S.topicBox) {
+        const tb = S.topicBox;
+        const tpLinesSvg = tb.lines.map((ln, idx) =>
+            `<text x="${S.cx}" y="${svgBaseline(tb.textStartCy + idx * tb.lh, tb.fs)}" text-anchor="middle" fill="${P.ink}" font-family="'Space Grotesk', 'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="${tb.fs}">${escapeXml(ln)}</text>`
+        ).join("");
+        topicSvg = `
+            <g>
+                <rect x="${tb.x + 4}" y="${tb.y + 4}" width="${tb.w}" height="${tb.h}" rx="${tb.rx}" fill="${P.ink}"/>
+                <rect x="${tb.x}" y="${tb.y}" width="${tb.w}" height="${tb.h}" rx="${tb.rx}" fill="${P.surface}" stroke="${P.ink}" stroke-width="3"/>
+                <text x="${S.cx}" y="${svgBaseline(tb.labelCy, 13.5)}" text-anchor="middle" fill="${P.cyanSmall}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="13.5" letter-spacing="2">MATERI</text>
+                ${tpLinesSvg}
+            </g>
+        `;
+    }
+
+    const buildSigColSvg = (idx, sigX, role, name, nim, imgData) => {
+        let sigArt = "";
+        if (imgData) {
+            sigArt = `<image href="${imgData}" x="${sigX - 110}" y="${S.sigLineY - 82}" width="220" height="76" preserveAspectRatio="xMidYMid meet"/>`;
+        } else if (state.showVectorSig) {
+            sigArt = idx === 0
+                ? `<path d="M ${sigX - 52} ${S.sigLineY - 18} C ${sigX - 40} ${S.sigLineY - 60}, ${sigX - 18} ${S.sigLineY - 56}, ${sigX - 24} ${S.sigLineY - 24} C ${sigX - 28} ${S.sigLineY - 12}, ${sigX - 4} ${S.sigLineY - 36}, ${sigX + 12} ${S.sigLineY - 32} L ${sigX + 54} ${S.sigLineY - 26}" fill="none" stroke="${P.ink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`
+                : `<path d="M ${sigX - 46} ${S.sigLineY - 22} C ${sigX - 28} ${S.sigLineY - 62}, ${sigX - 8} ${S.sigLineY - 52}, ${sigX - 14} ${S.sigLineY - 20} C ${sigX - 18} ${S.sigLineY - 10}, ${sigX + 12} ${S.sigLineY - 36}, ${sigX + 48} ${S.sigLineY - 24}" fill="none" stroke="${P.ink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+        }
+        const nStr = String(name || "").toUpperCase();
+        const nFs = computeFitFont(nStr, 20, 14.5, "800", '"Space Grotesk", sans-serif', 0.02, 290);
+        return `
+            ${sigArt}
+            <line x1="${sigX - 130}" y1="${S.sigLineY}" x2="${sigX + 130}" y2="${S.sigLineY}" stroke="${P.ink}" stroke-width="2.5"/>
+            <text x="${sigX}" y="${svgBaseline(S.sigNameCy, nFs)}" text-anchor="middle" fill="${P.ink}" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="${nFs}" letter-spacing="0.4">${escapeXml(nStr)}</text>
+            <text x="${sigX}" y="${svgBaseline(S.sigRoleCy, 13.5)}" text-anchor="middle" fill="${P.mutedInk}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="13.5">${escapeXml(role)}</text>
+            <text x="${sigX}" y="${svgBaseline(S.sigNimCy, 13.5)}" text-anchor="middle" fill="${P.cyanSmall}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="13.5">${escapeXml(String(nim || "").toUpperCase())}</text>
+        `;
+    };
+
+    let qrSvg = "";
+    if (state.showQr && S.qrMatrix) {
+        const q = S.qrBox;
+        const cell = q.gridSize / 21;
+        const pad = (q.size - q.gridSize) / 2;
+        const rects = [];
+        for (let r = 0; r < 21; r++) {
+            for (let c = 0; c < 21; c++) {
+                if (S.qrMatrix[r][c]) {
+                    rects.push(`<rect x="${(q.x + pad + c * cell).toFixed(2)}" y="${(q.y + pad + r * cell).toFixed(2)}" width="${cell.toFixed(2)}" height="${cell.toFixed(2)}" fill="${P.ink}"/>`);
+                }
+            }
+        }
+        qrSvg = `
+            <rect x="${q.x}" y="${q.y}" width="${q.size}" height="${q.size}" rx="2" fill="${P.surface}" stroke="${P.ink}" stroke-width="2.5"/>
+            ${rects.join("")}
+        `;
+    }
+
+    const sealSvg = state.showSeal ? buildDarkCodeSealSvg(S) : "";
+
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${CERT_W} ${CERT_H}" width="${CERT_W}" height="${CERT_H}">
+        <rect x="0" y="0" width="${CERT_W}" height="${CERT_H}" fill="${P.pageBg}"/>
+
+        <!-- Hard Shadow + Single Paper Frame -->
+        <rect x="${card.x + card.shd}" y="${card.y + card.shd}" width="${card.w}" height="${card.h}" rx="${card.rx}" fill="${P.ink}"/>
+        <rect x="${card.x}" y="${card.y}" width="${card.w}" height="${card.h}" rx="${card.rx}" fill="${P.paper}" stroke="${P.ink}" stroke-width="${card.bw}"/>
+
+        <!-- 1. Header inside paper (1 row) -->
+        ${logosSvg}
+        <line x1="${S.hdrDivX}" y1="${S.logoY + 2}" x2="${S.hdrDivX}" y2="${S.logoY + S.logoSz - 2}" stroke="${P.ink}" stroke-width="2" opacity="0.25"/>
+        <text x="${S.orgX}" y="${svgBaseline(S.logoY + 13, S.orgTitleFs)}" fill="${P.ink}" font-family="'Outfit', 'Space Grotesk', sans-serif" font-weight="900" font-size="${S.orgTitleFs}" letter-spacing="0.4">${escapeXml(S.orgTitle)}</text>
+        <text x="${S.orgX}" y="${svgBaseline(S.logoY + 37, S.orgSubFs)}" fill="${P.cyanSmall}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="${S.orgSubFs}" letter-spacing="0.8">${escapeXml(S.orgSub)}</text>
+
+        <rect x="${S.noBox.x}" y="${S.noBox.y}" width="${S.noBox.w}" height="${S.noBox.h}" rx="2" fill="${P.surface}" stroke="${P.ink}" stroke-width="2.5"/>
+        <text x="${S.noBox.x + S.noBox.w / 2}" y="${svgBaseline(S.noBox.y + S.noBox.h / 2, S.noBox.fs)}" text-anchor="middle" fill="${P.ink}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="${S.noBox.fs}">${escapeXml(S.noBox.text)}</text>
+        <line x1="${S.innerLeft}" y1="${S.hdrRuleY}" x2="${S.innerRight}" y2="${S.hdrRuleY}" stroke="${P.ink}" stroke-width="2"/>
+
+        <!-- 2. Badge & Main Two-Tone Title -->
+        ${badgeSvg}
+        <text x="${S.cx}" y="${svgBaseline(S.headCy, S.hFs)}" text-anchor="middle" font-family="'Outfit', 'Space Grotesk', sans-serif" font-weight="900" font-size="${S.hFs}" letter-spacing="${S.hTrack}"><tspan fill="${P.ink}">${escapeXml(S.hw1)}</tspan>${S.hw2 ? `<tspan dx="${S.wordGap}" fill="${P.cyanLarge}">${escapeXml(S.hw2)}</tspan>` : ""}</text>
+
+        <!-- 3. Recipient + Thick Yellow Underline -->
+        <text x="${S.cx}" y="${svgBaseline(S.leadCy, 20)}" text-anchor="middle" fill="${P.mutedInk}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="20">Dengan bangga diberikan kepada:</text>
+        <text x="${S.cx}" y="${svgBaseline(S.recCy, S.recFs)}" text-anchor="middle" fill="${P.ink}" font-family="'Bricolage Grotesque', 'Outfit', sans-serif" font-weight="800" font-size="${S.recFs}" letter-spacing="-0.6">${escapeXml(S.recStr)}</text>
+        <rect x="${S.underline.x}" y="${S.underline.y}" width="${S.underline.w}" height="${S.underline.h}" fill="${P.yellow}"/>
+
+        <!-- 4. Redaksi (max 2 lines) -->
+        ${bodySvg}
+
+        <!-- 5. Optional Single Materi Box -->
+        ${topicSvg}
+
+        <!-- 6. Signature Area (Date appears once + 2 clean cols + seal + corner QR) -->
+        <text x="${S.cx}" y="${svgBaseline(S.dateCy, 13.5)}" text-anchor="middle" fill="${P.ink}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="13.5" letter-spacing="1.2">${escapeXml(String(state.cityDate || "").toUpperCase())}</text>
+        ${buildSigColSvg(0, S.sig1X, state.sig1Role, state.sig1Name, state.sig1Nim, state.sig1DataUrl)}
+        ${sealSvg}
+        ${buildSigColSvg(1, S.sig2X, state.sig2Role, state.sig2Name, state.sig2Nim, state.sig2DataUrl)}
+        ${qrSvg}
+
+        <!-- 7. Footer (outside card, 1 row, IG left + Website right, NO date) -->
+        <g transform="translate(${card.x}, ${S.footerY - 12})">
+            <rect x="0" y="0" width="22" height="22" rx="5" fill="none" stroke="${P.footerIcon}" stroke-width="2.2"/>
+            <circle cx="11" cy="11" r="4.5" fill="none" stroke="${P.footerIcon}" stroke-width="2"/>
+            <circle cx="16.5" cy="5.5" r="1.3" fill="${P.footerIcon}"/>
+            <text x="34" y="17" fill="${P.footerText}" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="20">${escapeXml(state.igHandle)}</text>
+        </g>
+        <text x="${card.x + card.w}" y="${svgBaseline(S.footerY, 20)}" text-anchor="end" fill="${P.footerText}" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="20" letter-spacing="0.4">${escapeXml(String(state.website || "").toUpperCase())}</text>
+    </svg>`;
+}
+
+async function renderDarkCodeCertificateToCanvas(scale, logos, sigs) {
+    const W = CERT_W * scale;
+    const H = CERT_H * scale;
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(scale, scale);
+
+    const S = computeDarkCodeScene();
+    const { P, card } = S;
+
+    // Flat solid page background
+    ctx.fillStyle = P.pageBg;
+    ctx.fillRect(0, 0, CERT_W, CERT_H);
+
+    // Hard shadow + Single paper frame
+    canvasRoundRectPath(ctx, card.x + card.shd, card.y + card.shd, card.w, card.h, card.rx);
+    ctx.fillStyle = P.ink; ctx.fill();
+    canvasRoundRectPath(ctx, card.x, card.y, card.w, card.h, card.rx);
+    ctx.fillStyle = P.paper; ctx.fill();
+    ctx.lineWidth = card.bw; ctx.strokeStyle = P.ink; ctx.stroke();
+
+    // 1. Header inside paper (1 row)
+    logos.forEach((im, idx) => {
+        if (!im) return;
+        const lx = S.logoStartX + idx * (S.logoSz + S.logoGap);
+        const sc = Math.min(S.logoSz / im.width, S.logoSz / im.height);
+        ctx.drawImage(im, lx + (S.logoSz - im.width * sc) / 2, S.logoY + (S.logoSz - im.height * sc) / 2, im.width * sc, im.height * sc);
+    });
+    ctx.save();
+    ctx.globalAlpha = 0.25;
+    ctx.strokeStyle = P.ink; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(S.hdrDivX, S.logoY + 2); ctx.lineTo(S.hdrDivX, S.logoY + S.logoSz - 2); ctx.stroke();
+    ctx.restore();
+
+    canvasDrawTextTrack(ctx, S.orgTitle, S.orgX, S.logoY + 13, `900 ${S.orgTitleFs}px "Outfit", "Space Grotesk", sans-serif`, P.ink, 0.4, "left");
+    canvasDrawTextTrack(ctx, S.orgSub, S.orgX, S.logoY + 37, `700 ${S.orgSubFs}px "Plus Jakarta Sans", sans-serif`, P.cyanSmall, 0.8, "left");
+
+    canvasRoundRectPath(ctx, S.noBox.x, S.noBox.y, S.noBox.w, S.noBox.h, 2);
+    ctx.fillStyle = P.surface; ctx.fill();
+    ctx.lineWidth = 2.5; ctx.strokeStyle = P.ink; ctx.stroke();
+    canvasDrawTextTrack(ctx, S.noBox.text, S.noBox.x + S.noBox.w / 2, S.noBox.y + S.noBox.h / 2, `700 ${S.noBox.fs}px "JetBrains Mono", monospace`, P.ink, 0, "center");
+
+    ctx.strokeStyle = P.ink; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(S.innerLeft, S.hdrRuleY); ctx.lineTo(S.innerRight, S.hdrRuleY); ctx.stroke();
+
+    // 2. Small yellow badge + headline
+    if (S.badgeBox) {
+        const b = S.badgeBox;
+        canvasRoundRectPath(ctx, b.x + 4, b.y + 4, b.w, b.h, 2);
+        ctx.fillStyle = P.ink; ctx.fill();
+        canvasRoundRectPath(ctx, b.x, b.y, b.w, b.h, 2);
+        ctx.fillStyle = P.yellow; ctx.fill();
+        ctx.lineWidth = 3; ctx.strokeStyle = P.ink; ctx.stroke();
+        canvasDrawTextTrack(ctx, b.text, S.cx, b.cy, `800 ${b.fs}px "Plus Jakarta Sans", sans-serif`, P.ink, b.track, "center");
+    }
+
+    const hFont = `900 ${S.hFs}px "Outfit", "Space Grotesk", sans-serif`;
+    canvasDrawTextTrack(ctx, S.hw1, S.hStartX, S.headCy, hFont, P.ink, S.hTrack, "left");
+    if (S.hw2) {
+        canvasDrawTextTrack(ctx, S.hw2, S.hw2X, S.headCy, hFont, P.cyanLarge, S.hTrack, "left");
+    }
+
+    // 3. Recipient + Thick Yellow Underline
+    canvasDrawTextTrack(ctx, "Dengan bangga diberikan kepada:", S.cx, S.leadCy, '600 20px "Plus Jakarta Sans", sans-serif', P.mutedInk, 0, "center");
+    canvasDrawTextTrack(ctx, S.recStr, S.cx, S.recCy, `800 ${S.recFs}px "Bricolage Grotesque", "Outfit", sans-serif`, P.ink, -0.6, "center");
+    ctx.fillStyle = P.yellow;
+    ctx.fillRect(S.underline.x, S.underline.y, S.underline.w, S.underline.h);
+
+    // 4. Redaksi (max 2 lines)
+    S.bodyPara.lines.forEach((line, idx) => {
+        canvasDrawTextTrack(ctx, line, S.cx, S.bodyStartCy + idx * S.bodyLH, `600 ${S.bodyPara.fs}px "Plus Jakarta Sans", sans-serif`, P.ink, 0, "center");
+    });
+
+    // 5. Optional Single Materi Box
+    if (S.topicBox) {
+        const tb = S.topicBox;
+        canvasRoundRectPath(ctx, tb.x + 4, tb.y + 4, tb.w, tb.h, tb.rx);
+        ctx.fillStyle = P.ink; ctx.fill();
+        canvasRoundRectPath(ctx, tb.x, tb.y, tb.w, tb.h, tb.rx);
+        ctx.fillStyle = P.surface; ctx.fill();
+        ctx.lineWidth = 3; ctx.strokeStyle = P.ink; ctx.stroke();
+        canvasDrawTextTrack(ctx, "MATERI", S.cx, tb.labelCy, '800 13.5px "Plus Jakarta Sans", sans-serif', P.cyanSmall, 2, "center");
+        tb.lines.forEach((ln, idx) => {
+            canvasDrawTextTrack(ctx, ln, S.cx, tb.textStartCy + idx * tb.lh, `700 ${tb.fs}px "Space Grotesk", "Plus Jakarta Sans", sans-serif`, P.ink, 0, "center");
+        });
+    }
+
+    // 6. Signature Area (Date appears once + 2 clean cols + seal + corner QR)
+    canvasDrawTextTrack(ctx, String(state.cityDate || "").toUpperCase(), S.cx, S.dateCy, '700 13.5px "Plus Jakarta Sans", sans-serif', P.ink, 1.2, "center");
+
+    const drawSigColCanvas = (idx, sigX, role, name, nim, im) => {
+        if (im) {
+            const bw = 220, bh = 76;
+            const sc = Math.min(bw / im.width, bh / im.height);
+            ctx.drawImage(im, sigX - (im.width * sc) / 2, S.sigLineY - 82 + (bh - im.height * sc) / 2, im.width * sc, im.height * sc);
+        } else if (state.showVectorSig) {
+            ctx.save();
+            ctx.strokeStyle = P.ink; ctx.lineWidth = 2.4; ctx.lineCap = "round"; ctx.lineJoin = "round";
+            ctx.beginPath();
+            if (idx === 0) {
+                ctx.moveTo(sigX - 52, S.sigLineY - 18);
+                ctx.bezierCurveTo(sigX - 40, S.sigLineY - 60, sigX - 18, S.sigLineY - 56, sigX - 24, S.sigLineY - 24);
+                ctx.bezierCurveTo(sigX - 28, S.sigLineY - 12, sigX - 4, S.sigLineY - 36, sigX + 12, S.sigLineY - 32);
+                ctx.lineTo(sigX + 54, S.sigLineY - 26);
+            } else {
+                ctx.moveTo(sigX - 46, S.sigLineY - 22);
+                ctx.bezierCurveTo(sigX - 28, S.sigLineY - 62, sigX - 8, S.sigLineY - 52, sigX - 14, S.sigLineY - 20);
+                ctx.bezierCurveTo(sigX - 18, S.sigLineY - 10, sigX + 12, S.sigLineY - 36, sigX + 48, S.sigLineY - 24);
+            }
+            ctx.stroke();
+            ctx.restore();
+        }
+        ctx.strokeStyle = P.ink; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(sigX - 130, S.sigLineY); ctx.lineTo(sigX + 130, S.sigLineY); ctx.stroke();
+        const nStr = String(name || "").toUpperCase();
+        const nFs = computeFitFont(nStr, 20, 14.5, "800", '"Space Grotesk", sans-serif', 0.02, 290);
+        canvasDrawTextTrack(ctx, nStr, sigX, S.sigNameCy, `800 ${nFs}px "Space Grotesk", sans-serif`, P.ink, 0.4, "center");
+        canvasDrawTextTrack(ctx, role, sigX, S.sigRoleCy, '600 13.5px "Plus Jakarta Sans", sans-serif', P.mutedInk, 0, "center");
+        canvasDrawTextTrack(ctx, String(nim || "").toUpperCase(), sigX, S.sigNimCy, '700 13.5px "JetBrains Mono", monospace', P.cyanSmall, 0, "center");
+    };
+    drawSigColCanvas(0, S.sig1X, state.sig1Role, state.sig1Name, state.sig1Nim, sigs[0]);
+    drawSigColCanvas(1, S.sig2X, state.sig2Role, state.sig2Name, state.sig2Nim, sigs[1]);
+
+    if (state.showSeal) {
+        const { cx: sx, cy: sy, r: sr } = S.seal;
+        const ink = P.cyanSmall;
+        const trackR = sr - 13;
+        ctx.save();
+        ctx.globalAlpha = 0.9;
+        ctx.translate(sx, sy);
+        ctx.rotate((-8 * Math.PI) / 180);
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 2.6; ctx.beginPath(); ctx.arc(0, 0, sr, 0, Math.PI * 2); ctx.stroke();
+        ctx.save(); ctx.setLineDash([3.5, 3]); ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(0, 0, sr - 5, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+        ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(0, 0, sr - 21, 0, Math.PI * 2); ctx.stroke();
+
+        const topStr = "* HIMA INFORMATIKA *";
+        const botStr = "IDE LPKIA BANDUNG";
+        ctx.fillStyle = ink; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.font = '800 7.5px "Plus Jakarta Sans", sans-serif';
+        Array.from(topStr).forEach((ch, i) => {
+            const deg = (i - (topStr.length - 1) / 2) * 8.8;
+            ctx.save(); ctx.rotate((deg * Math.PI) / 180); ctx.fillText(ch, 0, -trackR); ctx.restore();
+        });
+        Array.from(botStr).forEach((ch, i) => {
+            const deg = ((botStr.length - 1) / 2 - i) * 9.0;
+            ctx.save(); ctx.rotate((deg * Math.PI) / 180); ctx.fillText(ch, 0, trackR); ctx.restore();
+        });
+
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(-20, -10); ctx.lineTo(20, -10); ctx.moveTo(-20, 10); ctx.lineTo(20, 10); ctx.stroke();
+        canvasDrawTextTrack(ctx, "HMIF", 0, 0, '900 14px "Outfit", sans-serif', ink, 1, "center");
+        ctx.restore();
+    }
+
+    if (state.showQr && S.qrMatrix) {
+        const q = S.qrBox;
+        canvasRoundRectPath(ctx, q.x, q.y, q.size, q.size, 2);
+        ctx.fillStyle = P.surface; ctx.fill();
+        ctx.lineWidth = 2.5; ctx.strokeStyle = P.ink; ctx.stroke();
+        const cell = q.gridSize / 21;
+        const pad = (q.size - q.gridSize) / 2;
+        ctx.fillStyle = P.ink;
+        for (let r = 0; r < 21; r++) {
+            for (let c = 0; c < 21; c++) {
+                if (S.qrMatrix[r][c]) ctx.fillRect(q.x + pad + c * cell, q.y + pad + r * cell, cell, cell);
+            }
+        }
+    }
+
+    // 7. Footer (outside card, 1 row, IG left + Website right, NO date)
+    ctx.strokeStyle = P.footerIcon; ctx.lineWidth = 2.2;
+    canvasRoundRectPath(ctx, card.x, S.footerY - 12, 22, 22, 5); ctx.stroke();
+    ctx.beginPath(); ctx.arc(card.x + 11, S.footerY - 1, 4.5, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = P.footerIcon; ctx.beginPath(); ctx.arc(card.x + 16.5, S.footerY - 6.5, 1.3, 0, Math.PI * 2); ctx.fill();
+    canvasDrawTextTrack(ctx, state.igHandle, card.x + 34, S.footerY, '700 20px "Space Grotesk", sans-serif', P.footerText, 0, "left");
+    canvasDrawTextTrack(ctx, String(state.website || "").toUpperCase(), card.x + card.w, S.footerY, '700 20px "Space Grotesk", sans-serif', P.footerText, 0.4, "right");
+
+    return canvas;
+}
+
 function buildCertificateSvg() {
+    if (state.theme === "dark-code") return buildDarkCodeCertificateSvg();
     const S = computeCertificateScene();
     const { T, M } = S;
     const wallLines = buildWallLines(state.wallWords);
@@ -1350,6 +1892,10 @@ async function renderCertificateToCanvas(scale = 2) {
         loadImageAsync(state.sig2DataUrl)
     ]);
 
+    if (state.theme === "dark-code") {
+        return renderDarkCodeCertificateToCanvas(scale, [l0, l1, l2], [s0, s1]);
+    }
+
     const W = CERT_W * scale;
     const H = CERT_H * scale;
     const canvas = document.createElement("canvas");
@@ -1361,35 +1907,9 @@ async function renderCertificateToCanvas(scale = 2) {
     const S = computeCertificateScene();
     const { T, M } = S;
 
-    const rrPath = (x, y, w, h, r) => {
-        const rr = Math.min(r, w / 2, h / 2);
-        ctx.beginPath();
-        ctx.moveTo(x + rr, y);
-        ctx.lineTo(x + w - rr, y);
-        ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
-        ctx.lineTo(x + w, y + h - rr);
-        ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
-        ctx.lineTo(x + rr, y + h);
-        ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
-        ctx.lineTo(x, y + rr);
-        ctx.quadraticCurveTo(x, y, x + rr, y);
-        ctx.closePath();
-    };
-
-    const drawTextTrack = (text, x, y, font, color, track = 0, align = "left") => {
-        ctx.font = font;
-        ctx.fillStyle = color;
-        ctx.textBaseline = "middle";
-        const chars = Array.from(String(text || ""));
-        const ws = chars.map(c => ctx.measureText(c).width);
-        const tot = ws.reduce((a, b) => a + b, 0) + track * Math.max(0, chars.length - 1);
-        let cx0 = align === "center" ? x - tot / 2 : (align === "right" ? x - tot : x);
-        ctx.textAlign = "left";
-        chars.forEach((ch, idx) => {
-            ctx.fillText(ch, cx0, y);
-            cx0 += ws[idx] + track;
-        });
-    };
+    const rrPath = (x, y, w, h, r) => canvasRoundRectPath(ctx, x, y, w, h, r);
+    const drawTextTrack = (text, x, y, font, color, track = 0, align = "left") =>
+        canvasDrawTextTrack(ctx, text, x, y, font, color, track, align);
 
     // 1. Canvas Background
     if (T.bgMode === "grad") {
