@@ -745,7 +745,7 @@
         .layout-4 .l4-logos-left { display: flex; align-items: center; gap: 8px; }
 
         /* ================= LAYOUT 4: PROFIL PEMATERI MODE (IG FEED 4:5 & REELS 9:16) ================= */
-        .sp-only { display: none !important; }
+        .sp-only, .sp-only-flex { display: none !important; }
         .poster-canvas.layout-4.mode-profil-pemateri .sp-only { display: block !important; }
         .poster-canvas.layout-4.mode-profil-pemateri .sp-only-flex { display: flex !important; }
         .poster-canvas.layout-4.mode-profil-pemateri .sp-hide { display: none !important; }
@@ -3149,13 +3149,14 @@
                         <span class="text-[9px] font-code text-[#FCD34D]">Layout 4 • IG/Reels</span>
                     </div>
 
-                    <!-- Switcher 3 Slot Pemateri -->
+                    <!-- Switcher 4 Slot Pemateri -->
                     <div class="space-y-1">
-                        <span class="text-[9px] font-bold uppercase text-white/60 block">Slot Cepat (3 Pemateri)</span>
-                        <div class="grid grid-cols-3 gap-1.5">
+                        <span class="text-[9px] font-bold uppercase text-white/60 block">Slot Cepat (4 Pemateri)</span>
+                        <div class="grid grid-cols-2 gap-1.5">
                             <button type="button" onclick="selectSpeakerSlot(0)" id="btnSpeakerSlot0" class="btn-brutal py-1 bg-[#38BDF8] text-[#0B192E] border border-black text-[10px] font-extrabold uppercase cursor-pointer">Pemateri 1</button>
                             <button type="button" onclick="selectSpeakerSlot(1)" id="btnSpeakerSlot1" class="btn-brutal py-1 bg-[#162C4E] text-white border border-black text-[10px] font-extrabold uppercase cursor-pointer">Pemateri 2</button>
                             <button type="button" onclick="selectSpeakerSlot(2)" id="btnSpeakerSlot2" class="btn-brutal py-1 bg-[#162C4E] text-white border border-black text-[10px] font-extrabold uppercase cursor-pointer">Pemateri 3</button>
+                            <button type="button" onclick="selectSpeakerSlot(3)" id="btnSpeakerSlot3" class="btn-brutal py-1 bg-[#162C4E] text-white border border-black text-[10px] font-extrabold uppercase cursor-pointer">Pemateri 4</button>
                         </div>
                     </div>
 
@@ -4183,7 +4184,7 @@
                                         <div class="l4-win-bar">
                                             <div class="l4-win-dots"><span class="l4-win-dot l4-wd-1"></span><span class="l4-win-dot l4-wd-2"></span><span class="l4-win-dot l4-wd-3"></span></div>
                                             <span id="l4OutFile" class="l4-win-file">countdown.exe</span>
-                                            <span id="l4OutSpSlot" class="l4-win-slot sp-only">01 / 03</span>
+                                            <span id="l4OutSpSlot" class="l4-win-slot sp-only">01 / 04</span>
                                         </div>
                                         <span class="code-accent l4-media-code l4-cb lr-hide sp-hide" style="left: 16px;">&gt;_</span>
 
@@ -4245,6 +4246,7 @@
                                             </div>
                                             <div id="l4SpDots" class="l4-dots sp-only-flex">
                                                 <span class="l4-dot-active w-2.5 h-2.5 rounded-full block"></span>
+                                                <span class="w-2 h-2 rounded-full bg-current opacity-25 block"></span>
                                                 <span class="w-2 h-2 rounded-full bg-current opacity-25 block"></span>
                                                 <span class="w-2 h-2 rounded-full bg-current opacity-25 block"></span>
                                             </div>
@@ -4717,6 +4719,18 @@
                 panX: 0,
                 panY: 0,
                 transparentHole: false
+            },
+            {
+                role: 'PEMATERI 04',
+                fileName: 'pemateri_04.tsx',
+                name: 'NAMA PEMATERI 4',
+                title: 'UI/UX & Product Designer • Alumni HIMA IF',
+                topic: 'Merancang Solusi Kreatif & Kolaboratif di Era Digital',
+                photoDataUrl: null,
+                zoom: 100,
+                panX: 0,
+                panY: 0,
+                transparentHole: false
             }
         ];
         let speakerSlots = DEFAULT_SPEAKER_SLOTS.map((s) => ({ ...s }));
@@ -4742,17 +4756,17 @@
                 const raw = localStorage.getItem(SPEAKER_STORAGE_KEY);
                 if (!raw) return;
                 const parsed = JSON.parse(raw);
-                if (Array.isArray(parsed?.slots) && parsed.slots.length === 3) {
-                    speakerSlots = parsed.slots.map((s, idx) => ({ ...DEFAULT_SPEAKER_SLOTS[idx], ...s }));
+                if (Array.isArray(parsed?.slots) && parsed.slots.length > 0) {
+                    speakerSlots = DEFAULT_SPEAKER_SLOTS.map((def, idx) => ({ ...def, ...(parsed.slots[idx] || {}) }));
                 }
-                if (typeof parsed?.activeSlot === 'number' && parsed.activeSlot >= 0 && parsed.activeSlot < 3) {
+                if (typeof parsed?.activeSlot === 'number' && parsed.activeSlot >= 0 && parsed.activeSlot < DEFAULT_SPEAKER_SLOTS.length) {
                     activeSpeakerSlot = parsed.activeSlot;
                 }
             } catch (_) {}
         }
 
         function updateSpeakerSlotButtons() {
-            [0, 1, 2].forEach((idx) => {
+            DEFAULT_SPEAKER_SLOTS.forEach((_, idx) => {
                 const btn = document.getElementById('btnSpeakerSlot' + idx);
                 if (!btn) return;
                 if (idx === activeSpeakerSlot) {
@@ -4792,7 +4806,7 @@
         }
 
         function selectSpeakerSlot(idx) {
-            if (idx < 0 || idx > 2) return;
+            if (idx < 0 || idx >= speakerSlots.length) return;
             activeSpeakerSlot = idx;
             applySpeakerSlotToInputs(idx);
             saveSpeakerSlotsToStorage();
