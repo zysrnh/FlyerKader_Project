@@ -243,10 +243,15 @@
                 </div>
             </div>
 
-            <!-- 5. EXPORT MASSAL (BATCH PNG) -->
+            <!-- 5. EXPORT MASSAL (BATCH PNG / ZIP) -->
             <div class="space-y-2 pt-3 border-t-2 border-white/10">
-                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#93C5FD] block">5. Export Massal (Banyak Nama)</span>
-                <textarea id="inBatchNames" rows="3" placeholder="1 nama per baris (misal daftar peserta / 3 pemateri)..." class="w-full px-2.5 py-1.5 bg-[#081426] border-2 border-black text-white text-[11px] leading-snug focus:outline-none focus:border-[#38BDF8]"></textarea>
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#93C5FD]">5. Export Massal (Banyak Nama)</span>
+                    <button type="button" onclick="loadBatchPesertaPreset()" class="px-2 py-0.5 bg-[#FCD34D] hover:bg-[#FDE047] text-black border border-black text-[9px] font-extrabold uppercase cursor-pointer">
+                        Isi 20 Peserta
+                    </button>
+                </div>
+                <textarea id="inBatchNames" rows="4" placeholder="1 baris per peserta: NAMA atau NAMA | NIM" class="w-full px-2.5 py-1.5 bg-[#081426] border-2 border-black text-white text-[11px] leading-snug focus:outline-none focus:border-[#38BDF8] font-mono"></textarea>
                 <div class="grid grid-cols-3 gap-1.5 items-center">
                     <div class="col-span-1">
                         <label class="text-[9px] font-bold text-white/60 block mb-0.5">No. Awal</label>
@@ -257,6 +262,10 @@
                         <span>Auto-nomor (001, 002...)</span>
                     </label>
                 </div>
+                <label class="flex items-center gap-1.5 text-[10px] font-semibold text-[#FCD34D] cursor-pointer select-none">
+                    <input id="chkBatchZip" type="checkbox" checked class="accent-[#FCD34D]">
+                    <span>Kemas jadi 1 file .ZIP (Anti-blokir browser)</span>
+                </label>
                 <button type="button" onclick="runBatchPngExport()" id="btnBatchExport" class="btn-brutal w-full py-2 bg-[#16488E] hover:bg-[#1E5BB0] text-white border-2 border-black shadow-[3px_3px_0_#000] text-[10.5px] font-extrabold uppercase tracking-wider cursor-pointer">
                     Generate Batch PNG
                 </button>
@@ -364,6 +373,29 @@ const PRESETS = {
         wallWords: "KADERISASI HIMAIF PESERTA"
     }
 };
+
+const PESERTA_KADER_2026 = [
+    { name: "ADE WAHYU RAMDANI", nim: "260414025" },
+    { name: "ANDIRA ALTHAF ARYAGA", nim: "260414009" },
+    { name: "ARIA DHARMA WICAKSANA", nim: "260414015" },
+    { name: "ELSA AURELIA PUTRI", nim: "260414018" },
+    { name: "EZHAR REIHAN FARDHAN NUGRAHA", nim: "260414010" },
+    { name: "FACHRIXAL SENSA", nim: "260414019" },
+    { name: "FAHRU NASRULLAH", nim: "260414027" },
+    { name: "GILANG MUHAMMAD ANSELGHANI", nim: "260414032" },
+    { name: "JENAR ADI RADITYA", nim: "260414003" },
+    { name: "MEISYA AURELIANA", nim: "260414013" },
+    { name: "MUHAMMAD FAIZ RIZIQ", nim: "260414012" },
+    { name: "MUHAMMAD RIDHO ATHALLAH AKBAR", nim: "260414001" },
+    { name: "MUHAMMAD ZAKKY HANDIANSYAH", nim: "260414024" },
+    { name: "NADIA ALFIYAH NURAHMAH", nim: "260414007" },
+    { name: "NADILA BALQIS PUTRI HERMAWAN", nim: "260414029" },
+    { name: "RIZQI NURFADILAH RUDINI", nim: "260414020" },
+    { name: "ROBI PERMANA ALAMSYAH", nim: "260414021" },
+    { name: "SYAHRUL ZULFIKRI", nim: "260414017" },
+    { name: "SYAIFUL FATHAN ABIDZAR", nim: "260414022" },
+    { name: "THALITA AUDREY AURELIA PUTRI", nim: "260414008" }
+];
 
 function createDefaultState() {
     return {
@@ -2121,7 +2153,87 @@ function triggerDownload(blob, filename) {
     document.body.appendChild(a);
     a.click();
     a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+function buildZipStore(entries) {
+    const enc = new TextEncoder();
+    const now = new Date();
+    const dosTime = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
+    const dosDate = ((Math.max(1980, now.getFullYear()) - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+
+    const prepared = entries.map(e => {
+        const nameBytes = enc.encode(e.name);
+        const data = e.bytes;
+        return {
+            nameBytes,
+            data,
+            crc: crc32Bytes(data),
+            localLen: 30 + nameBytes.length + data.length,
+            cdLen: 46 + nameBytes.length,
+            offset: 0
+        };
+    });
+
+    let offset = 0;
+    let cdSize = 0;
+    for (const p of prepared) {
+        p.offset = offset;
+        offset += p.localLen;
+        cdSize += p.cdLen;
+    }
+    const out = new Uint8Array(offset + cdSize + 22);
+    const dv = new DataView(out.buffer);
+
+    for (const p of prepared) {
+        const pos = p.offset;
+        dv.setUint32(pos, 0x04034B50, true);
+        dv.setUint16(pos + 4, 20, true);
+        dv.setUint16(pos + 6, 0x0800, true);
+        dv.setUint16(pos + 8, 0, true);
+        dv.setUint16(pos + 10, dosTime, true);
+        dv.setUint16(pos + 12, dosDate, true);
+        dv.setUint32(pos + 14, p.crc, true);
+        dv.setUint32(pos + 18, p.data.length, true);
+        dv.setUint32(pos + 22, p.data.length, true);
+        dv.setUint16(pos + 26, p.nameBytes.length, true);
+        dv.setUint16(pos + 28, 0, true);
+        out.set(p.nameBytes, pos + 30);
+        out.set(p.data, pos + 30 + p.nameBytes.length);
+    }
+
+    let cdPos = offset;
+    for (const p of prepared) {
+        dv.setUint32(cdPos, 0x02014B50, true);
+        dv.setUint16(cdPos + 4, 20, true);
+        dv.setUint16(cdPos + 6, 20, true);
+        dv.setUint16(cdPos + 8, 0x0800, true);
+        dv.setUint16(cdPos + 10, 0, true);
+        dv.setUint16(cdPos + 12, dosTime, true);
+        dv.setUint16(cdPos + 14, dosDate, true);
+        dv.setUint32(cdPos + 16, p.crc, true);
+        dv.setUint32(cdPos + 20, p.data.length, true);
+        dv.setUint32(cdPos + 24, p.data.length, true);
+        dv.setUint16(cdPos + 28, p.nameBytes.length, true);
+        dv.setUint16(cdPos + 30, 0, true);
+        dv.setUint16(cdPos + 32, 0, true);
+        dv.setUint16(cdPos + 34, 0, true);
+        dv.setUint16(cdPos + 36, 0, true);
+        dv.setUint32(cdPos + 38, 0, true);
+        dv.setUint32(cdPos + 42, p.offset, true);
+        out.set(p.nameBytes, cdPos + 46);
+        cdPos += p.cdLen;
+    }
+
+    dv.setUint32(cdPos, 0x06054B50, true);
+    dv.setUint16(cdPos + 4, 0, true);
+    dv.setUint16(cdPos + 6, 0, true);
+    dv.setUint16(cdPos + 8, prepared.length, true);
+    dv.setUint16(cdPos + 10, prepared.length, true);
+    dv.setUint32(cdPos + 12, cdSize, true);
+    dv.setUint32(cdPos + 16, offset, true);
+    dv.setUint16(cdPos + 20, 0, true);
+    return out;
 }
 
 async function downloadPng() {
@@ -2153,11 +2265,49 @@ function incrementCertNumber(template, offset) {
     return s.replace(m[1], padded);
 }
 
-async function runBatchPngExport() {
-    const raw = document.getElementById("inBatchNames")?.value || "";
-    const names = raw.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+function parseBatchEntries(raw) {
+    return String(raw || "")
+        .split(/\r?\n/)
+        .map(x => x.trim())
+        .filter(Boolean)
+        .map(line => {
+            const pipeOrTab = line.match(/^(.+?)\s*(?:\||\t)\s*([A-Za-z0-9.\-_\/]+)$/);
+            if (pipeOrTab) {
+                return { name: pipeOrTab[1].trim(), nim: pipeOrTab[2].trim() };
+            }
+            const csvNim = line.match(/^(.+?)\s*,\s*(\d{5,})$/);
+            if (csvNim) {
+                return { name: csvNim[1].trim(), nim: csvNim[2].trim() };
+            }
+            return { name: line, nim: "" };
+        });
+}
+
+function formatPesertaBatchText(list = PESERTA_KADER_2026) {
+    return list.map(p => (p.nim ? `${p.name} | ${p.nim}` : p.name)).join("\n");
+}
+
+function loadBatchPesertaPreset() {
+    applyCertPreset("kader");
+    const box = document.getElementById("inBatchNames");
+    if (box) box.value = formatPesertaBatchText(PESERTA_KADER_2026);
+    const startInp = document.getElementById("inBatchStartNum");
+    if (startInp) startInp.value = "1";
+    const autoChk = document.getElementById("chkBatchAutoNum");
+    if (autoChk) autoChk.checked = true;
+    const zipChk = document.getElementById("chkBatchZip");
+    if (zipChk) zipChk.checked = true;
     const st = document.getElementById("lblBatchStatus");
-    if (!names.length) {
+    if (st) {
+        st.classList.remove("hidden");
+        st.textContent = `Preset Kader + ${PESERTA_KADER_2026.length} peserta siap diunduh (.ZIP).`;
+    }
+}
+
+async function runBatchPngExport() {
+    const entries = parseBatchEntries(document.getElementById("inBatchNames")?.value || "");
+    const st = document.getElementById("lblBatchStatus");
+    if (!entries.length) {
         if (st) {
             st.classList.remove("hidden");
             st.textContent = "Isi daftar nama dulu (1 nama per baris).";
@@ -2170,10 +2320,16 @@ async function runBatchPngExport() {
     const savedNo = state.certNo;
     const startNum = Math.max(1, Number(document.getElementById("inBatchStartNum")?.value || 1));
     const autoNum = Boolean(document.getElementById("chkBatchAutoNum")?.checked);
+    const useZip = Boolean(document.getElementById("chkBatchZip")?.checked);
+    const zipFiles = [];
 
     try {
-        for (let i = 0; i < names.length; i++) {
-            state.recipient = names[i].toUpperCase();
+        if (document.fonts && document.fonts.ready) {
+            await document.fonts.ready;
+        }
+        for (let i = 0; i < entries.length; i++) {
+            const entry = entries[i];
+            state.recipient = entry.name.toUpperCase();
             if (autoNum) {
                 const base = savedNo.match(/(\d+)/)
                     ? savedNo.replace(/(\d+)/, (m) => String(startNum + i).padStart(m.length, "0"))
@@ -2182,14 +2338,37 @@ async function runBatchPngExport() {
             }
             if (st) {
                 st.classList.remove("hidden");
-                st.textContent = `Exporting ${i + 1} / ${names.length}: ${state.recipient}`;
+                st.textContent = `Merender ${i + 1} / ${entries.length}: ${state.recipient}`;
             }
             const bytes = await exportCurrentPngBytes();
-            const slug = names[i].toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || `peserta-${i + 1}`;
-            triggerDownload(new Blob([bytes], { type: "image/png" }), `sertifikat-${String(startNum + i).padStart(3, "0")}-${slug}.png`);
-            await new Promise(r => setTimeout(r, 220));
+            if (!bytes || bytes.length < 64) {
+                throw new Error(`Gagal merender PNG untuk ${state.recipient}`);
+            }
+            const nameSlug = entry.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || `peserta-${i + 1}`;
+            const nimSlug = entry.nim ? entry.nim.toLowerCase().replace(/[^a-z0-9]+/g, "") + "-" : "";
+            const fileName = `sertifikat-${String(startNum + i).padStart(3, "0")}-${nimSlug}${nameSlug}.png`;
+            if (useZip) {
+                zipFiles.push({ name: fileName, bytes });
+            } else {
+                triggerDownload(new Blob([bytes], { type: "image/png" }), fileName);
+                await new Promise(r => setTimeout(r, 320));
+            }
         }
-        if (st) st.textContent = `Selesai: ${names.length} sertifikat berhasil diunduh!`;
+        if (useZip && zipFiles.length) {
+            if (st) st.textContent = `Mengemas ${zipFiles.length} PNG ke file .ZIP...`;
+            const zipBytes = buildZipStore(zipFiles);
+            const zipName = `sertifikat-${state.preset}-${zipFiles.length}-peserta-${state.theme}.zip`;
+            triggerDownload(new Blob([zipBytes], { type: "application/zip" }), zipName);
+            if (st) st.textContent = `Selesai: ${zipFiles.length} sertifikat dikemas ke ${zipName}!`;
+        } else if (st) {
+            st.textContent = `Selesai: ${entries.length} sertifikat berhasil diunduh!`;
+        }
+    } catch (err) {
+        if (st) {
+            st.classList.remove("hidden");
+            st.textContent = `Gagal export: ${err && err.message ? err.message : err}`;
+        }
+        throw err;
     } finally {
         state.recipient = savedRec;
         state.certNo = savedNo;
@@ -2455,6 +2634,10 @@ window.addEventListener("load", () => {
     document.getElementById("sidebarLogo").src = LOGO_HIMA_B64;
     loadState();
     syncInputsFromState();
+    const batchBox = document.getElementById("inBatchNames");
+    if (batchBox && !batchBox.value.trim()) {
+        batchBox.value = formatPesertaBatchText(PESERTA_KADER_2026);
+    }
     renderPreview();
     applyScale();
     if (document.fonts) {
