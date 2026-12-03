@@ -26,6 +26,14 @@
             width: 1080px;
             height: 1350px;
             transform-origin: top left;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: geometricPrecision;
+        }
+        .hdr-box, .l3-org-pill {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: geometricPrecision;
         }
         .poster-canvas.ratio-4-5  { width: 1080px; height: 1350px; padding: 46px 64px 48px 64px; }
         .poster-canvas.ratio-9-16 { width: 1080px; height: 1920px; padding: 78px 68px 86px 68px; }
@@ -539,7 +547,7 @@
         .ratio-9-16 .l4-top-wrap { padding: 66px 40px 0 40px; }
         .ratio-1-1  .l4-top-wrap { padding: 24px 36px 0 36px; }
 
-        .l4-top-pill { display: inline-flex; align-items: center; gap: 14px; padding: 10px 24px; }
+        .l4-top-pill { display: inline-flex; align-items: center; gap: 14px; padding: 10px 24px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: geometricPrecision; }
         .ratio-1-1 .l4-top-pill { padding: 7px 18px; gap: 10px; }
         .ratio-9-16 .l4-top-pill { padding: 12px 28px; gap: 16px; }
         .l4-top-logo { width: 44px; height: 44px; object-fit: contain; }
@@ -4136,9 +4144,9 @@
                                     <span class="l4-logo-chip inline-flex items-center justify-center"><img id="l4HimaLogo" src="" alt="Logo HIMA IF" class="l4-top-logo shrink-0"></span>
                                     <span class="l4-logo-chip inline-flex items-center justify-center"><img id="l4KabinetLogo" src="" alt="Logo Kabinet Aksara Nirmana" class="l4-top-logo shrink-0"></span>
                                 </div>
-                                <div class="text-center leading-none px-1">
-                                    <p class="text-[21px] font-black uppercase tracking-[0.04em] leading-none" style="font-family: 'Outfit', 'Space Grotesk', sans-serif;">HIMA INFORMATIKA</p>
-                                    <p class="l4-top-sub text-[11.5px] font-extrabold uppercase tracking-[0.20em] mt-1 leading-none">IDE LPKIA BANDUNG</p>
+                                <div class="text-center leading-none px-1.5">
+                                    <p class="text-[22px] font-extrabold uppercase tracking-[0.05em] leading-none" style="font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;">HIMA INFORMATIKA</p>
+                                    <p class="l4-top-sub text-[13px] font-bold uppercase tracking-[0.16em] mt-1.5 leading-none" style="font-family: 'Plus Jakarta Sans', sans-serif;">IDE LPKIA BANDUNG</p>
                                 </div>
                                 <span class="l4-logo-chip inline-flex items-center justify-center"><img id="l4LpkiaLogo" src="" alt="Logo IDE LPKIA" class="l4-top-logo shrink-0"></span>
                             </div>
@@ -6524,6 +6532,8 @@
             canvas.width = W;
             canvas.height = H;
             const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
 
             const loadImg = (src) => new Promise((res) => {
                 const img = new Image();
@@ -7390,6 +7400,8 @@
             canvas.width = W;
             canvas.height = H;
             const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
 
             const loadImg = (src) => new Promise((resolve) => {
                 const img = new Image();
@@ -8136,6 +8148,8 @@
             canvas.width = W;
             canvas.height = H;
             const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
 
             const loadImg = (src) => new Promise((resolve) => {
                 const img = new Image();
@@ -8185,9 +8199,17 @@
             }
 
             function drawTextTrack(text, x, y, font, color, tracking = 0, align = 'left') {
+                ctx.save();
                 ctx.font = font;
                 ctx.fillStyle = color;
                 ctx.textBaseline = 'middle';
+                if ('letterSpacing' in ctx) {
+                    ctx.letterSpacing = `${tracking}px`;
+                    ctx.textAlign = align === 'right' ? 'right' : (align === 'center' ? 'center' : 'left');
+                    ctx.fillText(String(text || ''), x, y);
+                    ctx.restore();
+                    return;
+                }
                 const chars = Array.from(text);
                 const ws = chars.map((c) => ctx.measureText(c).width);
                 const tot = ws.reduce((a, b) => a + b, 0) + tracking * Math.max(0, chars.length - 1);
@@ -8197,6 +8219,7 @@
                     ctx.fillText(c, cx, y);
                     cx += ws[idx] + tracking;
                 });
+                ctx.restore();
             }
 
             const L3_THEMES = {
@@ -9117,6 +9140,8 @@
             canvas.width = W;
             canvas.height = H;
             const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
 
             const loadImg = (src) => new Promise((resolve) => {
                 const img = new Image();
@@ -9151,9 +9176,17 @@
             }
 
             function drawTextTrack(text, x, y, font, color, tracking = 0, align = 'left') {
+                ctx.save();
                 ctx.font = font;
                 ctx.fillStyle = color;
                 ctx.textBaseline = 'middle';
+                if ('letterSpacing' in ctx) {
+                    ctx.letterSpacing = `${tracking}px`;
+                    ctx.textAlign = align === 'right' ? 'right' : (align === 'center' ? 'center' : 'left');
+                    ctx.fillText(String(text || ''), x, y);
+                    ctx.restore();
+                    return;
+                }
                 const chars = Array.from(text);
                 const ws = chars.map((c) => ctx.measureText(c).width);
                 const tot = ws.reduce((a, b) => a + b, 0) + tracking * Math.max(0, chars.length - 1);
@@ -9163,6 +9196,7 @@
                     ctx.fillText(c, cx, y);
                     cx += ws[idx] + tracking;
                 });
+                ctx.restore();
             }
 
             const resolveFill = (spec, x, y, w, h) => {
@@ -9615,7 +9649,7 @@
             const slot4 = chipWrap4 ? logoS + 6 : logoS;
             const pillPy = is916 ? 12 : (is11 ? 7 : 10);
             const pillPx = is916 ? 28 : (is11 ? 18 : 24);
-            const pillH = E.isLR ? 0 : (slot4 + pillPy * 2);
+            const pillH = E.isLR ? 0 : (Math.max(slot4, 41) + pillPy * 2);
             const drawOrgImg = (ix, iy, s, img) => {
                 if (chipWrap4) {
                     ctx.fillStyle = '#FFFFFF';
@@ -9628,22 +9662,32 @@
                 ctx.drawImage(img, ix + pad + (d - img.width * sc) / 2, iy + pad + (d - img.height * sc) / 2, img.width * sc, img.height * sc);
             };
             if (!E.isLR) {
-                const topFont = '900 21px "Outfit", "Space Grotesk", sans-serif';
-                const topTrack = 0.04 * 21;
+                const topFont = '800 22px "Plus Jakarta Sans", "Outfit", sans-serif';
+                const topTrack = 0.05 * 22;
+                const subFont = '700 13px "Plus Jakarta Sans", sans-serif';
+                const subTrack = 0.16 * 13;
+                ctx.save();
                 ctx.font = topFont;
-                const titleW = Math.max(ctx.measureText('HIMA INFORMATIKA').width + 15 * topTrack + 22, 244);
+                if ('letterSpacing' in ctx) ctx.letterSpacing = `${topTrack}px`;
+                const titleMainW = ctx.measureText('HIMA INFORMATIKA').width + ('letterSpacing' in ctx ? 0 : 15 * topTrack);
+                ctx.font = subFont;
+                if ('letterSpacing' in ctx) ctx.letterSpacing = `${subTrack}px`;
+                const titleSubW = ctx.measureText('IDE LPKIA BANDUNG').width + ('letterSpacing' in ctx ? 0 : 16 * subTrack);
+                ctx.restore();
+                const titleW = Math.max(titleMainW + 24, titleSubW + 24, 248);
                 const leftGrpW = slot4 * 2 + 8;
                 const topW = pillPx * 2 + leftGrpW + slot4 + 34 + titleW;
                 const pillX0 = (W - topW) / 2;
+                const logoY4 = topY + (pillH - slot4) / 2;
                 drawBox(pillX0, topY, topW, pillH, {
                     fill: L.topFill, border: L.topBorder, borderCol: L.topBorderCol, shadow: L.topShadow, radius: L.topRad, soft: L.softCol, blur: 28, sy: 12
                 });
-                drawOrgImg(pillX0 + pillPx, topY + pillPy, slot4, himaImg);
-                drawOrgImg(pillX0 + pillPx + slot4 + 8, topY + pillPy, slot4, kabinetImg);
-                drawOrgImg(pillX0 + topW - pillPx - slot4, topY + pillPy, slot4, lpkiaImg);
+                drawOrgImg(pillX0 + pillPx, logoY4, slot4, himaImg);
+                drawOrgImg(pillX0 + pillPx + slot4 + 8, logoY4, slot4, kabinetImg);
+                drawOrgImg(pillX0 + topW - pillPx - slot4, logoY4, slot4, lpkiaImg);
                 const titleCX4 = pillX0 + pillPx + leftGrpW + 17 + titleW / 2;
-                drawTextTrack('HIMA INFORMATIKA', titleCX4, topY + pillH / 2 - 8.5, topFont, L.topText, topTrack, 'center');
-                drawTextTrack('IDE LPKIA BANDUNG', titleCX4, topY + pillH / 2 + 11.5, '800 11.5px "Plus Jakarta Sans", sans-serif', L.topSub, 2.3, 'center');
+                drawTextTrack('HIMA INFORMATIKA', titleCX4, topY + pillH / 2 - 9.5, topFont, L.topText, topTrack, 'center');
+                drawTextTrack('IDE LPKIA BANDUNG', titleCX4, topY + pillH / 2 + 12.5, subFont, L.topSub, subTrack, 'center');
             }
 
             // 6. Bottom Social Strip Bar
@@ -10196,6 +10240,8 @@
             canvas.width = W;
             canvas.height = H;
             const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
 
             const loadImg = (src) => new Promise((resolve) => {
                 const img = new Image();
@@ -10226,9 +10272,17 @@
             }
 
             function drawTextTrack(text, x, y, font, color, tracking = 0, align = 'left') {
+                ctx.save();
                 ctx.font = font;
                 ctx.fillStyle = color;
                 ctx.textBaseline = 'middle';
+                if ('letterSpacing' in ctx) {
+                    ctx.letterSpacing = `${tracking}px`;
+                    ctx.textAlign = align === 'right' ? 'right' : (align === 'center' ? 'center' : 'left');
+                    ctx.fillText(String(text || ''), x, y);
+                    ctx.restore();
+                    return;
+                }
                 const chars = Array.from(text);
                 const ws = chars.map((c) => ctx.measureText(c).width);
                 const tot = ws.reduce((a, b) => a + b, 0) + tracking * Math.max(0, chars.length - 1);
@@ -10238,6 +10292,7 @@
                     ctx.fillText(c, cx, y);
                     cx += ws[idx] + tracking;
                 });
+                ctx.restore();
             }
 
             const L5_THEMES = {
@@ -11350,6 +11405,9 @@
                     document.fonts.load('700 68px "Chakra Petch"').catch(() => {});
                     document.fonts.load('italic 700 68px "Chakra Petch"').catch(() => {});
                     document.fonts.load('800 44px "Bricolage Grotesque"').catch(() => {});
+                    document.fonts.load('800 22px "Plus Jakarta Sans"').catch(() => {});
+                    document.fonts.load('700 13px "Plus Jakarta Sans"').catch(() => {});
+                    document.fonts.load('800 22px "Outfit"').catch(() => {});
                     document.fonts.load('900 24px "Outfit"').catch(() => {});
                     document.fonts.load('900 48px "Outfit"').catch(() => {});
                 }
