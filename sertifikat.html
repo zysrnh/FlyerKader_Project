@@ -1061,34 +1061,38 @@ function computeDarkCodeScene() {
     const innerLeft = card.x + padX;
     const innerRight = card.x + card.w - padX;
 
-    // Strict 4-size typographic scale (Title 62, Name 50, Body 20, Small 13.5)
-    const FS_TITLE = 62;
-    const FS_NAME = 50;
-    const FS_BODY = 20;
-    const FS_SMALL = 13.5;
+    // Strict 4-size typographic scale (Title 72, Name 58, Body 23.5, Small 15.5)
+    const FS_TITLE = 72;
+    const FS_NAME = 58;
+    const FS_BODY = 23.5;
+    const FS_SMALL = 15.5;
+
+    // Determine mode early so vertical composition balances cleanly for both Pemateri & Kader
+    const rawTopic = String(state.topicBox || "").trim();
+    const hasTopic = Boolean(state.showTopic && rawTopic);
 
     // 1. Single-row header inside paper
-    const logoSz = 48;
-    const logoGap = 12;
+    const logoSz = 54;
+    const logoGap = 14;
     const logoStartX = innerLeft;
-    const logoY = card.y + 50;
+    const logoY = card.y + 42;
     const logoEndX = logoStartX + logoSz * 3 + logoGap * 2;
-    const hdrRuleY = card.y + 134;
+    const hdrRuleY = card.y + 136;
 
     const noText = String(state.certNo || "").trim().toUpperCase();
-    const noFs = computeFitFont(noText, FS_SMALL, 10.5, "700", '"JetBrains Mono", monospace', 0, 440);
+    const noFs = computeFitFont(noText, 15, 11.5, "700", '"JetBrains Mono", monospace', 0, 460);
     ctx.font = `700 ${noFs}px "JetBrains Mono", monospace`;
-    const noW = Math.min(480, Math.max(220, Math.round(ctx.measureText(noText).width + 32)));
-    const noH = 36;
+    const noW = Math.min(500, Math.max(240, Math.round(ctx.measureText(noText).width + 38)));
+    const noH = 40;
     const noBox = { x: innerRight - noW, y: logoY + (logoSz - noH) / 2, w: noW, h: noH, fs: noFs, text: noText };
 
-    const hdrDivX = logoEndX + 20;
+    const hdrDivX = logoEndX + 22;
     const orgX = hdrDivX + 22;
     const orgMaxW = Math.max(260, noBox.x - 28 - orgX);
     const orgTitle = String(state.orgTitle || "").trim().toUpperCase();
     const orgSub = String(state.orgSub || "").trim().toUpperCase();
-    const orgTitleFs = computeFitFont(orgTitle, FS_BODY, 14, "900", '"Outfit", "Space Grotesk", sans-serif', 0.02, orgMaxW);
-    const orgSubFs = computeFitFont(orgSub, FS_SMALL, 10.5, "600", '"Plus Jakarta Sans", sans-serif', 0.04, orgMaxW);
+    const orgTitleFs = computeFitFont(orgTitle, 23, 15, "900", '"Outfit", "Space Grotesk", sans-serif', 0.02, orgMaxW);
+    const orgSubFs = computeFitFont(orgSub, 15, 11.5, "600", '"Plus Jakarta Sans", sans-serif', 0.04, orgMaxW);
 
     // 2. Small yellow badge (optional) + single-line two-tone headline
     const badgeStr = String(state.badge || "").trim().toUpperCase();
@@ -1096,15 +1100,18 @@ function computeDarkCodeScene() {
     let badgeBox = null;
     if (hasBadge) {
         ctx.font = `800 ${FS_SMALL}px "Plus Jakarta Sans", sans-serif`;
-        const bTrack = 1.6;
-        const bw = Math.min(540, Math.round(ctx.measureText(badgeStr).width + Math.max(0, badgeStr.length - 1) * bTrack + 40));
-        badgeBox = { x: cx - bw / 2, y: hdrRuleY + 34, w: bw, h: 32, cy: hdrRuleY + 50, text: badgeStr, fs: FS_SMALL, track: bTrack };
+        const bTrack = 1.8;
+        const bw = Math.min(580, Math.round(ctx.measureText(badgeStr).width + Math.max(0, badgeStr.length - 1) * bTrack + 46));
+        const bY = hdrRuleY + (hasTopic ? 42 : 58);
+        badgeBox = { x: cx - bw / 2, y: bY, w: bw, h: 38, cy: bY + 19, text: badgeStr, fs: FS_SMALL, track: bTrack };
     }
 
-    const headCy = hasBadge ? (hdrRuleY + 118) : (hdrRuleY + 86);
+    const headCy = hasBadge
+        ? (hdrRuleY + (hasTopic ? 132 : 148))
+        : (hdrRuleY + (hasTopic ? 94 : 106));
     const [hw1, hw2] = splitHeadlineTwoTone(state.headline);
     const hTrack = 1.0;
-    const hFs = computeFitFont(hw1 + (hw2 ? " " + hw2 : ""), FS_TITLE, 34, "900", '"Outfit", "Space Grotesk", sans-serif', 0.015, 1340);
+    const hFs = computeFitFont(hw1 + (hw2 ? " " + hw2 : ""), FS_TITLE, 38, "900", '"Outfit", "Space Grotesk", sans-serif', 0.015, 1340);
     ctx.font = `900 ${hFs}px "Outfit", "Space Grotesk", sans-serif`;
     const w1 = ctx.measureText(hw1).width + Math.max(0, hw1.length - 1) * hTrack;
     const w2 = hw2 ? (ctx.measureText(hw2).width + Math.max(0, hw2.length - 1) * hTrack) : 0;
@@ -1113,34 +1120,33 @@ function computeDarkCodeScene() {
     const hw2X = hStartX + w1 + wordGap;
 
     // 3. Recipient (largest element after headline, thick yellow underline, NO surrounding box)
-    const leadCy = headCy + 64;
-    const recCy = leadCy + 62;
+    const leadCy = headCy + (hasTopic ? 68 : 72);
+    const recCy = leadCy + (hasTopic ? 64 : 68);
     const recStr = String(state.recipient || "").trim().toUpperCase();
-    const recFs = computeFitFont(recStr, FS_NAME, 26, "800", '"Bricolage Grotesque", "Outfit", sans-serif', -0.015, 1340);
+    const recFs = computeFitFont(recStr, FS_NAME, 28, "800", '"Bricolage Grotesque", "Outfit", sans-serif', -0.015, 1340);
     ctx.font = `800 ${recFs}px "Bricolage Grotesque", "Outfit", sans-serif`;
     const recW = ctx.measureText(recStr).width;
-    const uW = Math.min(1140, Math.max(360, Math.round(recW + 40)));
-    const underline = { x: cx - uW / 2, y: recCy + 34, w: uW, h: 8 };
+    const uW = Math.min(1220, Math.max(420, Math.round(recW + 52)));
+    const underline = { x: cx - uW / 2, y: recCy + 38, w: uW, h: 9 };
 
     // 4. Redaksi paragraph (max 2 lines, centered)
-    const bodyStartCy = recCy + 84;
-    const bodyPara = fitWrappedParagraph(state.bodyText, FS_BODY, 16, "600", '"Plus Jakarta Sans", sans-serif', 1060, 2);
-    const bodyLH = Math.round(bodyPara.fs * 1.5);
+    const bodyStartCy = recCy + (hasTopic ? 90 : 96);
+    const bodyPara = fitWrappedParagraph(state.bodyText, FS_BODY, 17, "600", '"Plus Jakarta Sans", sans-serif', 1180, 2);
+    const bodyLH = Math.round(bodyPara.fs * 1.48);
     const bodyBottom = bodyStartCy + Math.max(0, bodyPara.lines.length - 1) * bodyLH + 16;
 
     // 5. Optional single topic box (border 3px + hard shadow 4px 4px 0, zero 3-col bento)
-    const hasTopic = Boolean(state.showTopic && String(state.topicBox || "").trim());
     let topicBox = null;
     if (hasTopic) {
-        const tpPara = fitWrappedParagraph(state.topicBox, FS_BODY, 14.5, "700", '"Space Grotesk", "Plus Jakarta Sans", sans-serif', 940, 2);
+        const tpPara = fitWrappedParagraph(rawTopic, FS_BODY, 16, "700", '"Space Grotesk", "Plus Jakarta Sans", sans-serif', 1040, 2);
         const tpLineW = tpPara.lines.reduce((mx, ln) => {
             ctx.font = `700 ${tpPara.fs}px "Space Grotesk", "Plus Jakarta Sans", sans-serif`;
             return Math.max(mx, ctx.measureText(ln).width);
         }, 0);
-        const tpW = Math.min(1060, Math.max(580, Math.round(tpLineW + 96)));
+        const tpW = Math.min(1160, Math.max(640, Math.round(tpLineW + 110)));
         const tpLH = Math.round(tpPara.fs * 1.38);
-        const tpH = tpPara.lines.length > 1 ? 114 : 84;
-        const tpY = Math.max(612, bodyBottom + 28);
+        const tpH = tpPara.lines.length > 1 ? 124 : 94;
+        const tpY = Math.max(636, bodyBottom + 28);
         topicBox = {
             x: cx - tpW / 2,
             y: tpY,
@@ -1150,20 +1156,20 @@ function computeDarkCodeScene() {
             fs: tpPara.fs,
             lh: tpLH,
             lines: tpPara.lines,
-            labelCy: tpY + 23,
-            textStartCy: tpPara.lines.length > 1 ? (tpY + 54) : (tpY + 56)
+            labelCy: tpY + 26,
+            textStartCy: tpPara.lines.length > 1 ? (tpY + 60) : (tpY + 62)
         };
     }
 
     // 6. Signature Area (cityDate appears ONLY ONCE, open blank TTD, line, name, role + NIM below line, small seal center, small QR bottom-right)
-    const sigLineY = topicBox ? 978 : 930;
-    const dateCy = sigLineY - 142;
-    const sig1X = 468;
-    const sig2X = CERT_W - 468;
-    const sigNameCy = sigLineY + 28;
-    const sigRoleCy = sigLineY + 54;
-    const sigNimCy = sigLineY + 76;
-    const seal = { cx, cy: sigLineY - 24, r: 54 };
+    const sigLineY = topicBox ? Math.max(994, topicBox.y + topicBox.h + 234) : 976;
+    const dateCy = topicBox ? Math.min(sigLineY - 178, topicBox.y + topicBox.h + 72) : Math.max(782, bodyBottom + 128);
+    const sig1X = 450;
+    const sig2X = CERT_W - 450;
+    const sigNameCy = sigLineY + 30;
+    const sigRoleCy = sigLineY + 58;
+    const sigNimCy = sigLineY + 82;
+    const seal = { cx, cy: sigLineY - 26, r: 58 };
     const qrMatrix = state.showQr ? generateQrMatrix(`${noText}|${recStr}|${state.cityDate}`) : null;
     const qrBox = { x: card.x + card.w - 122, y: card.y + card.h - 118, size: 84, gridSize: 70 };
 
@@ -1241,7 +1247,7 @@ function buildDarkCodeCertificateSvg() {
             <g>
                 <rect x="${tb.x + 4}" y="${tb.y + 4}" width="${tb.w}" height="${tb.h}" rx="${tb.rx}" fill="${P.ink}"/>
                 <rect x="${tb.x}" y="${tb.y}" width="${tb.w}" height="${tb.h}" rx="${tb.rx}" fill="${P.surface}" stroke="${P.ink}" stroke-width="3"/>
-                <text x="${S.cx}" y="${svgBaseline(tb.labelCy, 13.5)}" text-anchor="middle" fill="${P.cyanSmall}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="13.5" letter-spacing="2">MATERI</text>
+                <text x="${S.cx}" y="${svgBaseline(tb.labelCy, 15)}" text-anchor="middle" fill="${P.cyanSmall}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="15" letter-spacing="2">MATERI</text>
                 ${tpLinesSvg}
             </g>
         `;
@@ -1257,13 +1263,13 @@ function buildDarkCodeCertificateSvg() {
                 : `<path d="M ${sigX - 46} ${S.sigLineY - 22} C ${sigX - 28} ${S.sigLineY - 62}, ${sigX - 8} ${S.sigLineY - 52}, ${sigX - 14} ${S.sigLineY - 20} C ${sigX - 18} ${S.sigLineY - 10}, ${sigX + 12} ${S.sigLineY - 36}, ${sigX + 48} ${S.sigLineY - 24}" fill="none" stroke="${P.ink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
         }
         const nStr = String(name || "").toUpperCase();
-        const nFs = computeFitFont(nStr, 20, 14.5, "800", '"Space Grotesk", sans-serif', 0.02, 290);
+        const nFs = computeFitFont(nStr, 22.5, 15, "800", '"Space Grotesk", sans-serif', 0.02, 320);
         return `
             ${sigArt}
-            <line x1="${sigX - 130}" y1="${S.sigLineY}" x2="${sigX + 130}" y2="${S.sigLineY}" stroke="${P.ink}" stroke-width="2.5"/>
+            <line x1="${sigX - 150}" y1="${S.sigLineY}" x2="${sigX + 150}" y2="${S.sigLineY}" stroke="${P.ink}" stroke-width="2.5"/>
             <text x="${sigX}" y="${svgBaseline(S.sigNameCy, nFs)}" text-anchor="middle" fill="${P.ink}" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="${nFs}" letter-spacing="0.4">${escapeXml(nStr)}</text>
-            <text x="${sigX}" y="${svgBaseline(S.sigRoleCy, 13.5)}" text-anchor="middle" fill="${P.mutedInk}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="13.5">${escapeXml(role)}</text>
-            <text x="${sigX}" y="${svgBaseline(S.sigNimCy, 13.5)}" text-anchor="middle" fill="${P.cyanSmall}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="13.5">${escapeXml(String(nim || "").toUpperCase())}</text>
+            <text x="${sigX}" y="${svgBaseline(S.sigRoleCy, 15.5)}" text-anchor="middle" fill="${P.mutedInk}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="15.5">${escapeXml(role)}</text>
+            <text x="${sigX}" y="${svgBaseline(S.sigNimCy, 15)}" text-anchor="middle" fill="${P.cyanSmall}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="15">${escapeXml(String(nim || "").toUpperCase())}</text>
         `;
     };
 
@@ -1298,8 +1304,8 @@ function buildDarkCodeCertificateSvg() {
         <!-- 1. Header inside paper (1 row) -->
         ${logosSvg}
         <line x1="${S.hdrDivX}" y1="${S.logoY + 2}" x2="${S.hdrDivX}" y2="${S.logoY + S.logoSz - 2}" stroke="${P.ink}" stroke-width="2" opacity="0.25"/>
-        <text x="${S.orgX}" y="${svgBaseline(S.logoY + 13, S.orgTitleFs)}" fill="${P.ink}" font-family="'Outfit', 'Space Grotesk', sans-serif" font-weight="900" font-size="${S.orgTitleFs}" letter-spacing="0.4">${escapeXml(S.orgTitle)}</text>
-        <text x="${S.orgX}" y="${svgBaseline(S.logoY + 37, S.orgSubFs)}" fill="${P.cyanSmall}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="${S.orgSubFs}" letter-spacing="0.8">${escapeXml(S.orgSub)}</text>
+        <text x="${S.orgX}" y="${svgBaseline(S.logoY + 15, S.orgTitleFs)}" fill="${P.ink}" font-family="'Outfit', 'Space Grotesk', sans-serif" font-weight="900" font-size="${S.orgTitleFs}" letter-spacing="0.4">${escapeXml(S.orgTitle)}</text>
+        <text x="${S.orgX}" y="${svgBaseline(S.logoY + 41, S.orgSubFs)}" fill="${P.cyanSmall}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="${S.orgSubFs}" letter-spacing="0.8">${escapeXml(S.orgSub)}</text>
 
         <rect x="${S.noBox.x}" y="${S.noBox.y}" width="${S.noBox.w}" height="${S.noBox.h}" rx="2" fill="${P.surface}" stroke="${P.ink}" stroke-width="2.5"/>
         <text x="${S.noBox.x + S.noBox.w / 2}" y="${svgBaseline(S.noBox.y + S.noBox.h / 2, S.noBox.fs)}" text-anchor="middle" fill="${P.ink}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="${S.noBox.fs}">${escapeXml(S.noBox.text)}</text>
@@ -1310,7 +1316,7 @@ function buildDarkCodeCertificateSvg() {
         <text x="${S.cx}" y="${svgBaseline(S.headCy, S.hFs)}" text-anchor="middle" font-family="'Outfit', 'Space Grotesk', sans-serif" font-weight="900" font-size="${S.hFs}" letter-spacing="${S.hTrack}"><tspan fill="${P.ink}">${escapeXml(S.hw1)}</tspan>${S.hw2 ? `<tspan dx="${S.wordGap}" fill="${P.cyanLarge}">${escapeXml(S.hw2)}</tspan>` : ""}</text>
 
         <!-- 3. Recipient + Thick Yellow Underline -->
-        <text x="${S.cx}" y="${svgBaseline(S.leadCy, 20)}" text-anchor="middle" fill="${P.mutedInk}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="20">Dengan bangga diberikan kepada:</text>
+        <text x="${S.cx}" y="${svgBaseline(S.leadCy, 22)}" text-anchor="middle" fill="${P.mutedInk}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="22">Dengan bangga diberikan kepada:</text>
         <text x="${S.cx}" y="${svgBaseline(S.recCy, S.recFs)}" text-anchor="middle" fill="${P.ink}" font-family="'Bricolage Grotesque', 'Outfit', sans-serif" font-weight="800" font-size="${S.recFs}" letter-spacing="-0.6">${escapeXml(S.recStr)}</text>
         <rect x="${S.underline.x}" y="${S.underline.y}" width="${S.underline.w}" height="${S.underline.h}" fill="${P.yellow}"/>
 
@@ -1321,7 +1327,7 @@ function buildDarkCodeCertificateSvg() {
         ${topicSvg}
 
         <!-- 6. Signature Area (Date appears once + 2 clean cols + seal + corner QR) -->
-        <text x="${S.cx}" y="${svgBaseline(S.dateCy, 13.5)}" text-anchor="middle" fill="${P.ink}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="13.5" letter-spacing="1.2">${escapeXml(String(state.cityDate || "").toUpperCase())}</text>
+        <text x="${S.cx}" y="${svgBaseline(S.dateCy, 15.5)}" text-anchor="middle" fill="${P.ink}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="15.5" letter-spacing="1.2">${escapeXml(String(state.cityDate || "").toUpperCase())}</text>
         ${buildSigColSvg(0, S.sig1X, state.sig1Role, state.sig1Name, state.sig1Nim, state.sig1DataUrl)}
         ${sealSvg}
         ${buildSigColSvg(1, S.sig2X, state.sig2Role, state.sig2Name, state.sig2Nim, state.sig2DataUrl)}
@@ -1332,9 +1338,9 @@ function buildDarkCodeCertificateSvg() {
             <rect x="0" y="0" width="22" height="22" rx="5" fill="none" stroke="${P.footerIcon}" stroke-width="2.2"/>
             <circle cx="11" cy="11" r="4.5" fill="none" stroke="${P.footerIcon}" stroke-width="2"/>
             <circle cx="16.5" cy="5.5" r="1.3" fill="${P.footerIcon}"/>
-            <text x="34" y="17" fill="${P.footerText}" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="20">${escapeXml(state.igHandle)}</text>
+            <text x="34" y="18" fill="${P.footerText}" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="21">${escapeXml(state.igHandle)}</text>
         </g>
-        <text x="${card.x + card.w}" y="${svgBaseline(S.footerY, 20)}" text-anchor="end" fill="${P.footerText}" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="20" letter-spacing="0.4">${escapeXml(String(state.website || "").toUpperCase())}</text>
+        <text x="${card.x + card.w}" y="${svgBaseline(S.footerY, 21)}" text-anchor="end" fill="${P.footerText}" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="21" letter-spacing="0.4">${escapeXml(String(state.website || "").toUpperCase())}</text>
     </svg>`;
 }
 
@@ -1374,8 +1380,8 @@ async function renderDarkCodeCertificateToCanvas(scale, logos, sigs) {
     ctx.beginPath(); ctx.moveTo(S.hdrDivX, S.logoY + 2); ctx.lineTo(S.hdrDivX, S.logoY + S.logoSz - 2); ctx.stroke();
     ctx.restore();
 
-    canvasDrawTextTrack(ctx, S.orgTitle, S.orgX, S.logoY + 13, `900 ${S.orgTitleFs}px "Outfit", "Space Grotesk", sans-serif`, P.ink, 0.4, "left");
-    canvasDrawTextTrack(ctx, S.orgSub, S.orgX, S.logoY + 37, `700 ${S.orgSubFs}px "Plus Jakarta Sans", sans-serif`, P.cyanSmall, 0.8, "left");
+    canvasDrawTextTrack(ctx, S.orgTitle, S.orgX, S.logoY + 15, `900 ${S.orgTitleFs}px "Outfit", "Space Grotesk", sans-serif`, P.ink, 0.4, "left");
+    canvasDrawTextTrack(ctx, S.orgSub, S.orgX, S.logoY + 41, `700 ${S.orgSubFs}px "Plus Jakarta Sans", sans-serif`, P.cyanSmall, 0.8, "left");
 
     canvasRoundRectPath(ctx, S.noBox.x, S.noBox.y, S.noBox.w, S.noBox.h, 2);
     ctx.fillStyle = P.surface; ctx.fill();
@@ -1403,7 +1409,7 @@ async function renderDarkCodeCertificateToCanvas(scale, logos, sigs) {
     }
 
     // 3. Recipient + Thick Yellow Underline
-    canvasDrawTextTrack(ctx, "Dengan bangga diberikan kepada:", S.cx, S.leadCy, '600 20px "Plus Jakarta Sans", sans-serif', P.mutedInk, 0, "center");
+    canvasDrawTextTrack(ctx, "Dengan bangga diberikan kepada:", S.cx, S.leadCy, '600 22px "Plus Jakarta Sans", sans-serif', P.mutedInk, 0, "center");
     canvasDrawTextTrack(ctx, S.recStr, S.cx, S.recCy, `800 ${S.recFs}px "Bricolage Grotesque", "Outfit", sans-serif`, P.ink, -0.6, "center");
     ctx.fillStyle = P.yellow;
     ctx.fillRect(S.underline.x, S.underline.y, S.underline.w, S.underline.h);
@@ -1421,14 +1427,14 @@ async function renderDarkCodeCertificateToCanvas(scale, logos, sigs) {
         canvasRoundRectPath(ctx, tb.x, tb.y, tb.w, tb.h, tb.rx);
         ctx.fillStyle = P.surface; ctx.fill();
         ctx.lineWidth = 3; ctx.strokeStyle = P.ink; ctx.stroke();
-        canvasDrawTextTrack(ctx, "MATERI", S.cx, tb.labelCy, '800 13.5px "Plus Jakarta Sans", sans-serif', P.cyanSmall, 2, "center");
+        canvasDrawTextTrack(ctx, "MATERI", S.cx, tb.labelCy, '800 15px "Plus Jakarta Sans", sans-serif', P.cyanSmall, 2, "center");
         tb.lines.forEach((ln, idx) => {
             canvasDrawTextTrack(ctx, ln, S.cx, tb.textStartCy + idx * tb.lh, `700 ${tb.fs}px "Space Grotesk", "Plus Jakarta Sans", sans-serif`, P.ink, 0, "center");
         });
     }
 
     // 6. Signature Area (Date appears once + 2 clean cols + seal + corner QR)
-    canvasDrawTextTrack(ctx, String(state.cityDate || "").toUpperCase(), S.cx, S.dateCy, '700 13.5px "Plus Jakarta Sans", sans-serif', P.ink, 1.2, "center");
+    canvasDrawTextTrack(ctx, String(state.cityDate || "").toUpperCase(), S.cx, S.dateCy, '700 15.5px "Plus Jakarta Sans", sans-serif', P.ink, 1.2, "center");
 
     const drawSigColCanvas = (idx, sigX, role, name, nim, im) => {
         if (im) {
@@ -1453,12 +1459,12 @@ async function renderDarkCodeCertificateToCanvas(scale, logos, sigs) {
             ctx.restore();
         }
         ctx.strokeStyle = P.ink; ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.moveTo(sigX - 130, S.sigLineY); ctx.lineTo(sigX + 130, S.sigLineY); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(sigX - 150, S.sigLineY); ctx.lineTo(sigX + 150, S.sigLineY); ctx.stroke();
         const nStr = String(name || "").toUpperCase();
-        const nFs = computeFitFont(nStr, 20, 14.5, "800", '"Space Grotesk", sans-serif', 0.02, 290);
+        const nFs = computeFitFont(nStr, 22.5, 15, "800", '"Space Grotesk", sans-serif', 0.02, 320);
         canvasDrawTextTrack(ctx, nStr, sigX, S.sigNameCy, `800 ${nFs}px "Space Grotesk", sans-serif`, P.ink, 0.4, "center");
-        canvasDrawTextTrack(ctx, role, sigX, S.sigRoleCy, '600 13.5px "Plus Jakarta Sans", sans-serif', P.mutedInk, 0, "center");
-        canvasDrawTextTrack(ctx, String(nim || "").toUpperCase(), sigX, S.sigNimCy, '700 13.5px "JetBrains Mono", monospace', P.cyanSmall, 0, "center");
+        canvasDrawTextTrack(ctx, role, sigX, S.sigRoleCy, '600 15.5px "Plus Jakarta Sans", sans-serif', P.mutedInk, 0, "center");
+        canvasDrawTextTrack(ctx, String(nim || "").toUpperCase(), sigX, S.sigNimCy, '700 15px "JetBrains Mono", monospace', P.cyanSmall, 0, "center");
     };
     drawSigColCanvas(0, S.sig1X, state.sig1Role, state.sig1Name, state.sig1Nim, sigs[0]);
     drawSigColCanvas(1, S.sig2X, state.sig2Role, state.sig2Name, state.sig2Nim, sigs[1]);
@@ -1516,8 +1522,8 @@ async function renderDarkCodeCertificateToCanvas(scale, logos, sigs) {
     canvasRoundRectPath(ctx, card.x, S.footerY - 12, 22, 22, 5); ctx.stroke();
     ctx.beginPath(); ctx.arc(card.x + 11, S.footerY - 1, 4.5, 0, Math.PI * 2); ctx.stroke();
     ctx.fillStyle = P.footerIcon; ctx.beginPath(); ctx.arc(card.x + 16.5, S.footerY - 6.5, 1.3, 0, Math.PI * 2); ctx.fill();
-    canvasDrawTextTrack(ctx, state.igHandle, card.x + 34, S.footerY, '700 20px "Space Grotesk", sans-serif', P.footerText, 0, "left");
-    canvasDrawTextTrack(ctx, String(state.website || "").toUpperCase(), card.x + card.w, S.footerY, '700 20px "Space Grotesk", sans-serif', P.footerText, 0.4, "right");
+    canvasDrawTextTrack(ctx, state.igHandle, card.x + 34, S.footerY, '700 21px "Space Grotesk", sans-serif', P.footerText, 0, "left");
+    canvasDrawTextTrack(ctx, String(state.website || "").toUpperCase(), card.x + card.w, S.footerY, '700 21px "Space Grotesk", sans-serif', P.footerText, 0.4, "right");
 
     return canvas;
 }
