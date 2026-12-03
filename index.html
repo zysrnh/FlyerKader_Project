@@ -752,17 +752,17 @@
         .poster-canvas.layout-4.mode-profil-pemateri .l4-star-tr,
         .poster-canvas.layout-4.mode-profil-pemateri .l4-star-bl { display: none !important; }
 
-        .poster-canvas.layout-4.mode-profil-pemateri .l4-stack-stage { width: 760px; height: 940px; }
-        .poster-canvas.layout-4.mode-profil-pemateri.ratio-9-16 .l4-stack-stage { width: 820px; height: 1280px; }
-        .poster-canvas.layout-4.mode-profil-pemateri.ratio-1-1  .l4-stack-stage { width: 700px; height: 730px; }
+        .poster-canvas.layout-4.mode-profil-pemateri .l4-stack-stage { width: 760px; height: 962px; }
+        .poster-canvas.layout-4.mode-profil-pemateri.ratio-9-16 .l4-stack-stage { width: 820px; height: 1304px; }
+        .poster-canvas.layout-4.mode-profil-pemateri.ratio-1-1  .l4-stack-stage { width: 700px; height: 748px; }
 
         .poster-canvas.layout-4.mode-profil-pemateri .l4-card-hdr { height: 74px; }
         .poster-canvas.layout-4.mode-profil-pemateri.ratio-9-16 .l4-card-hdr { height: 82px; }
         .poster-canvas.layout-4.mode-profil-pemateri.ratio-1-1  .l4-card-hdr { height: 64px; }
 
-        .poster-canvas.layout-4.mode-profil-pemateri .l4-card-ftr { height: 148px; padding: 6px 24px 0 24px; }
-        .poster-canvas.layout-4.mode-profil-pemateri.ratio-9-16 .l4-card-ftr { height: 176px; padding: 8px 26px 0 26px; }
-        .poster-canvas.layout-4.mode-profil-pemateri.ratio-1-1  .l4-card-ftr { height: 128px; padding: 4px 20px 0 20px; }
+        .poster-canvas.layout-4.mode-profil-pemateri .l4-card-ftr { height: 170px; padding: 8px 24px 14px 24px; }
+        .poster-canvas.layout-4.mode-profil-pemateri.ratio-9-16 .l4-card-ftr { height: 200px; padding: 10px 26px 16px 26px; }
+        .poster-canvas.layout-4.mode-profil-pemateri.ratio-1-1  .l4-card-ftr { height: 148px; padding: 6px 20px 12px 20px; }
 
         .poster-canvas.layout-4.mode-profil-pemateri .l4-props-cluster { right: -58px; bottom: 16px; width: 168px; height: 168px; transform: rotate(-12deg); }
         .poster-canvas.layout-4.mode-profil-pemateri.ratio-9-16 .l4-props-cluster { right: -64px; bottom: 26px; width: 186px; height: 186px; transform: rotate(-12deg); }
@@ -824,23 +824,23 @@
         .ratio-9-16 .l4-sp-title { font-size: 22px; }
         .ratio-1-1  .l4-sp-title { font-size: 16.5px; }
 
-        .l4-sp-ftr { padding-right: 122px; }
-        .ratio-9-16 .l4-sp-ftr { padding-right: 132px; }
-        .ratio-1-1  .l4-sp-ftr { padding-right: 106px; }
-        .l4-sp-ftr-kicker { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+        .l4-sp-ftr { padding-right: 124px; }
+        .ratio-9-16 .l4-sp-ftr { padding-right: 134px; }
+        .ratio-1-1  .l4-sp-ftr { padding-right: 110px; }
+        .l4-sp-ftr-kicker { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
         .l4-sp-materi-pill {
             display: inline-flex; align-items: center; padding: 2px 8px;
             font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
         }
         .l4-sp-ftr-topic {
             font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif; font-weight: 700;
-            font-size: 18px; line-height: 1.24;
+            font-size: 18px; line-height: 1.26;
             display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
         }
         .ratio-9-16 .l4-sp-ftr-topic { font-size: 20px; }
         .ratio-1-1  .l4-sp-ftr-topic { font-size: 15.5px; -webkit-line-clamp: 2; }
-        .poster-canvas.mode-profil-pemateri .l4-loc { margin-top: 4px; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .poster-canvas.mode-profil-pemateri.ratio-9-16 .l4-loc { font-size: 15.5px; margin-top: 6px; }
+        .poster-canvas.mode-profil-pemateri .l4-loc { margin-top: 7px; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .poster-canvas.mode-profil-pemateri.ratio-9-16 .l4-loc { font-size: 15.5px; margin-top: 9px; }
 
         /* Theme Tokens: Profil Pemateri Layout 4 */
         .layout-4.style-neubrutalism .l4-win-slot,
@@ -3332,9 +3332,14 @@
                 </div>
             </div>
 
-            <button type="button" onclick="downloadPng()" id="btnDownload" class="btn-brutal w-full py-3 bg-[#15803d] hover:bg-[#166534] text-white border-2 border-black text-xs font-extrabold uppercase tracking-wider shadow-[4px_4px_0_#000000] cursor-pointer">
-                Download PNG (1080px)
-            </button>
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="downloadPosterImage('png')" id="btnDownload" class="btn-brutal w-full py-2.5 px-2 bg-[#15803d] hover:bg-[#166534] text-white border-2 border-black text-[11px] font-extrabold uppercase tracking-wider shadow-[3px_3px_0_#000000] cursor-pointer">
+                    Download PNG
+                </button>
+                <button type="button" onclick="downloadPosterImage('jpg')" id="btnDownloadJpg" class="btn-brutal w-full py-2.5 px-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white border-2 border-black text-[11px] font-extrabold uppercase tracking-wider shadow-[3px_3px_0_#000000] cursor-pointer">
+                    Download JPG
+                </button>
+            </div>
         </div>
     </aside>
 
@@ -4920,10 +4925,10 @@
             const is916 = ratio === '9-16';
             const is11 = ratio === '1-1';
             const S = is916
-                ? { cw: 820, ch: 1280, hdrH: 82, ftrH: 176, mxm: 22, avS: 42 }
+                ? { cw: 820, ch: 1304, hdrH: 82, ftrH: 200, mxm: 22, avS: 42 }
                 : (is11
-                    ? { cw: 700, ch: 730, hdrH: 64, ftrH: 128, mxm: 16, avS: 34 }
-                    : { cw: 760, ch: 940, hdrH: 74, ftrH: 148, mxm: 20, avS: 40 });
+                    ? { cw: 700, ch: 748, hdrH: 64, ftrH: 148, mxm: 16, avS: 34 }
+                    : { cw: 760, ch: 962, hdrH: 74, ftrH: 170, mxm: 20, avS: 40 });
             const P = is916
                 ? { mega: 186, r: 64, b: 26 }
                 : (is11
@@ -5317,10 +5322,13 @@
             });
 
             const dlBtn = document.getElementById('btnDownload');
+            const dlJpgBtn = document.getElementById('btnDownloadJpg');
+            const hasTransparentHole = ((E.isLR && !shouldBakeLivePhoto()) || (E.isSP && E.speaker.transparentHole));
             if (dlBtn && !dlBtn.disabled) {
-                dlBtn.textContent = ((E.isLR && !shouldBakeLivePhoto()) || (E.isSP && E.speaker.transparentHole))
-                    ? 'Download PNG Frame Bolong (1080px)'
-                    : 'Download PNG (1080px)';
+                dlBtn.textContent = hasTransparentHole ? 'PNG Bolong' : 'Download PNG';
+            }
+            if (dlJpgBtn && !dlJpgBtn.disabled) {
+                dlJpgBtn.textContent = 'Download JPG';
             }
 
             // Layout 1 DOM sync
@@ -10161,7 +10169,7 @@
                 }
                 if (E.isSP) {
                     const fxPad = is11 ? 20 : (is916 ? 26 : 24);
-                    const ftrClearRight = is916 ? 132 : (is11 ? 106 : 122);
+                    const ftrClearRight = is916 ? 134 : (is11 ? 110 : 124);
                     const ftrMaxW = S.cw - fxPad - ftrClearRight;
                     const matPill = E.speaker.materiPill || 'MATERI 01';
                     const pillFs = 11;
@@ -10170,7 +10178,7 @@
                     const mTxtW = ctx.measureText(matPill).width + Math.max(0, matPill.length - 1) * 0.88;
                     const mpW = mTxtW + 16;
                     const mpH = 19;
-                    const kY = fY + (is11 ? 48 : 54);
+                    const kY = fY + (is11 ? 49 : 55);
                     drawBox(cx0 + fxPad, kY, mpW, mpH, {
                         fill: SPT.matFill, border: SPT.matBorder, borderCol: SPT.matBorderCol, shadow: 0, radius: SPT.matRad
                     });
@@ -10186,8 +10194,8 @@
                     const tpFs = is916 ? 20 : (is11 ? 15.5 : 18);
                     const tpFont = `700 ${tpFs}px "Space Grotesk", "Plus Jakarta Sans", sans-serif`;
                     const tpLines = wrapTextLines(E.speaker.topic, tpFont, ftrMaxW, 2);
-                    const tpLineH = tpFs * 1.24;
-                    const tpStartY = kY + mpH + (is11 ? 6 : 8);
+                    const tpLineH = tpFs * 1.26;
+                    const tpStartY = kY + mpH + (is11 ? 8 : 10);
                     tpLines.forEach((line, idx) => {
                         drawTextTrack(line, cx0 + fxPad, tpStartY + tpLineH * (idx + 0.5), tpFont, L.cardText, 0, 'left');
                     });
@@ -10197,7 +10205,7 @@
                         const schedStr = `${E.date} • ${E.time} • ${toTitleCase(E.loc)}`;
                         const locBase = is916 ? 15.5 : 14;
                         const locFs = computeFitFont(schedStr, locBase, 11.5, '700', L.uiFam, 0, ftrMaxW - 24);
-                        const py = tpStartY + Math.max(1, tpLines.length) * tpLineH + (is916 ? 12 : 9);
+                        const py = tpStartY + Math.max(1, tpLines.length) * tpLineH + (is916 ? 14 : 11);
                         ctx.save();
                         ctx.translate(px + 8, py);
                         ctx.fillStyle = '#EF4444';
@@ -11396,13 +11404,32 @@
 
             return canvas;
         }
-        async function downloadPng() {
-            const btn = document.getElementById('btnDownload');
-            btn.disabled = true;
-            btn.textContent = 'Exporting...';
+        async function renderPosterDataUrl(format = 'png', quality = 0.95) {
+            const rendered = await renderPosterCanvas();
+            if (format === 'jpg') {
+                const flat = document.createElement('canvas');
+                flat.width = rendered.width;
+                flat.height = rendered.height;
+                const fctx = flat.getContext('2d');
+                fctx.fillStyle = '#0B192E';
+                fctx.fillRect(0, 0, flat.width, flat.height);
+                fctx.drawImage(rendered, 0, 0);
+                return flat.toDataURL('image/jpeg', quality);
+            }
+            return rendered.toDataURL('image/png');
+        }
+
+        async function downloadPosterImage(format = 'png') {
+            const isJpg = format === 'jpg';
+            const btnPng = document.getElementById('btnDownload');
+            const btnJpg = document.getElementById('btnDownloadJpg');
+            const activeBtn = isJpg ? btnJpg : btnPng;
+            if (btnPng) btnPng.disabled = true;
+            if (btnJpg) btnJpg.disabled = true;
+            if (activeBtn) activeBtn.textContent = 'Exporting...';
 
             try {
-                const rendered = await renderPosterCanvas();
+                const dataUrl = await renderPosterDataUrl(isJpg ? 'jpg' : 'png');
                 const link = document.createElement('a');
                 const E = getEffectiveContent();
                 const heroSlug = E.isLR
@@ -11411,13 +11438,18 @@
                         ? `pemateri-${E.speaker.slotIndex + 1}`
                         : (E.isCS ? 'coming-soon' : E.hero.toLowerCase().replace(/\s+/g, '-')));
                 const layoutTag = currentLayout === 2 ? 'layout2-' : (currentLayout === 3 ? 'layout3-' : (currentLayout === 4 ? 'layout4-' : (currentLayout === 5 ? 'layout5-' : '')));
-                link.download = `poster-${heroSlug}-${layoutTag}${currentStyle}-${currentRatio}.png`;
-                link.href = rendered.toDataURL('image/png');
+                link.download = `poster-${heroSlug}-${layoutTag}${currentStyle}-${currentRatio}.${isJpg ? 'jpg' : 'png'}`;
+                link.href = dataUrl;
                 link.click();
             } finally {
-                btn.disabled = false;
+                if (btnPng) btnPng.disabled = false;
+                if (btnJpg) btnJpg.disabled = false;
                 syncAllDom();
             }
+        }
+
+        async function downloadPng() {
+            return downloadPosterImage('png');
         }
 
         window.addEventListener('resize', applyScale);
