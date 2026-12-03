@@ -88,7 +88,7 @@
             <div class="space-y-2 pt-3 border-t-2 border-white/10">
                 <div class="flex items-center justify-between">
                     <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#93C5FD]">1. Tema Layout 4</span>
-                    <span id="lblActiveTheme" class="text-[10px] font-mono text-[#FCD34D]">dark-code</span>
+                    <span id="lblActiveTheme" class="text-[10px] font-mono text-[#FCD34D]">neubrutalism</span>
                 </div>
                 <div class="grid grid-cols-2 gap-1.5">
                     <button type="button" onclick="setTheme('dark-code')" id="btn-thm-dark-code" class="thm-btn btn-brutal px-2.5 py-2 bg-[#FCD34D] text-black border-2 border-black shadow-[3px_3px_0_#000] flex items-center justify-between cursor-pointer">
@@ -192,16 +192,6 @@
                     </label>
                     <input id="inTopicBox" type="text" oninput="onFieldEdit()" placeholder="Judul / Topik Materi..." class="w-full px-2 py-1.5 bg-[#0F233C] border border-black text-white text-[11px] font-semibold focus:outline-none focus:border-[#38BDF8]">
                 </div>
-                <div class="bg-[#081426] border border-white/10 p-2 space-y-1.5">
-                    <label class="flex items-center justify-between gap-2 text-[10px] font-bold text-[#93C5FD] cursor-pointer select-none">
-                        <span>Strip Detail Kegiatan (Bento)</span>
-                        <input id="chkShowMeta" type="checkbox" onchange="onFieldEdit()" class="accent-[#38BDF8]">
-                    </label>
-                    <div class="grid grid-cols-2 gap-1.5">
-                        <input id="inMetaEvent" type="text" oninput="onFieldEdit()" placeholder="Program / Kegiatan" class="w-full px-2 py-1 bg-[#0F233C] border border-black text-white text-[10.5px] font-semibold focus:outline-none focus:border-[#38BDF8]">
-                        <input id="inMetaRole" type="text" oninput="onFieldEdit()" placeholder="Peran / Predikat" class="w-full px-2 py-1 bg-[#0F233C] border border-black text-white text-[10.5px] font-bold focus:outline-none focus:border-[#38BDF8]">
-                    </div>
-                </div>
                 <div>
                     <label class="text-[9.5px] font-bold uppercase text-white/70 block mb-1">Watermark Latar (Spasi/Koma)</label>
                     <input id="inWallWords" type="text" oninput="onFieldEdit()" class="w-full px-2.5 py-1.5 bg-[#081426] border-2 border-black text-white text-[11px] font-mono uppercase focus:outline-none focus:border-[#FCD34D]">
@@ -275,14 +265,6 @@
 
             <!-- 6. PRINTILAN & AKSEN -->
             <div class="space-y-1.5 pt-3 border-t-2 border-white/10 pb-2">
-                <button type="button" onclick="toggleSeal()" id="btnSeal" class="btn-brutal w-full px-3 py-1.5 bg-[#15803D] text-white border-2 border-black shadow-[2px_2px_0_#000] flex items-center justify-between text-[10px] font-extrabold uppercase cursor-pointer">
-                    <span>Stempel Resmi HIMA IF</span>
-                    <span id="lblSealState" class="px-1.5 py-0.5 bg-black/30 text-[9px]">ON</span>
-                </button>
-                <button type="button" onclick="toggleQr()" id="btnQr" class="btn-brutal w-full px-3 py-1.5 bg-[#15803D] text-white border-2 border-black shadow-[2px_2px_0_#000] flex items-center justify-between text-[10px] font-extrabold uppercase cursor-pointer">
-                    <span>QR &amp; Watermark Tengah</span>
-                    <span id="lblQrState" class="px-1.5 py-0.5 bg-black/30 text-[9px]">ON</span>
-                </button>
                 <button type="button" onclick="toggleAccents()" id="btnAccents" class="btn-brutal w-full px-3 py-1.5 bg-[#15803D] text-white border-2 border-black shadow-[2px_2px_0_#000] flex items-center justify-between text-[10px] font-extrabold uppercase cursor-pointer">
                     <span>Aksen Kode (&gt;_ &lt;/&gt;)</span>
                     <span id="lblAccentsState" class="px-1.5 py-0.5 bg-black/30 text-[9px]">ON</span>
@@ -352,7 +334,7 @@ const LOGO_LPKIA_B64 = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANgAAADYCA
 
 const CERT_W = 1754;
 const CERT_H = 1240;
-const STORAGE_KEY = "hmif_sertifikat_studio_v3";
+const STORAGE_KEY = "hmif_sertifikat_studio_v4";
 
 const DEFAULT_LOGOS = [LOGO_LPKIA_B64, LOGO_HIMA_B64, LOGO_KABINET_B64];
 const logoImgs = [new Image(), new Image(), new Image()];
@@ -368,9 +350,6 @@ const PRESETS = {
         bodyText: "Atas kontribusi, dedikasi, dan ilmu yang dibagikan sebagai Pemateri dalam kegiatan Kaderisasi HIMA Informatika 2026 dengan membawakan materi:",
         showTopic: true,
         topicBox: "“Membangun Kepemimpinan Adaptif & Rekayasa Perangkat Lunak Modern”",
-        showMeta: true,
-        metaEvent: "Kaderisasi HIMA Informatika 2026",
-        metaRole: "Narasumber / Pemateri",
         wallWords: "KADERISASI HIMAIF SERTIFIKAT"
     },
     kader: {
@@ -382,9 +361,6 @@ const PRESETS = {
         bodyText: "Dinyatakan telah mengikuti dan menyelesaikan seluruh rangkaian kegiatan Kaderisasi HIMA Informatika IDE LPKIA 2026 dengan baik serta berkontribusi aktif selama pelaksanaan acara.",
         showTopic: false,
         topicBox: "“Dari Ilmu Menjadi Karya • Kaderisasi HIMA Informatika 2026”",
-        showMeta: true,
-        metaEvent: "Kaderisasi HIMA Informatika 2026",
-        metaRole: "Lulus • Kader Aktif",
         wallWords: "KADERISASI HIMAIF PESERTA"
     }
 };
@@ -392,7 +368,7 @@ const PRESETS = {
 function createDefaultState() {
     return {
         preset: "pemateri",
-        theme: "dark-code",
+        theme: "neubrutalism",
         orgTitle: "HIMA INFORMATIKA — IDE LPKIA",
         orgSub: "KABINET AKSARA NIRMANA",
         igHandle: "hmif_LPKIA",
@@ -406,13 +382,10 @@ function createDefaultState() {
         bodyText: PRESETS.pemateri.bodyText,
         showTopic: PRESETS.pemateri.showTopic,
         topicBox: PRESETS.pemateri.topicBox,
-        showMeta: PRESETS.pemateri.showMeta,
-        metaEvent: PRESETS.pemateri.metaEvent,
-        metaRole: PRESETS.pemateri.metaRole,
         wallWords: PRESETS.pemateri.wallWords,
         showVectorSig: false,
-        showSeal: true,
-        showQr: true,
+        showSeal: false,
+        showQr: false,
         showAccents: true,
         sig1Role: "Ketua HIMA Informatika",
         sig1Name: "MUHAMMAD FAJAR SIDIQ",
@@ -906,7 +879,7 @@ function getLayoutMetrics() {
 }
 
 function computeCertificateScene() {
-    const T = CERT_THEMES[state.theme] || CERT_THEMES["dark-code"];
+    const T = CERT_THEMES[state.theme] || CERT_THEMES["neubrutalism"];
     const M = getLayoutMetrics();
     const ctx = getMeasureCtx();
     const cx = CERT_W / 2;
@@ -924,8 +897,7 @@ function computeCertificateScene() {
     const pillX = cx - pillW / 2;
     const pillY = 22;
 
-    // Header bar items inside main card
-    const fileLabel = `sertifikat_${state.preset === "kader" ? "kader" : "pemateri"}.tsx`;
+    // Header bar certificate number pill
     const noText = String(state.certNo || "").trim().toUpperCase();
     ctx.font = '700 14.5px "JetBrains Mono", monospace';
     const noW = Math.min(540, Math.max(260, Math.round(ctx.measureText(noText).width + 36)));
@@ -933,13 +905,16 @@ function computeCertificateScene() {
     const noX = M.outerX + M.outerW - 22 - noW;
     const noY = M.outerY + (M.hdrH - noH) / 2;
 
+    // Dynamic vertical rhythm depending on whether Topic card is active
+    const hasTopic = Boolean(state.showTopic && String(state.topicBox || "").trim());
+
     // Badge
     const badgeStr = String(state.badge || "SERTIFIKAT").trim().toUpperCase();
     const badgeFs = 16;
     ctx.font = `700 ${badgeFs}px "Chakra Petch", sans-serif`;
     const badgeW = Math.round(ctx.measureText(badgeStr).width + 48 + Math.max(0, badgeStr.length - 1) * 2.4);
     const badgeH = 38;
-    const badgeCy = M.bodyY + 60;
+    const badgeCy = M.bodyY + (hasTopic ? 66 : 94);
     const badgeY = badgeCy - badgeH / 2;
 
     // Two-Tone Headline
@@ -953,111 +928,56 @@ function computeCertificateScene() {
     const totHW = w1 + wordGap + w2;
     const hStartX = cx - totHW / 2;
     const hw2X = hStartX + w1 + wordGap;
-    const headCy = 328;
-    const accentBarY = 368;
+    const headCy = badgeCy + 74;
+    const accentBarY = headCy + 42;
 
     // Lead + Recipient Nameplate
-    const leadCy = 414;
+    const leadCy = accentBarY + (hasTopic ? 48 : 52);
     const recStr = String(state.recipient || "").trim().toUpperCase();
     const recFs = computeFitFont(recStr, 52, 26, "800", '"Bricolage Grotesque", "Outfit", sans-serif', -0.015, 1180);
     ctx.font = `800 ${recFs}px "Bricolage Grotesque", "Outfit", sans-serif`;
     const recWMeasured = ctx.measureText(recStr).width;
     const plateW = Math.min(1240, Math.max(720, Math.round(recWMeasured + 110)));
-    const plateH = 76;
+    const plateH = hasTopic ? 78 : 80;
     const plateX = cx - plateW / 2;
-    const plateY = 436;
+    const plateY = leadCy + 24;
     const recCy = plateY + plateH / 2 + 1;
 
     // Body description
-    const bodyStartCy = 554;
-    const bodyFs = 20;
-    const bodyLH = 30;
-    const bodyLines = wrapTextLines(state.bodyText, `600 ${bodyFs}px "Plus Jakarta Sans", sans-serif`, 1060, 3);
+    const bodyStartCy = plateY + plateH + 46;
+    const bodyFs = 20.5;
+    const bodyLH = 31;
+    const bodyLines = wrapTextLines(state.bodyText, `600 ${bodyFs}px "Plus Jakarta Sans", sans-serif`, 1080, 3);
     const bodyBottom = bodyStartCy + Math.max(0, bodyLines.length - 1) * bodyLH + 18;
 
-    // Center Highlight Card (Topic + Meta Bento Strip)
-    const hasTopic = Boolean(state.showTopic && String(state.topicBox || "").trim());
-    const hasMeta = Boolean(state.showMeta);
+    // Optional Single Topic Card (Pemateri, no 3-col bento)
     const tpStr = String(state.topicBox || "").trim();
-    const tpFs = hasTopic ? computeFitFont(tpStr, 21.5, 14, "700", '"Space Grotesk", "Plus Jakarta Sans", sans-serif', 0, 1020) : 21;
-
+    const tpFs = hasTopic ? computeFitFont(tpStr, 22, 14, "700", '"Space Grotesk", "Plus Jakarta Sans", sans-serif', 0, 1020) : 21;
     let topicRect = null;
-    let metaRect = null;
-    const cardMidW = 1140;
-    const cardMidX = cx - cardMidW / 2;
-    let curY = Math.max(632, bodyBottom + 22);
-
-    if (hasTopic && hasMeta) {
-        topicRect = { x: cardMidX, y: curY, w: cardMidW, h: 78, fs: tpFs, text: tpStr };
-        metaRect = { x: cardMidX, y: curY + 90, w: cardMidW, h: 66 };
-    } else if (hasTopic) {
-        topicRect = { x: cardMidX, y: curY + 12, w: cardMidW, h: 88, fs: tpFs, text: tpStr };
-    } else if (hasMeta) {
-        metaRect = { x: cardMidX, y: curY + 8, w: cardMidW, h: 106 };
+    if (hasTopic) {
+        const tpY = Math.max(638, bodyBottom + 24);
+        topicRect = { x: cx - 560, y: tpY, w: 1120, h: 84, fs: tpFs, text: tpStr };
     }
 
-    const metaCells = [
-        { label: "PROGRAM KEGIATAN", value: String(state.metaEvent || state.orgSub || "KADERISASI HIMA INFORMATIKA").trim() },
-        { label: state.preset === "pemateri" ? "PERAN / KONTRIBUSI" : "STATUS / PREDIKAT", value: String(state.metaRole || (state.preset === "pemateri" ? "Narasumber / Pemateri" : "Lulus • Kader Aktif")).trim() },
-        { label: "TANGGAL & TEMPAT", value: String(state.cityDate || "BANDUNG, 04 DESEMBER 2026").trim() }
-    ];
-
-    // Verification QR & Short ID
-    const shortHash = hashCodeShort(`${noText}|${recStr}`);
-    const qrMatrix = state.showQr ? generateQrMatrix(`${noText}|${recStr}|${state.cityDate}`) : null;
-    const qrBox = { x: M.bodyX + M.bodyW - 134, y: M.bodyY + 26, w: 104, h: 118, gridSize: 84 };
-
-    // Bottom Sign-off & Official Circular Seal
-    const sig1X = 396;
-    const sig2X = CERT_W - 396;
-    const sigRoleCy = 858;
-    const sigLineY = 994;
-    const sigNameCy = 1026;
-    const sigNimCy = 1052;
-    const seal = { cx, cy: 950, r: 70, hash: shortHash };
+    // Bottom 2 Signatures (balanced cleanly without seal/bento)
+    const sig1X = 430;
+    const sig2X = CERT_W - 430;
+    const sigRoleCy = hasTopic ? 832 : 796;
+    const sigLineY = sigRoleCy + 142;
+    const sigNameCy = sigLineY + 34;
+    const sigNimCy = sigLineY + 60;
 
     return {
         T, M, cx,
         orgTitle, orgSub, logoSz, logoGap, pillW, pillH, pillX, pillY,
-        fileLabel, noText, noW, noH, noX, noY,
+        noText, noW, noH, noX, noY,
         badgeStr, badgeFs, badgeW, badgeH, badgeCy, badgeY,
         hw1, hw2, hFs, hTrack, w1, w2, wordGap, hStartX, hw2X, headCy, accentBarY,
         leadCy, recStr, recFs, plateW, plateH, plateX, plateY, recCy,
         bodyStartCy, bodyFs, bodyLH, bodyLines,
-        hasTopic, hasMeta, topicRect, metaRect, metaCells,
-        shortHash, qrMatrix, qrBox,
-        sig1X, sig2X, sigRoleCy, sigLineY, sigNameCy, sigNimCy, seal
+        hasTopic, topicRect,
+        sig1X, sig2X, sigRoleCy, sigLineY, sigNameCy, sigNimCy
     };
-}
-
-function buildSealSvg(S) {
-    const { cx, cy, r, hash } = S.seal;
-    const ink = S.T.sealInk;
-    const topStr = "* HIMA INFORMATIKA *";
-    const botStr = "IDE LPKIA BANDUNG";
-    const trackR = r - 16.5; // midpoint between inner ring (r-27=43) and dashed ring (r-6=64)
-    const topChars = Array.from(topStr).map((ch, i) => {
-        const deg = (i - (topStr.length - 1) / 2) * 8.6;
-        return `<text x="0" y="${-trackR}" text-anchor="middle" dominant-baseline="central" fill="${ink}" font-family="'Chakra Petch', sans-serif" font-weight="700" font-size="9" transform="rotate(${deg})">${escapeXml(ch)}</text>`;
-    }).join("");
-    const botChars = Array.from(botStr).map((ch, i) => {
-        const deg = ((botStr.length - 1) / 2 - i) * 8.8;
-        return `<text x="0" y="${trackR}" text-anchor="middle" dominant-baseline="central" fill="${ink}" font-family="'Chakra Petch', sans-serif" font-weight="700" font-size="8.8" transform="rotate(${deg})">${escapeXml(ch)}</text>`;
-    }).join("");
-    return `
-        <g transform="translate(${cx}, ${cy}) rotate(-8)" opacity="0.88">
-            <circle cx="0" cy="0" r="${r}" fill="none" stroke="${ink}" stroke-width="3.2"/>
-            <circle cx="0" cy="0" r="${r - 6}" fill="none" stroke="${ink}" stroke-width="1.4" stroke-dasharray="4 3.5"/>
-            <circle cx="0" cy="0" r="${r - 27}" fill="none" stroke="${ink}" stroke-width="1.8"/>
-            ${topChars}
-            ${botChars}
-            <line x1="-26" y1="-14" x2="26" y2="-14" stroke="${ink}" stroke-width="1.4"/>
-            <text x="0" y="-1" text-anchor="middle" dominant-baseline="central" fill="${ink}" font-family="'Outfit', sans-serif" font-weight="900" font-size="18.5" letter-spacing="1.2">HMIF</text>
-            <line x1="-26" y1="12" x2="26" y2="12" stroke="${ink}" stroke-width="1.4"/>
-            <text x="0" y="21.5" text-anchor="middle" dominant-baseline="central" fill="${ink}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="7.4" letter-spacing="0.2">VERIFIED 2026</text>
-        </g>
-        <text x="${cx}" y="${svgBaseline(S.sigNimCy, 11)}" text-anchor="middle" fill="${S.T.tagMuted}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="11" letter-spacing="1.1">DIGITAL SEAL • ${escapeXml(hash)}</text>
-    `;
 }
 
 function fitWrappedParagraph(text, startFs, minFs, weight, fam, maxW, maxLines = 2) {
@@ -1682,31 +1602,6 @@ function buildCertificateSvg() {
               fill="none" stroke="${T.cornerCol}" stroke-width="3.2" stroke-linecap="square"/>
     `;
 
-    // Center Watermark HIMA Logo
-    const wmSvg = state.showQr
-        ? `<image href="${state.logos[1] || LOGO_HIMA_B64}" x="${S.cx - 210}" y="${M.bodyY + M.bodyH / 2 - 220}" width="420" height="420" opacity="0.048" preserveAspectRatio="xMidYMid meet"/>`
-        : "";
-
-    // Top-Right Verification QR Box
-    let qrSvg = "";
-    if (state.showQr && S.qrMatrix) {
-        const q = S.qrBox;
-        const cell = q.gridSize / 21;
-        const qx0 = q.x + (q.w - q.gridSize) / 2;
-        const qy0 = q.y + 10;
-        const rects = [];
-        for (let r = 0; r < 21; r++) {
-            for (let c = 0; c < 21; c++) {
-                if (S.qrMatrix[r][c]) rects.push(`<rect x="${(qx0 + c * cell).toFixed(2)}" y="${(qy0 + r * cell).toFixed(2)}" width="${cell.toFixed(2)}" height="${cell.toFixed(2)}" fill="${T.qrInk}"/>`);
-            }
-        }
-        qrSvg = `
-            <rect x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}" rx="8" fill="#FFFFFF" stroke="${T.qrBorder}" stroke-width="1.8"/>
-            ${rects.join("")}
-            <text x="${q.x + q.w / 2}" y="${svgBaseline(q.y + q.h - 11, 10)}" text-anchor="middle" fill="${T.qrInk}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="10">${escapeXml(S.shortHash)}</text>
-        `;
-    }
-
     // Skewed/Sharp Category Badge
     const badgeX = S.cx - S.badgeW / 2;
     const badgeSvg = `
@@ -1722,7 +1617,7 @@ function buildCertificateSvg() {
         `<text x="${S.cx}" y="${svgBaseline(S.bodyStartCy + idx * S.bodyLH, S.bodyFs)}" text-anchor="middle" fill="${T.bodyCol}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="${S.bodyFs}">${escapeXml(line)}</text>`
     ).join("");
 
-    // Middle Highlight Cards (Topic + Bento Meta Strip)
+    // Highlight Card (Topic only for Pemateri; clean whitespace for Kader)
     let topicSvg = "";
     if (S.topicRect) {
         const tr = S.topicRect;
@@ -1730,32 +1625,8 @@ function buildCertificateSvg() {
             <g>
                 <rect x="${tr.x}" y="${tr.y}" width="${tr.w}" height="${tr.h}" rx="${T.topicRad}" fill="${T.topicBg}" stroke="${T.topicBorder}" stroke-width="${state.theme === "neubrutalism" ? 2.8 : 1.8}"/>
                 <rect x="${tr.x}" y="${tr.y}" width="10" height="${tr.h}" rx="${T.topicRad}" fill="${T.topicAccent}"/>
-                <text x="${S.cx}" y="${svgBaseline(tr.y + 22, 11)}" text-anchor="middle" fill="${T.metaLabel}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="11" letter-spacing="2">MATERI YANG DISAMPAIKAN</text>
-                <text x="${S.cx}" y="${svgBaseline(tr.y + tr.h - 24, tr.fs)}" text-anchor="middle" fill="${T.topicText}" font-family="'Space Grotesk', 'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="${tr.fs}">${escapeXml(tr.text)}</text>
-            </g>
-        `;
-    }
-
-    let metaSvg = "";
-    if (S.metaRect) {
-        const mr = S.metaRect;
-        const colW = mr.w / 3;
-        const colsSvg = S.metaCells.map((cell, idx) => {
-            const cellCx = mr.x + colW * (idx + 0.5);
-            const valFs = computeFitFont(cell.value, mr.h > 80 ? 19 : 16.5, 12, "700", "'Space Grotesk', sans-serif", 0, colW - 36);
-            const divLine = idx > 0
-                ? `<line x1="${mr.x + colW * idx}" y1="${mr.y + 14}" x2="${mr.x + colW * idx}" y2="${mr.y + mr.h - 14}" stroke="${T.metaBorder}" stroke-width="1.5"/>`
-                : "";
-            return `
-                ${divLine}
-                <text x="${cellCx}" y="${svgBaseline(mr.y + (mr.h > 80 ? 32 : 21), 11)}" text-anchor="middle" fill="${T.metaLabel}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="11" letter-spacing="1.6">${escapeXml(cell.label)}</text>
-                <text x="${cellCx}" y="${svgBaseline(mr.y + (mr.h > 80 ? 68 : 44), valFs)}" text-anchor="middle" fill="${T.metaVal}" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="${valFs}">${escapeXml(cell.value)}</text>
-            `;
-        }).join("");
-        metaSvg = `
-            <g>
-                <rect x="${mr.x}" y="${mr.y}" width="${mr.w}" height="${mr.h}" rx="${T.topicRad}" fill="${T.metaBg}" stroke="${T.metaBorder}" stroke-width="${state.theme === "neubrutalism" ? 2.5 : 1.5}"/>
-                ${colsSvg}
+                <text x="${S.cx}" y="${svgBaseline(tr.y + 24, 11)}" text-anchor="middle" fill="${T.metaLabel}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="11" letter-spacing="2">MATERI YANG DISAMPAIKAN</text>
+                <text x="${S.cx}" y="${svgBaseline(tr.y + tr.h - 25, tr.fs)}" text-anchor="middle" fill="${T.topicText}" font-family="'Space Grotesk', 'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="${tr.fs}">${escapeXml(tr.text)}</text>
             </g>
         `;
     }
@@ -1781,7 +1652,6 @@ function buildCertificateSvg() {
 
     const sig1Svg = buildSigSvg(0, S.sig1X, state.sig1Role, state.sig1Name, state.sig1Nim, state.sig1DataUrl, T.sigVec1);
     const sig2Svg = buildSigSvg(1, S.sig2X, state.sig2Role, state.sig2Name, state.sig2Nim, state.sig2DataUrl, T.sigVec2);
-    const sealSvg = state.showSeal ? buildSealSvg(S) : "";
 
     const gradDefs = T.bgMode === "grad"
         ? `<linearGradient id="certBgGrad" x1="0%" y1="0%" x2="55%" y2="100%">${T.stops.map(([p, c]) => `<stop offset="${p * 100}%" stop-color="${c}"/>`).join("")}</linearGradient>`
@@ -1818,7 +1688,6 @@ function buildCertificateSvg() {
             <rect x="${M.outerX}" y="${M.outerY}" width="${M.outerW}" height="${M.hdrH}" fill="${T.hdrBg}"/>
             <line x1="${M.outerX}" y1="${M.outerY + M.hdrH}" x2="${M.outerX + M.outerW}" y2="${M.outerY + M.hdrH}" stroke="${T.hdrBorder}" stroke-width="${state.theme === "neubrutalism" ? 3.5 : 2}"/>
             ${dotsSvg}
-            <text x="${M.outerX + 116}" y="${svgBaseline(M.outerY + M.hdrH / 2, 14.5)}" fill="${T.hdrText}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="14.5" letter-spacing="0.4">${escapeXml(S.fileLabel)}</text>
             <rect x="${S.noX}" y="${S.noY}" width="${S.noW}" height="${S.noH}" rx="7" fill="${T.noPillBg}" stroke="${T.noPillBorder}" stroke-width="1.8"/>
             <text x="${S.noX + S.noW / 2}" y="${svgBaseline(S.noY + S.noH / 2, 14.5)}" text-anchor="middle" fill="${T.noPillText}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="14.5">${escapeXml(S.noText)}</text>
 
@@ -1828,10 +1697,6 @@ function buildCertificateSvg() {
             <rect x="${M.bodyX}" y="${M.bodyY}" width="${M.bodyW}" height="${M.bodyH}" rx="${Math.max(4, T.cardRad - 6)}" fill="none" stroke="${T.innerRule}" stroke-width="${state.theme === "neubrutalism" ? 2.5 : 1.5}"/>
             <rect x="${inFx}" y="${inFy}" width="${inFw}" height="${inFh}" rx="${Math.max(2, T.cardRad - 10)}" fill="none" stroke="${T.innerRule}" stroke-width="1" opacity="0.75"/>
             ${bracketsSvg}
-            ${wmSvg}
-
-            <text x="${inFx + 28}" y="${svgBaseline(M.bodyY + 42, 12.5)}" fill="${T.tagMuted}" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="12.5" letter-spacing="1.4">// OFFICIAL CREDENTIAL</text>
-            ${qrSvg}
 
             ${badgeSvg}
             <text x="${S.cx}" y="${svgBaseline(S.headCy, S.hFs)}" text-anchor="middle" font-family="'Outfit', 'Space Grotesk', sans-serif" font-weight="900" font-size="${S.hFs}" letter-spacing="${S.hTrack}"><tspan fill="${T.headWord1}">${escapeXml(S.hw1)}</tspan>${S.hw2 ? `<tspan dx="${S.wordGap}" fill="${T.headWord2}">${escapeXml(S.hw2)}</tspan>` : ""}</text>
@@ -1848,9 +1713,7 @@ function buildCertificateSvg() {
 
             ${bodyLinesSvg}
             ${topicSvg}
-            ${metaSvg}
             ${sig1Svg}
-            ${sealSvg}
             ${sig2Svg}
         </g>
 
@@ -2044,7 +1907,6 @@ async function renderCertificateToCanvas(scale = 2) {
             ctx.beginPath(); ctx.arc(dx, dy, 7.5, 0, Math.PI * 2); ctx.fill();
         }
     });
-    drawTextTrack(S.fileLabel, M.outerX + 116, M.outerY + M.hdrH / 2, '700 14.5px "JetBrains Mono", monospace', T.hdrText, 0.4, "left");
 
     rrPath(S.noX, S.noY, S.noW, S.noH, 7);
     ctx.fillStyle = T.noPillBg; ctx.fill();
@@ -2081,35 +1943,6 @@ async function renderCertificateToCanvas(scale = 2) {
     ctx.moveTo(inFx, inFy + inFh - br); ctx.lineTo(inFx, inFy + inFh); ctx.lineTo(inFx + br, inFy + inFh);
     ctx.moveTo(inFx + inFw - br, inFy + inFh); ctx.lineTo(inFx + inFw, inFy + inFh); ctx.lineTo(inFx + inFw, inFy + inFh - br);
     ctx.stroke();
-
-    // Watermark HIMA IF Logo
-    if (state.showQr && l1) {
-        ctx.save();
-        ctx.globalAlpha = 0.048;
-        const sc = Math.min(420 / l1.width, 420 / l1.height);
-        ctx.drawImage(l1, S.cx - (l1.width * sc) / 2, M.bodyY + M.bodyH / 2 - 10 - (l1.height * sc) / 2, l1.width * sc, l1.height * sc);
-        ctx.restore();
-    }
-
-    drawTextTrack("// OFFICIAL CREDENTIAL", inFx + 28, M.bodyY + 42, '700 12.5px "JetBrains Mono", monospace', T.tagMuted, 1.4, "left");
-
-    // Top-Right Verification QR Box
-    if (state.showQr && S.qrMatrix) {
-        const q = S.qrBox;
-        rrPath(q.x, q.y, q.w, q.h, 8);
-        ctx.fillStyle = "#FFFFFF"; ctx.fill();
-        ctx.lineWidth = 1.8; ctx.strokeStyle = T.qrBorder; ctx.stroke();
-        const cell = q.gridSize / 21;
-        const qx0 = q.x + (q.w - q.gridSize) / 2;
-        const qy0 = q.y + 10;
-        ctx.fillStyle = T.qrInk;
-        for (let r = 0; r < 21; r++) {
-            for (let c = 0; c < 21; c++) {
-                if (S.qrMatrix[r][c]) ctx.fillRect(qx0 + c * cell, qy0 + r * cell, cell, cell);
-            }
-        }
-        drawTextTrack(S.shortHash, q.x + q.w / 2, q.y + q.h - 11, '700 10px "JetBrains Mono", monospace', T.qrInk, 0, "center");
-    }
 
     // Skewed/Sharp Category Badge
     ctx.save();
@@ -2155,7 +1988,7 @@ async function renderCertificateToCanvas(scale = 2) {
         drawTextTrack(line, S.cx, S.bodyStartCy + idx * S.bodyLH, `600 ${S.bodyFs}px "Plus Jakarta Sans", sans-serif`, T.bodyCol, 0, "center");
     });
 
-    // Middle Highlight Cards (Topic + Bento Meta Strip)
+    // Highlight Card (Topic only for Pemateri; clean whitespace for Kader)
     if (S.topicRect) {
         const tr = S.topicRect;
         rrPath(tr.x, tr.y, tr.w, tr.h, T.topicRad);
@@ -2167,63 +2000,8 @@ async function renderCertificateToCanvas(scale = 2) {
         ctx.fillStyle = T.topicAccent;
         ctx.fillRect(tr.x, tr.y, 10, tr.h);
         ctx.restore();
-        drawTextTrack("MATERI YANG DISAMPAIKAN", S.cx, tr.y + 22, '700 11px "JetBrains Mono", monospace', T.metaLabel, 2, "center");
-        drawTextTrack(tr.text, S.cx, tr.y + tr.h - 24, `700 ${tr.fs}px "Space Grotesk", "Plus Jakarta Sans", sans-serif`, T.topicText, 0, "center");
-    }
-
-    if (S.metaRect) {
-        const mr = S.metaRect;
-        rrPath(mr.x, mr.y, mr.w, mr.h, T.topicRad);
-        ctx.fillStyle = T.metaBg; ctx.fill();
-        ctx.lineWidth = state.theme === "neubrutalism" ? 2.5 : 1.5; ctx.strokeStyle = T.metaBorder; ctx.stroke();
-        const colW = mr.w / 3;
-        S.metaCells.forEach((cell, idx) => {
-            const cellCx = mr.x + colW * (idx + 0.5);
-            if (idx > 0) {
-                ctx.strokeStyle = T.metaBorder; ctx.lineWidth = 1.5;
-                ctx.beginPath(); ctx.moveTo(mr.x + colW * idx, mr.y + 14); ctx.lineTo(mr.x + colW * idx, mr.y + mr.h - 14); ctx.stroke();
-            }
-            const valFs = computeFitFont(cell.value, mr.h > 80 ? 19 : 16.5, 12, "700", '"Space Grotesk", sans-serif', 0, colW - 36);
-            drawTextTrack(cell.label, cellCx, mr.y + (mr.h > 80 ? 32 : 21), '700 11px "JetBrains Mono", monospace', T.metaLabel, 1.6, "center");
-            drawTextTrack(cell.value, cellCx, mr.y + (mr.h > 80 ? 68 : 44), `700 ${valFs}px "Space Grotesk", sans-serif`, T.metaVal, 0, "center");
-        });
-    }
-
-    // Center Circular Official Seal
-    if (state.showSeal) {
-        const { cx: sx, cy: sy, r: sr, hash } = S.seal;
-        const ink = T.sealInk;
-        const trackR = sr - 16.5;
-        ctx.save();
-        ctx.globalAlpha = 0.88;
-        ctx.translate(sx, sy);
-        ctx.rotate((-8 * Math.PI) / 180);
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = 3.2; ctx.beginPath(); ctx.arc(0, 0, sr, 0, Math.PI * 2); ctx.stroke();
-        ctx.save(); ctx.setLineDash([4, 3.5]); ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.arc(0, 0, sr - 6, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
-        ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(0, 0, sr - 27, 0, Math.PI * 2); ctx.stroke();
-
-        const topStr = "* HIMA INFORMATIKA *";
-        const botStr = "IDE LPKIA BANDUNG";
-        ctx.fillStyle = ink; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.font = '700 9px "Chakra Petch", sans-serif';
-        Array.from(topStr).forEach((ch, i) => {
-            const deg = (i - (topStr.length - 1) / 2) * 8.6;
-            ctx.save(); ctx.rotate((deg * Math.PI) / 180); ctx.fillText(ch, 0, -trackR); ctx.restore();
-        });
-        ctx.font = '700 8.8px "Chakra Petch", sans-serif';
-        Array.from(botStr).forEach((ch, i) => {
-            const deg = ((botStr.length - 1) / 2 - i) * 8.8;
-            ctx.save(); ctx.rotate((deg * Math.PI) / 180); ctx.fillText(ch, 0, trackR); ctx.restore();
-        });
-
-        ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.moveTo(-26, -14); ctx.lineTo(26, -14); ctx.moveTo(-26, 12); ctx.lineTo(26, 12); ctx.stroke();
-        drawTextTrack("HMIF", 0, -1, '900 18.5px "Outfit", sans-serif', ink, 1.2, "center");
-        drawTextTrack("VERIFIED 2026", 0, 21.5, '700 7.4px "JetBrains Mono", monospace', ink, 0.2, "center");
-        ctx.restore();
-        drawTextTrack(`DIGITAL SEAL • ${hash}`, S.cx, S.sigNimCy, '700 11px "JetBrains Mono", monospace', T.tagMuted, 1.1, "center");
+        drawTextTrack("MATERI YANG DISAMPAIKAN", S.cx, tr.y + 24, '700 11px "JetBrains Mono", monospace', T.metaLabel, 2, "center");
+        drawTextTrack(tr.text, S.cx, tr.y + tr.h - 25, `700 ${tr.fs}px "Space Grotesk", "Plus Jakarta Sans", sans-serif`, T.topicText, 0, "center");
     }
 
     // 2 Signatures
@@ -2451,8 +2229,6 @@ function syncInputsFromState() {
     setV("inRecipient", state.recipient);
     setV("inBodyText", state.bodyText);
     setV("inTopicBox", state.topicBox);
-    setV("inMetaEvent", state.metaEvent);
-    setV("inMetaRole", state.metaRole);
     setV("inWallWords", state.wallWords);
     setV("inSig1Role", state.sig1Role);
     setV("inSig1Name", state.sig1Name);
@@ -2463,13 +2239,9 @@ function syncInputsFromState() {
 
     const chkT = document.getElementById("chkShowTopic");
     if (chkT) chkT.checked = Boolean(state.showTopic);
-    const chkM = document.getElementById("chkShowMeta");
-    if (chkM) chkM.checked = Boolean(state.showMeta);
     const chkV = document.getElementById("chkVectorSig");
     if (chkV) chkV.checked = Boolean(state.showVectorSig);
     document.getElementById("inTopicBox")?.classList.toggle("opacity-45", !state.showTopic);
-    document.getElementById("inMetaEvent")?.classList.toggle("opacity-45", !state.showMeta);
-    document.getElementById("inMetaRole")?.classList.toggle("opacity-45", !state.showMeta);
 
     [0, 1, 2].forEach(i => {
         const prev = document.getElementById(`prevLogo${i + 1}`);
@@ -2493,11 +2265,8 @@ function onFieldEdit() {
     state.recipient = val("inRecipient", state.recipient);
     state.bodyText = val("inBodyText", state.bodyText);
     state.topicBox = val("inTopicBox", state.topicBox);
-    state.metaEvent = val("inMetaEvent", state.metaEvent);
-    state.metaRole = val("inMetaRole", state.metaRole);
     state.wallWords = val("inWallWords", state.wallWords);
     state.showTopic = Boolean(document.getElementById("chkShowTopic")?.checked);
-    state.showMeta = Boolean(document.getElementById("chkShowMeta")?.checked);
     state.showVectorSig = Boolean(document.getElementById("chkVectorSig")?.checked);
     state.sig1Role = val("inSig1Role", state.sig1Role);
     state.sig1Name = val("inSig1Name", state.sig1Name);
@@ -2506,8 +2275,6 @@ function onFieldEdit() {
     state.sig2Name = val("inSig2Name", state.sig2Name);
     state.sig2Nim = val("inSig2Nim", state.sig2Nim);
     document.getElementById("inTopicBox")?.classList.toggle("opacity-45", !state.showTopic);
-    document.getElementById("inMetaEvent")?.classList.toggle("opacity-45", !state.showMeta);
-    document.getElementById("inMetaRole")?.classList.toggle("opacity-45", !state.showMeta);
     saveState();
     renderPreview();
 }
@@ -2522,7 +2289,7 @@ function applyCertPreset(key) {
 }
 
 function setTheme(themeKey) {
-    state.theme = CERT_THEMES[themeKey] ? themeKey : "dark-code";
+    state.theme = CERT_THEMES[themeKey] ? themeKey : "neubrutalism";
     document.getElementById("lblActiveTheme").textContent = state.theme;
     updateButtons();
     saveState();
@@ -2531,20 +2298,6 @@ function setTheme(themeKey) {
 
 function toggleAccents() {
     state.showAccents = !state.showAccents;
-    updateButtons();
-    saveState();
-    renderPreview();
-}
-
-function toggleSeal() {
-    state.showSeal = !state.showSeal;
-    updateButtons();
-    saveState();
-    renderPreview();
-}
-
-function toggleQr() {
-    state.showQr = !state.showQr;
     updateButtons();
     saveState();
     renderPreview();
@@ -2629,8 +2382,6 @@ function updateButtons() {
             ? "thm-btn btn-brutal px-2.5 py-2 bg-[#FCD34D] text-black border-2 border-black shadow-[3px_3px_0_#000] flex items-center justify-between cursor-pointer"
             : "thm-btn btn-brutal px-2.5 py-2 bg-[#162C4E] text-white border-2 border-black shadow-[2px_2px_0_#000] flex items-center justify-between cursor-pointer";
     });
-    updateToggleButton("btnSeal", "lblSealState", state.showSeal);
-    updateToggleButton("btnQr", "lblQrState", state.showQr);
     updateToggleButton("btnAccents", "lblAccentsState", state.showAccents);
     const thLbl = document.getElementById("lblActiveTheme");
     if (thLbl) thLbl.textContent = state.theme;
