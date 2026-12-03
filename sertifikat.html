@@ -388,7 +388,7 @@ function createDefaultState() {
         showQr: false,
         showAccents: true,
         sig1Role: "Ketua HIMA Informatika",
-        sig1Name: "MUHAMMAD FAJAR SIDIQ",
+        sig1Name: "RYAN ADRYAN KUSMANA",
         sig1Nim: "NIM. 240414012",
         sig1DataUrl: null,
         sig2Role: "Ketua Pelaksana",
@@ -2216,6 +2216,7 @@ function loadState() {
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === "object") {
             state = { ...createDefaultState(), ...parsed };
+            if (state.sig1Name === "MUHAMMAD FAJAR SIDIQ") state.sig1Name = "RYAN ADRYAN KUSMANA";
             if (state.sig1Nim === "NIM. 230411001") state.sig1Nim = "NIM. 240414012";
             if (state.sig2Name === "ALYA PUTRI RAMADHANI") state.sig2Name = "RIZKY RIPALDI SODIKIN";
             if (state.sig2Nim === "NIM. 240411018") state.sig2Nim = "NIM. 250414059";
