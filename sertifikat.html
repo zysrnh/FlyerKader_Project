@@ -389,11 +389,11 @@ function createDefaultState() {
         showAccents: true,
         sig1Role: "Ketua HIMA Informatika",
         sig1Name: "MUHAMMAD FAJAR SIDIQ",
-        sig1Nim: "NIM. 230411001",
+        sig1Nim: "NIM. 240414012",
         sig1DataUrl: null,
         sig2Role: "Ketua Pelaksana",
-        sig2Name: "ALYA PUTRI RAMADHANI",
-        sig2Nim: "NIM. 240411018",
+        sig2Name: "RIZKY RIPALDI SODIKIN",
+        sig2Nim: "NIM. 250414059",
         sig2DataUrl: null
     };
 }
@@ -2216,6 +2216,9 @@ function loadState() {
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === "object") {
             state = { ...createDefaultState(), ...parsed };
+            if (state.sig1Nim === "NIM. 230411001") state.sig1Nim = "NIM. 240414012";
+            if (state.sig2Name === "ALYA PUTRI RAMADHANI") state.sig2Name = "RIZKY RIPALDI SODIKIN";
+            if (state.sig2Nim === "NIM. 240411018") state.sig2Nim = "NIM. 250414059";
             if (!Array.isArray(state.logos) || state.logos.length !== 3) {
                 state.logos = [...DEFAULT_LOGOS];
             }
