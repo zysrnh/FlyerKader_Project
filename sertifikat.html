@@ -397,6 +397,23 @@ const PESERTA_KADER_2026 = [
     { name: "THALITA AUDREY AURELIA PUTRI", nim: "260414008" }
 ];
 
+const SIGNATORY_DEFAULTS = {
+    ketuplak: { role: "Ketua Pelaksana", name: "RIZKY RIPALDI SODIKIN", nim: "NIM. 250414059" },
+    ketum: { role: "Ketua HIMA Informatika", name: "RYAN ADRYAN KUSMANA", nim: "NIM. 240414012" }
+};
+const KNOWN_SIGNATORY_NAMES = new Set([
+    "MUHAMMAD FAJAR SIDIQ",
+    "ALYA PUTRI RAMADHANI",
+    "RYAN ADRYAN KUSMANA",
+    "RIZKY RIPALDI SODIKIN"
+]);
+const KNOWN_SIGNATORY_NIMS = new Set([
+    "NIM. 230411001",
+    "NIM. 240411018",
+    "NIM. 240414012",
+    "NIM. 250414059"
+]);
+
 function createDefaultState() {
     return {
         preset: "pemateri",
@@ -419,13 +436,13 @@ function createDefaultState() {
         showSeal: false,
         showQr: false,
         showAccents: true,
-        sig1Role: "Ketua HIMA Informatika",
-        sig1Name: "RYAN ADRYAN KUSMANA",
-        sig1Nim: "NIM. 240414012",
+        sig1Role: SIGNATORY_DEFAULTS.ketuplak.role,
+        sig1Name: SIGNATORY_DEFAULTS.ketuplak.name,
+        sig1Nim: SIGNATORY_DEFAULTS.ketuplak.nim,
         sig1DataUrl: null,
-        sig2Role: "Ketua Pelaksana",
-        sig2Name: "RIZKY RIPALDI SODIKIN",
-        sig2Nim: "NIM. 250414059",
+        sig2Role: SIGNATORY_DEFAULTS.ketum.role,
+        sig2Name: SIGNATORY_DEFAULTS.ketum.name,
+        sig2Nim: SIGNATORY_DEFAULTS.ketum.nim,
         sig2DataUrl: null
     };
 }
@@ -940,13 +957,13 @@ function computeCertificateScene() {
     // Dynamic vertical rhythm depending on whether Topic card is active
     const hasTopic = Boolean(state.showTopic && String(state.topicBox || "").trim());
 
-    // Badge (scaled up & grounded nicely inside paper)
+    // Badge (grounded & balanced so recipient nameplate sits centered on the sheet)
     const badgeStr = String(state.badge || "SERTIFIKAT").trim().toUpperCase();
     const badgeFs = 18;
     ctx.font = `700 ${badgeFs}px "Chakra Petch", sans-serif`;
     const badgeW = Math.round(ctx.measureText(badgeStr).width + 54 + Math.max(0, badgeStr.length - 1) * 2.5);
     const badgeH = 42;
-    const badgeCy = M.bodyY + (hasTopic ? 80 : 108);
+    const badgeCy = M.bodyY + (hasTopic ? 114 : 148);
     const badgeY = badgeCy - badgeH / 2;
 
     // Two-Tone Headline
@@ -960,24 +977,24 @@ function computeCertificateScene() {
     const totHW = w1 + wordGap + w2;
     const hStartX = cx - totHW / 2;
     const hw2X = hStartX + w1 + wordGap;
-    const headCy = badgeCy + (hasTopic ? 82 : 86);
-    const accentBarY = headCy + (hasTopic ? 48 : 50);
+    const headCy = badgeCy + (hasTopic ? 84 : 94);
+    const accentBarY = headCy + (hasTopic ? 48 : 52);
 
-    // Lead + Recipient Nameplate
-    const leadCy = accentBarY + (hasTopic ? 54 : 58);
+    // Lead + Recipient Nameplate (centered vertically on the certificate card)
+    const leadCy = accentBarY + (hasTopic ? 56 : 68);
     const leadFs = 22;
     const recStr = String(state.recipient || "").trim().toUpperCase();
     const recFs = computeFitFont(recStr, 60, 28, "800", '"Bricolage Grotesque", "Outfit", sans-serif', -0.015, 1260);
     ctx.font = `800 ${recFs}px "Bricolage Grotesque", "Outfit", sans-serif`;
     const recWMeasured = ctx.measureText(recStr).width;
     const plateW = Math.min(1300, Math.max(780, Math.round(recWMeasured + 120)));
-    const plateH = hasTopic ? 90 : 92;
+    const plateH = hasTopic ? 90 : 94;
     const plateX = cx - plateW / 2;
-    const plateY = leadCy + (hasTopic ? 26 : 28);
+    const plateY = leadCy + (hasTopic ? 28 : 32);
     const recCy = plateY + plateH / 2 + 1;
 
     // Body description
-    const bodyStartCy = plateY + plateH + (hasTopic ? 46 : 52);
+    const bodyStartCy = plateY + plateH + (hasTopic ? 46 : 54);
     const bodyFs = 23.5;
     const bodyLH = 35;
     const bodyLines = wrapTextLines(state.bodyText, `600 ${bodyFs}px "Plus Jakarta Sans", sans-serif`, 1180, 3);
@@ -988,17 +1005,17 @@ function computeCertificateScene() {
     const tpFs = hasTopic ? computeFitFont(tpStr, 25, 16, "700", '"Space Grotesk", "Plus Jakarta Sans", sans-serif', 0, 1100) : 24;
     let topicRect = null;
     if (hasTopic) {
-        const tpY = Math.max(702, bodyBottom + 26);
-        topicRect = { x: cx - 590, y: tpY, w: 1180, h: 96, fs: tpFs, text: tpStr };
+        const tpY = Math.max(730, bodyBottom + 24);
+        topicRect = { x: cx - 590, y: tpY, w: 1180, h: 94, fs: tpFs, text: tpStr };
     }
 
-    // Bottom 2 Signatures (balanced lower-middle placement)
+    // Bottom 2 Signatures (balanced lower placement without clipping)
     const sig1X = 415;
     const sig2X = CERT_W - 415;
-    const sigRoleCy = hasTopic ? Math.max(882, topicRect.y + topicRect.h + 56) : 846;
-    const sigLineY = sigRoleCy + (hasTopic ? 126 : 136);
-    const sigNameCy = sigLineY + 36;
-    const sigNimCy = sigLineY + 64;
+    const sigRoleCy = hasTopic ? Math.max(888, topicRect.y + topicRect.h + 52) : 868;
+    const sigLineY = sigRoleCy + (hasTopic ? 116 : 130);
+    const sigNameCy = sigLineY + 34;
+    const sigNimCy = sigLineY + 60;
 
     return {
         T, M, cx,
@@ -1134,13 +1151,13 @@ function computeDarkCodeScene() {
         ctx.font = `800 ${FS_SMALL}px "Plus Jakarta Sans", sans-serif`;
         const bTrack = 1.8;
         const bw = Math.min(580, Math.round(ctx.measureText(badgeStr).width + Math.max(0, badgeStr.length - 1) * bTrack + 46));
-        const bY = hdrRuleY + (hasTopic ? 42 : 58);
+        const bY = hdrRuleY + (hasTopic ? 56 : 122);
         badgeBox = { x: cx - bw / 2, y: bY, w: bw, h: 38, cy: bY + 19, text: badgeStr, fs: FS_SMALL, track: bTrack };
     }
 
     const headCy = hasBadge
-        ? (hdrRuleY + (hasTopic ? 132 : 148))
-        : (hdrRuleY + (hasTopic ? 94 : 106));
+        ? (hdrRuleY + (hasTopic ? 148 : 214))
+        : (hdrRuleY + (hasTopic ? 106 : 152));
     const [hw1, hw2] = splitHeadlineTwoTone(state.headline);
     const hTrack = 1.0;
     const hFs = computeFitFont(hw1 + (hw2 ? " " + hw2 : ""), FS_TITLE, 38, "900", '"Outfit", "Space Grotesk", sans-serif', 0.015, 1340);
@@ -1151,9 +1168,9 @@ function computeDarkCodeScene() {
     const hStartX = cx - (w1 + wordGap + w2) / 2;
     const hw2X = hStartX + w1 + wordGap;
 
-    // 3. Recipient (largest element after headline, thick yellow underline, NO surrounding box)
-    const leadCy = headCy + (hasTopic ? 68 : 72);
-    const recCy = leadCy + (hasTopic ? 64 : 68);
+    // 3. Recipient (largest element after headline, centered vertically, thick yellow underline)
+    const leadCy = headCy + (hasTopic ? 70 : 88);
+    const recCy = leadCy + (hasTopic ? 66 : 82);
     const recStr = String(state.recipient || "").trim().toUpperCase();
     const recFs = computeFitFont(recStr, FS_NAME, 28, "800", '"Bricolage Grotesque", "Outfit", sans-serif', -0.015, 1340);
     ctx.font = `800 ${recFs}px "Bricolage Grotesque", "Outfit", sans-serif`;
@@ -1162,7 +1179,7 @@ function computeDarkCodeScene() {
     const underline = { x: cx - uW / 2, y: recCy + 38, w: uW, h: 9 };
 
     // 4. Redaksi paragraph (max 2 lines, centered)
-    const bodyStartCy = recCy + (hasTopic ? 90 : 96);
+    const bodyStartCy = recCy + (hasTopic ? 90 : 98);
     const bodyPara = fitWrappedParagraph(state.bodyText, FS_BODY, 17, "600", '"Plus Jakarta Sans", sans-serif', 1180, 2);
     const bodyLH = Math.round(bodyPara.fs * 1.48);
     const bodyBottom = bodyStartCy + Math.max(0, bodyPara.lines.length - 1) * bodyLH + 16;
@@ -1178,7 +1195,7 @@ function computeDarkCodeScene() {
         const tpW = Math.min(1160, Math.max(640, Math.round(tpLineW + 110)));
         const tpLH = Math.round(tpPara.fs * 1.38);
         const tpH = tpPara.lines.length > 1 ? 124 : 94;
-        const tpY = Math.max(636, bodyBottom + 28);
+        const tpY = Math.max(664, bodyBottom + 28);
         topicBox = {
             x: cx - tpW / 2,
             y: tpY,
@@ -1194,8 +1211,8 @@ function computeDarkCodeScene() {
     }
 
     // 6. Signature Area (cityDate appears ONLY ONCE, open blank TTD, line, name, role + NIM below line, small seal center, small QR bottom-right)
-    const sigLineY = topicBox ? Math.max(994, topicBox.y + topicBox.h + 234) : 976;
-    const dateCy = topicBox ? Math.min(sigLineY - 178, topicBox.y + topicBox.h + 72) : Math.max(782, bodyBottom + 128);
+    const sigLineY = topicBox ? Math.max(998, topicBox.y + topicBox.h + 228) : 1004;
+    const dateCy = topicBox ? Math.min(sigLineY - 172, topicBox.y + topicBox.h + 68) : Math.max(844, bodyBottom + 88);
     const sig1X = 450;
     const sig2X = CERT_W - 450;
     const sigNameCy = sigLineY + 30;
@@ -2388,6 +2405,43 @@ function saveState() {
     }
 }
 
+function normalizeKnownSignatories(s) {
+    const isKnownSlot = (name, nim) =>
+        KNOWN_SIGNATORY_NAMES.has(String(name || "").trim().toUpperCase()) &&
+        KNOWN_SIGNATORY_NIMS.has(String(nim || "").trim().toUpperCase());
+    const inferInfoForRole = (role) => {
+        const r = String(role || "").toLowerCase();
+        if (r.includes("pelaksana") || r.includes("ketuplak")) return SIGNATORY_DEFAULTS.ketuplak;
+        if (r.includes("hima") || r.includes("ketum") || r.includes("ketua umum")) return SIGNATORY_DEFAULTS.ketum;
+        return null;
+    };
+
+    const s1Known = isKnownSlot(s.sig1Name, s.sig1Nim);
+    const s2Known = isKnownSlot(s.sig2Name, s.sig2Nim);
+    const r1Info = inferInfoForRole(s.sig1Role);
+    const r2Info = inferInfoForRole(s.sig2Role);
+
+    // Fix swapped official roles vs left-right layout unless user uploaded per-slot signature PNGs
+    if (s1Known && s2Known && r1Info && r2Info && !s.sig1DataUrl && !s.sig2DataUrl) {
+        s.sig1Role = SIGNATORY_DEFAULTS.ketuplak.role;
+        s.sig1Name = SIGNATORY_DEFAULTS.ketuplak.name;
+        s.sig1Nim = SIGNATORY_DEFAULTS.ketuplak.nim;
+        s.sig2Role = SIGNATORY_DEFAULTS.ketum.role;
+        s.sig2Name = SIGNATORY_DEFAULTS.ketum.name;
+        s.sig2Nim = SIGNATORY_DEFAULTS.ketum.nim;
+        return;
+    }
+
+    if (s1Known && r1Info) {
+        s.sig1Name = r1Info.name;
+        s.sig1Nim = r1Info.nim;
+    }
+    if (s2Known && r2Info) {
+        s.sig2Name = r2Info.name;
+        s.sig2Nim = r2Info.nim;
+    }
+}
+
 function loadState() {
     try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -2395,10 +2449,7 @@ function loadState() {
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === "object") {
             state = { ...createDefaultState(), ...parsed };
-            if (state.sig1Name === "MUHAMMAD FAJAR SIDIQ") state.sig1Name = "RYAN ADRYAN KUSMANA";
-            if (state.sig1Nim === "NIM. 230411001") state.sig1Nim = "NIM. 240414012";
-            if (state.sig2Name === "ALYA PUTRI RAMADHANI") state.sig2Name = "RIZKY RIPALDI SODIKIN";
-            if (state.sig2Nim === "NIM. 240411018") state.sig2Nim = "NIM. 250414059";
+            normalizeKnownSignatories(state);
             if (!Array.isArray(state.logos) || state.logos.length !== 3) {
                 state.logos = [...DEFAULT_LOGOS];
             }
