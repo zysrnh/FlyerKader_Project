@@ -3181,9 +3181,15 @@
                         <input id="inSpeakerTitle" type="text" value="Software Engineer • Alumni HIMA IF" oninput="handleSpeakerFieldInput()" class="w-full px-2 py-1.5 bg-[#122645] border border-black text-xs font-bold text-white focus:border-[#38BDF8] focus:outline-none">
                     </div>
 
-                    <div>
-                        <label class="text-[9.5px] font-bold uppercase text-white/75 block mb-1">Judul / Topik Materi</label>
-                        <input id="inSpeakerTopic" type="text" value="Membangun Mindset Mahasiswa Informatika di Era Digital" oninput="handleSpeakerFieldInput()" class="w-full px-2 py-1.5 bg-[#122645] border border-black text-xs font-bold text-white focus:border-[#38BDF8] focus:outline-none">
+                    <div class="grid grid-cols-1 gap-2">
+                        <div>
+                            <label class="text-[9.5px] font-bold uppercase text-white/75 block mb-1">Label Materi (Header Kicker)</label>
+                            <input id="inSpeakerMateriLabel" type="text" value="PENGENALAN ORGANISASI" oninput="handleSpeakerFieldInput()" class="w-full px-2 py-1.5 bg-[#122645] border border-black text-xs font-bold uppercase text-white focus:border-[#38BDF8] focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="text-[9.5px] font-bold uppercase text-white/75 block mb-1">Caption / Deskripsi Materi</label>
+                            <input id="inSpeakerTopic" type="text" value="Mengenal peran, struktur, dan kultur gerak HIMA Informatika bagi kader baru." oninput="handleSpeakerFieldInput()" class="w-full px-2 py-1.5 bg-[#122645] border border-black text-xs font-semibold text-white focus:border-[#38BDF8] focus:outline-none">
+                        </div>
                     </div>
 
                     <div class="pt-1.5 border-t border-white/10 space-y-2">
@@ -4257,10 +4263,10 @@
                                         </p>
                                         <div class="l4-sp-ftr sp-only">
                                             <div class="l4-sp-ftr-kicker">
-                                                <span class="l4-sp-materi-pill">MATERI</span>
-                                                <span id="l4OutSpFtrEvent" class="font-display text-[13.5px] font-extrabold uppercase tracking-wider opacity-85 truncate">KADERISASI • HIMA IF</span>
+                                                <span id="l4OutSpMateriPill" class="l4-sp-materi-pill shrink-0">MATERI 01</span>
+                                                <span id="l4OutSpFtrEvent" class="font-display text-[13.5px] font-extrabold uppercase tracking-wider opacity-85 truncate">PENGENALAN ORGANISASI • HIMA IF</span>
                                             </div>
-                                            <p id="l4OutSpTopic" class="l4-sp-ftr-topic">Membangun Mindset Mahasiswa Informatika di Era Digital</p>
+                                            <p id="l4OutSpTopic" class="l4-sp-ftr-topic">Mengenal peran, struktur, dan kultur gerak HIMA Informatika bagi kader baru.</p>
                                         </div>
                                         <p class="l4-loc l4-countdown-only">
                                             <svg class="w-4 h-4 shrink-0 text-[#EF4444]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -4683,13 +4689,20 @@
         }
 
         const SPEAKER_STORAGE_KEY = 'flyerKader_speakerSlots_v1';
+        const LEGACY_SPEAKER_TOPICS = new Set([
+            'Membangun Mindset Mahasiswa Informatika di Era Digital',
+            'Kolaborasi Tim & Problem Solving di Dunia Teknologi',
+            'Dari Ilmu Akademik Menjadi Karya Nyata',
+            'Merancang Solusi Kreatif & Kolaboratif di Era Digital'
+        ]);
         const DEFAULT_SPEAKER_SLOTS = [
             {
                 role: 'PEMATERI 01',
                 fileName: 'pemateri_01.tsx',
                 name: 'NAMA PEMATERI 1',
                 title: 'Software Engineer • Alumni HIMA IF',
-                topic: 'Membangun Mindset Mahasiswa Informatika di Era Digital',
+                materiLabel: 'Pengenalan Organisasi',
+                topic: 'Mengenal peran, struktur, dan kultur gerak HIMA Informatika bagi kader baru.',
                 photoDataUrl: null,
                 zoom: 100,
                 panX: 0,
@@ -4701,7 +4714,8 @@
                 fileName: 'pemateri_02.tsx',
                 name: 'NAMA PEMATERI 2',
                 title: 'Fullstack Developer • Praktisi IT',
-                topic: 'Kolaborasi Tim & Problem Solving di Dunia Teknologi',
+                materiLabel: 'Komunikasi Advokasi',
+                topic: 'Menyampaikan aspirasi secara terstruktur, persuasif, dan solutif bagi sesama mahasiswa.',
                 photoDataUrl: null,
                 zoom: 100,
                 panX: 0,
@@ -4713,7 +4727,8 @@
                 fileName: 'pemateri_03.tsx',
                 name: 'NAMA PEMATERI 3',
                 title: 'Tech Lead • Komunitas Developer',
-                topic: 'Dari Ilmu Akademik Menjadi Karya Nyata',
+                materiLabel: 'Agent of Changes',
+                topic: 'Membangun kepekaan sosial dan keberanian membawa perubahan positif di lingkungan kampus.',
                 photoDataUrl: null,
                 zoom: 100,
                 panX: 0,
@@ -4725,7 +4740,8 @@
                 fileName: 'pemateri_04.tsx',
                 name: 'NAMA PEMATERI 4',
                 title: 'UI/UX & Product Designer • Alumni HIMA IF',
-                topic: 'Merancang Solusi Kreatif & Kolaboratif di Era Digital',
+                materiLabel: 'Decision Making',
+                topic: 'Mengambil keputusan yang tepat, objektif, dan terukur dalam dinamika organisasi.',
                 photoDataUrl: null,
                 zoom: 100,
                 panX: 0,
@@ -4757,7 +4773,15 @@
                 if (!raw) return;
                 const parsed = JSON.parse(raw);
                 if (Array.isArray(parsed?.slots) && parsed.slots.length > 0) {
-                    speakerSlots = DEFAULT_SPEAKER_SLOTS.map((def, idx) => ({ ...def, ...(parsed.slots[idx] || {}) }));
+                    speakerSlots = DEFAULT_SPEAKER_SLOTS.map((def, idx) => {
+                        const saved = parsed.slots[idx] || {};
+                        const merged = { ...def, ...saved };
+                        if (!saved.materiLabel) merged.materiLabel = def.materiLabel;
+                        if (!saved.topic || LEGACY_SPEAKER_TOPICS.has(String(saved.topic).trim())) {
+                            merged.topic = def.topic;
+                        }
+                        return merged;
+                    });
                 }
                 if (typeof parsed?.activeSlot === 'number' && parsed.activeSlot >= 0 && parsed.activeSlot < DEFAULT_SPEAKER_SLOTS.length) {
                     activeSpeakerSlot = parsed.activeSlot;
@@ -4780,12 +4804,14 @@
         }
 
         function applySpeakerSlotToInputs(idx = activeSpeakerSlot) {
-            const sp = speakerSlots[idx] || DEFAULT_SPEAKER_SLOTS[0];
+            const def = DEFAULT_SPEAKER_SLOTS[idx] || DEFAULT_SPEAKER_SLOTS[0];
+            const sp = speakerSlots[idx] || def;
             const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
             setVal('inSpeakerRole', sp.role);
             setVal('inSpeakerFile', sp.fileName);
             setVal('inSpeakerName', sp.name);
             setVal('inSpeakerTitle', sp.title);
+            setVal('inSpeakerMateriLabel', sp.materiLabel || def.materiLabel);
             setVal('inSpeakerTopic', sp.topic);
             setVal('inSpeakerZoom', sp.zoom ?? 100);
             setVal('inSpeakerPanX', sp.panX ?? 0);
@@ -4820,6 +4846,7 @@
             cur.fileName = val('inSpeakerFile', cur.fileName);
             cur.name = val('inSpeakerName', cur.name);
             cur.title = val('inSpeakerTitle', cur.title);
+            cur.materiLabel = val('inSpeakerMateriLabel', cur.materiLabel);
             cur.topic = val('inSpeakerTopic', cur.topic);
             cur.zoom = Number(val('inSpeakerZoom', 100));
             cur.panX = Number(val('inSpeakerPanX', 0));
@@ -5128,6 +5155,8 @@
                 fileName: (spRaw.fileName || spDef.fileName).trim() || spDef.fileName,
                 name: (spRaw.name || spDef.name).trim().toUpperCase() || spDef.name,
                 title: (spRaw.title || spDef.title).trim() || spDef.title,
+                materiPill: `MATERI 0${activeSpeakerSlot + 1}`,
+                materiLabel: (spRaw.materiLabel || spDef.materiLabel).trim().toUpperCase() || spDef.materiLabel.toUpperCase(),
                 topic: (spRaw.topic || spDef.topic).trim() || spDef.topic,
                 photoDataUrl: spRaw.photoDataUrl || null,
                 zoom: Number(spRaw.zoom ?? 100),
@@ -5715,7 +5744,8 @@
                     spNameEl.style.fontSize = nFs + 'px';
                 }
                 setIf('l4OutSpTitle', E.speaker.title);
-                setIf('l4OutSpFtrEvent', `${E.title} • HIMA IF`);
+                setIf('l4OutSpMateriPill', E.speaker.materiPill);
+                setIf('l4OutSpFtrEvent', `${E.speaker.materiLabel} • HIMA IF`);
                 setIf('l4OutSpTopic', E.speaker.topic);
 
                 const spDotsWrap = document.getElementById('l4SpDots');
@@ -10133,20 +10163,24 @@
                     const fxPad = is11 ? 20 : (is916 ? 26 : 24);
                     const ftrClearRight = is916 ? 132 : (is11 ? 106 : 122);
                     const ftrMaxW = S.cw - fxPad - ftrClearRight;
+                    const matPill = E.speaker.materiPill || 'MATERI 01';
                     const pillFs = 11;
                     const pillFont = `800 ${pillFs}px "JetBrains Mono", monospace`;
                     ctx.font = pillFont;
-                    const mTxtW = ctx.measureText('MATERI').width + 5 * 0.88;
+                    const mTxtW = ctx.measureText(matPill).width + Math.max(0, matPill.length - 1) * 0.88;
                     const mpW = mTxtW + 16;
                     const mpH = 19;
                     const kY = fY + (is11 ? 48 : 54);
                     drawBox(cx0 + fxPad, kY, mpW, mpH, {
                         fill: SPT.matFill, border: SPT.matBorder, borderCol: SPT.matBorderCol, shadow: 0, radius: SPT.matRad
                     });
-                    drawTextTrack('MATERI', cx0 + fxPad + mpW / 2, kY + mpH / 2 + 0.5, pillFont, SPT.matTxt, 0.88, 'center');
+                    drawTextTrack(matPill, cx0 + fxPad + mpW / 2, kY + mpH / 2 + 0.5, pillFont, SPT.matTxt, 0.88, 'center');
+                    const ftrKickerText = `${E.speaker.materiLabel} • HIMA IF`;
+                    const ftrKickerMaxW = Math.max(120, ftrMaxW - mpW - 10);
+                    const ftrKickerFs = computeFitFont(ftrKickerText, 13.5, 9.5, '800', '"Space Grotesk", sans-serif', 0.04, ftrKickerMaxW);
                     ctx.save();
                     ctx.globalAlpha = 0.85;
-                    drawTextTrack(`${E.title} • HIMA IF`, cx0 + fxPad + mpW + 8, kY + mpH / 2 + 0.5, '800 13.5px "Space Grotesk", sans-serif', L.cardText, 0.6, 'left');
+                    drawTextTrack(ftrKickerText, cx0 + fxPad + mpW + 8, kY + mpH / 2 + 0.5, `800 ${ftrKickerFs}px "Space Grotesk", sans-serif`, L.cardText, 0.6, 'left');
                     ctx.restore();
 
                     const tpFs = is916 ? 20 : (is11 ? 15.5 : 18);
