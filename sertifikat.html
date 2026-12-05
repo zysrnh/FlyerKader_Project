@@ -163,6 +163,14 @@
             <!-- 3. KONTEN SERTIFIKAT & PENERIMA -->
             <div class="space-y-2 pt-3 border-t-2 border-white/10">
                 <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#93C5FD] block">3. Konten Sertifikat</span>
+                <div class="bg-[#081426] border border-white/10 p-2 space-y-1.5">
+                    <span class="text-[9px] font-bold uppercase tracking-wider text-[#FCD34D] block">Slot Cepat Pemateri (Auto No &amp; Materi)</span>
+                    <div class="grid grid-cols-3 gap-1">
+                        <button type="button" onclick="applyPemateriSlot(0)" class="px-1.5 py-1 bg-[#162C4E] hover:bg-[#1E5BB0] text-white border border-black text-[9.5px] font-extrabold uppercase cursor-pointer">P1 • Aldo</button>
+                        <button type="button" onclick="applyPemateriSlot(1)" class="px-1.5 py-1 bg-[#162C4E] hover:bg-[#1E5BB0] text-white border border-black text-[9.5px] font-extrabold uppercase cursor-pointer">P2 • Peni</button>
+                        <button type="button" onclick="applyPemateriSlot(2)" class="px-1.5 py-1 bg-[#162C4E] hover:bg-[#1E5BB0] text-white border border-black text-[9.5px] font-extrabold uppercase cursor-pointer">P3 • Raka</button>
+                    </div>
+                </div>
                 <div>
                     <label class="text-[9.5px] font-bold uppercase text-white/70 block mb-1">Nomor Sertifikat</label>
                     <input id="inCertNo" type="text" oninput="onFieldEdit()" class="w-full px-2.5 py-1.5 bg-[#081426] border-2 border-black text-white text-[11px] font-mono font-bold focus:outline-none focus:border-[#FCD34D]">
@@ -362,18 +370,18 @@ const sigImgs = [null, null];
 const PRESETS = {
     pemateri: {
         preset: "pemateri",
-        certNo: "NO: 001/SRT-PMTR/HMIF-LPKIA/XII/2026",
+        certNo: "001/HMIF/XII/2026",
         badge: "SERTIFIKAT PENGHARGAAN",
         headline: "SERTIFIKAT PEMATERI",
-        recipient: "RIZKY PRATAMA, S.KOM., M.T.",
+        recipient: "ALDO FERDIANSYAH",
         bodyText: "Atas kontribusi, dedikasi, dan ilmu yang dibagikan sebagai Pemateri dalam kegiatan Kaderisasi HIMA Informatika 2026 dengan membawakan materi:",
         showTopic: true,
-        topicBox: "“Membangun Kepemimpinan Adaptif & Rekayasa Perangkat Lunak Modern”",
+        topicBox: "“Komunikasi Advokasi”",
         wallWords: "KADERISASI HIMAIF SERTIFIKAT"
     },
     kader: {
         preset: "kader",
-        certNo: "NO: 001/SRT-KDR/HMIF-LPKIA/XII/2026",
+        certNo: "001/HMIF/XII/2026",
         badge: "SERTIFIKAT KELULUSAN",
         headline: "SERTIFIKAT KADER",
         recipient: "NAMA PESERTA KADERISASI",
@@ -383,6 +391,12 @@ const PRESETS = {
         wallWords: "KADERISASI HIMAIF PESERTA"
     }
 };
+
+const PEMATERI_SLOTS = [
+    { certNo: "001/HMIF/XII/2026", recipient: "ALDO FERDIANSYAH", topicBox: "“Komunikasi Advokasi”" },
+    { certNo: "002/HMIF/XII/2026", recipient: "PENI JULIANTI", topicBox: "“Decision Making”" },
+    { certNo: "003/HMIF/XII/2026", recipient: "RAKA MULFAIDZY", topicBox: "“Agent Of Change”" }
+];
 
 const PESERTA_KADER_2026 = [
     { name: "ADE WAHYU RAMDANI", nim: "260414025" },
@@ -2474,6 +2488,18 @@ function loadState() {
         if (parsed && typeof parsed === "object") {
             state = { ...createDefaultState(), ...parsed };
             normalizeKnownSignatories(state);
+            if (
+                state.certNo === "NO: 001/SRT-PMTR/HMIF-LPKIA/XII/2026" ||
+                state.certNo === "NO: 001/SRT-KDR/HMIF-LPKIA/XII/2026"
+            ) {
+                state.certNo = "001/HMIF/XII/2026";
+            }
+            if (state.recipient === "RIZKY PRATAMA, S.KOM., M.T.") {
+                state.recipient = PRESETS.pemateri.recipient;
+            }
+            if (state.topicBox === "“Membangun Kepemimpinan Adaptif & Rekayasa Perangkat Lunak Modern”") {
+                state.topicBox = PRESETS.pemateri.topicBox;
+            }
             if (!Array.isArray(state.logos) || state.logos.length !== 3) {
                 state.logos = [...DEFAULT_LOGOS];
             }
@@ -2550,6 +2576,15 @@ function applyCertPreset(key) {
     const p = PRESETS[key];
     if (!p) return;
     Object.assign(state, p);
+    syncInputsFromState();
+    saveState();
+    renderPreview();
+}
+
+function applyPemateriSlot(idx) {
+    const slot = PEMATERI_SLOTS[idx];
+    if (!slot) return;
+    Object.assign(state, PRESETS.pemateri, slot);
     syncInputsFromState();
     saveState();
     renderPreview();
