@@ -3142,11 +3142,17 @@
             font-family: 'Silkscreen', monospace;
             font-size: 16px;
         }
-        .poster-canvas.layout-1.style-8bit-clean .code-float {
-            font-family: 'Silkscreen', 'VT323', monospace;
+        .poster-canvas.layout-1.style-8bit-clean .code-float,
+        .poster-canvas.layout-1.style-8bit-clean .code-accent,
+        .poster-canvas.layout-3.style-8bit-clean .code-accent,
+        .poster-canvas.layout-4.style-8bit-clean .code-accent,
+        .poster-canvas.layout-5.style-8bit-clean .code-accent {
+            font-family: 'Press Start 2P', 'Silkscreen', monospace;
             color: var(--px-sky);
             opacity: 0.45;
             text-shadow: none;
+            transform: none;
+            font-size: 24px;
         }
 
         /* Layout 1 — 8-Bit Dark */
@@ -3267,11 +3273,17 @@
             font-family: 'Silkscreen', monospace;
             font-size: 16px;
         }
-        .poster-canvas.layout-1.style-8bit-dark .code-float {
-            font-family: 'Silkscreen', 'VT323', monospace;
+        .poster-canvas.layout-1.style-8bit-dark .code-float,
+        .poster-canvas.layout-1.style-8bit-dark .code-accent,
+        .poster-canvas.layout-3.style-8bit-dark .code-accent,
+        .poster-canvas.layout-4.style-8bit-dark .code-accent,
+        .poster-canvas.layout-5.style-8bit-dark .code-accent {
+            font-family: 'Press Start 2P', 'Silkscreen', monospace;
             color: var(--px-sky);
             opacity: 0.45;
             text-shadow: none;
+            transform: none;
+            font-size: 24px;
         }
 
         /* Layout 1 Live Report — 8-Bit Clean & 8-Bit Dark */
@@ -5796,6 +5808,12 @@
 
         function syncAllDom() {
             const E = getEffectiveContent();
+            const is8bMode = (currentStyle === '8bit-clean' || currentStyle === '8bit-dark');
+            const gameOrnMap = { '>_': '1UP', '</>': '[A]', '{ }': '+*+', '[ ]': '[B]', '//': 'XP+', '01;': 'P1' };
+            document.querySelectorAll('.code-accent').forEach((el) => {
+                if (!el.dataset.codeOrig) el.dataset.codeOrig = el.textContent.trim();
+                el.textContent = is8bMode ? (gameOrnMap[el.dataset.codeOrig] || '+*+') : el.dataset.codeOrig;
+            });
             const canvas = document.getElementById('posterCanvas');
             if (canvas) {
                 canvas.classList.toggle('mode-coming-soon', E.isCS);
@@ -5933,13 +5951,20 @@
                     }
                 });
 
-                // Sync Tech Sparkle Colors
+                // Sync Tech Sparkle Colors & Live Report 8-Bit Ornaments
+                const lrPropEl = document.querySelector('.l1-lr-code-prop');
+                if (lrPropEl) lrPropEl.textContent = is8bMode ? 'P1_LIVE' : '</> IF_LIVE';
+
                 const sm = document.getElementById('l1LrStarMain');
                 const ss = document.getElementById('l1LrStarSub');
                 const c01 = document.getElementById('l1LrCode01');
                 if (sm) { sm.setAttribute('fill', pal.starFill); sm.setAttribute('stroke', pal.starStroke); }
                 if (ss) ss.setAttribute('fill', pal.starSub);
-                if (c01) { c01.setAttribute('fill', pal.codeCol); c01.setAttribute('stroke', currentStyle === 'dark-code' ? '#091529' : '#FFFFFF'); }
+                if (c01) {
+                    c01.textContent = is8bMode ? '1UP' : '01;';
+                    c01.setAttribute('fill', pal.codeCol);
+                    c01.setAttribute('stroke', (currentStyle === 'dark-code' || currentStyle === '8bit-dark') ? '#07142E' : '#FFFFFF');
+                }
 
                 // Dynamic Theme Display Font for Topic Headline (strict 640px/560px safe box)
                 const hBase = sp.is916 ? pal.headBase916 : (sp.is11 ? pal.headBase11 : pal.headBase45);
@@ -7134,9 +7159,9 @@
                     logoFill: '#FFFFFF', logoBorder: 2, logoBorderCol: '#1E5BB8', logoShadow: 4, logoRad: 0,
                     hdrTitle: '#0B1F4A', hdrSub: '#1E5BB8',
                     accents: [
-                        ['>_', '#4A90E2', 'rgba(74,144,226,0.20)'], ['</>', '#0B1F4A', 'rgba(11,31,74,0.16)'],
-                        ['{ }', '#4A90E2', 'rgba(74,144,226,0.20)'], ['[ ]', '#0B1F4A', 'rgba(11,31,74,0.16)'],
-                        ['//', '#4A90E2', 'rgba(74,144,226,0.20)'], ['01;', '#0B1F4A', 'rgba(11,31,74,0.16)']
+                        ['1UP', '#4A90E2', 'rgba(74,144,226,0.20)'], ['[A]', '#0B1F4A', 'rgba(11,31,74,0.16)'],
+                        ['+*+', '#F5C542', 'rgba(245,197,66,0.20)'], ['[B]', '#0B1F4A', 'rgba(11,31,74,0.16)'],
+                        ['XP+', '#4A90E2', 'rgba(74,144,226,0.20)'], ['P1', '#0B1F4A', 'rgba(11,31,74,0.16)']
                     ],
                     cdFill: '#0B1F4A', cdText: '#F5C542', cdBorder: 3, cdBorderCol: '#0B1F4A', cdShadow: 4, cdRad: 0, cdRot: 0,
                     cdFontName: '"Press Start 2P", "Silkscreen", monospace',
@@ -7160,9 +7185,9 @@
                     logoFill: '#FFFFFF', logoBorder: 2, logoBorderCol: '#4A90E2', logoShadow: 4, logoRad: 0,
                     hdrTitle: '#FFFFFF', hdrSub: '#F5C542',
                     accents: [
-                        ['>_', '#4A90E2', 'rgba(74,144,226,0.25)'], ['</>', '#F5C542', 'rgba(245,197,66,0.22)'],
-                        ['{ }', '#4A90E2', 'rgba(74,144,226,0.25)'], ['[ ]', '#4A90E2', 'rgba(74,144,226,0.25)'],
-                        ['//', '#4A90E2', 'rgba(0,0,0,0)'], ['01;', '#F5C542', 'rgba(245,197,66,0.22)']
+                        ['1UP', '#4A90E2', 'rgba(74,144,226,0.25)'], ['[A]', '#F5C542', 'rgba(245,197,66,0.22)'],
+                        ['+*+', '#F5C542', 'rgba(245,197,66,0.25)'], ['[B]', '#4A90E2', 'rgba(74,144,226,0.25)'],
+                        ['XP+', '#4A90E2', 'rgba(0,0,0,0)'], ['P1', '#F5C542', 'rgba(245,197,66,0.22)']
                     ],
                     cdFill: '#1E5BB8', cdText: '#FFFFFF', cdBorder: 3, cdBorderCol: '#FFFFFF', cdShadow: 4, cdRad: 0, cdRot: 0,
                     cdFontName: '"Press Start 2P", "Silkscreen", monospace',
@@ -7620,7 +7645,7 @@
                 ctx.translate(sp.is11 ? 12 : 16, topicCY - 12);
                 ctx.scale(cpScale, cpScale);
                 ctx.rotate((-7 * Math.PI) / 180);
-                const cpTxt = '</> IF_LIVE';
+                const cpTxt = (currentStyle === '8bit-clean' || currentStyle === '8bit-dark') ? 'P1_LIVE' : '</> IF_LIVE';
                 ctx.font = '800 16px "JetBrains Mono", monospace';
                 const cpW = ctx.measureText(cpTxt).width + 24;
                 const cpH = 34;
