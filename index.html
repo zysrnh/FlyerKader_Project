@@ -2955,6 +2955,130 @@
         .builder-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
         .builder-scroll::-webkit-scrollbar-track { background: #0B192E; }
         .builder-scroll::-webkit-scrollbar-thumb { background: #2A82C6; }
+
+        /* ========================================================= */
+        /* TEMA 5 & 6: 8-BIT CLEAN (TERANG) & 8-BIT DARK (RETRO)      */
+        /* Tipis-tipis clean, grid pixel halus, border kotak tegas   */
+        /* ========================================================= */
+        .poster-canvas.style-8bit-clean {
+            background-color: #F8FAFC;
+            background-image:
+                linear-gradient(rgba(71, 140, 191, 0.10) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(71, 140, 191, 0.10) 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: #14243B;
+        }
+        .poster-canvas.style-8bit-dark {
+            background-color: #0B1524;
+            background-image:
+                linear-gradient(rgba(71, 140, 191, 0.14) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(71, 140, 191, 0.14) 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: #F8FAFC;
+        }
+
+        /* Layout 1 — 8-Bit Clean */
+        .layout-1.style-8bit-clean .hdr-box,
+        .layout-1.style-8bit-clean .sched-date-card,
+        .layout-1.style-8bit-clean .sched-bot-cell {
+            background: #FFFFFF;
+            border: 2.5px solid #14243B !important;
+            border-radius: 0 !important;
+            box-shadow: 4px 4px 0 #478CBF !important;
+        }
+        .layout-1.style-8bit-clean .hdr-logo { border: 2px solid #478CBF !important; border-radius: 0 !important; box-shadow: 2px 2px 0 #14243B !important; }
+        .layout-1.style-8bit-clean .hdr-title { color: #14243B !important; }
+        .layout-1.style-8bit-clean .hdr-sub { color: #478CBF !important; font-family: 'Silkscreen', monospace !important; }
+        .layout-1.style-8bit-clean .hero-countdown { background: #14243B !important; color: #FCD34D !important; border: 2.5px solid #14243B !important; border-radius: 0 !important; box-shadow: 4px 4px 0 #478CBF !important; font-family: 'Silkscreen', monospace !important; letter-spacing: 0.10em !important; }
+        .layout-1.style-8bit-clean .hero-menuju { background: #FFFFFF !important; color: #478CBF !important; border: 2px solid #14243B !important; border-radius: 0 !important; box-shadow: 3px 3px 0 #14243B !important; font-family: 'Silkscreen', monospace !important; }
+        .layout-1.style-8bit-clean .hero-card { background: #FFFFFF !important; border: 3px solid #14243B !important; border-radius: 0 !important; box-shadow: 6px 6px 0 #478CBF !important; }
+        .layout-1.style-8bit-clean .hero-stamp { background: #478CBF !important; color: #FFFFFF !important; border: 2.5px solid #14243B !important; border-radius: 0 !important; box-shadow: 4px 4px 0 #14243B !important; }
+        .layout-1.style-8bit-clean .sched-num-badge { background: #FCD34D !important; color: #14243B !important; border: 2px solid #14243B !important; border-radius: 0 !important; box-shadow: 2px 2px 0 #14243B !important; font-family: 'Silkscreen', monospace !important; }
+        .layout-1.style-8bit-clean .sched-label { color: #478CBF !important; font-family: 'Silkscreen', monospace !important; }
+        .layout-1.style-8bit-clean .sched-date,
+        .layout-1.style-8bit-clean .sched-val { color: #14243B !important; }
+        .layout-1.style-8bit-clean .cta-pill { background: #14243B !important; color: #FFFFFF !important; border: 2.5px solid #14243B !important; border-radius: 0 !important; box-shadow: 4px 4px 0 #478CBF !important; }
+        .layout-1.style-8bit-clean .code-float { font-family: 'Silkscreen', monospace !important; color: #478CBF !important; opacity: 0.55; }
+
+        /* Layout 1 — 8-Bit Dark */
+        .layout-1.style-8bit-dark .hdr-box,
+        .layout-1.style-8bit-dark .sched-date-card,
+        .layout-1.style-8bit-dark .sched-bot-cell {
+            background: #12233B !important;
+            border: 2.5px solid #478CBF !important;
+            border-radius: 0 !important;
+            box-shadow: 4px 4px 0 #050B14 !important;
+        }
+        .layout-1.style-8bit-dark .hdr-logo { border: 2px solid #478CBF !important; border-radius: 0 !important; background: #FFFFFF; }
+        .layout-1.style-8bit-dark .hdr-title { color: #FFFFFF !important; }
+        .layout-1.style-8bit-dark .hdr-sub { color: #FCD34D !important; font-family: 'Silkscreen', monospace !important; }
+        .layout-1.style-8bit-dark .hero-countdown { background: #478CBF !important; color: #FFFFFF !important; border: 2.5px solid #FFFFFF !important; border-radius: 0 !important; box-shadow: 4px 4px 0 #000000 !important; font-family: 'Silkscreen', monospace !important; letter-spacing: 0.10em !important; }
+        .layout-1.style-8bit-dark .hero-menuju { background: #0B1524 !important; color: #FCD34D !important; border: 2px solid #478CBF !important; border-radius: 0 !important; box-shadow: 3px 3px 0 #000000 !important; font-family: 'Silkscreen', monospace !important; }
+        .layout-1.style-8bit-dark .hero-card { background: #12233B !important; border: 3px solid #478CBF !important; border-radius: 0 !important; box-shadow: 6px 6px 0 #050B14 !important; }
+        .layout-1.style-8bit-dark .hero-stamp { background: #FCD34D !important; color: #0B1524 !important; border: 2.5px solid #000000 !important; border-radius: 0 !important; box-shadow: 4px 4px 0 #478CBF !important; }
+        .layout-1.style-8bit-dark .sched-num-badge { background: #FCD34D !important; color: #0B1524 !important; border: 2px solid #000000 !important; border-radius: 0 !important; font-family: 'Silkscreen', monospace !important; }
+        .layout-1.style-8bit-dark .sched-label { color: #7DD3FC !important; font-family: 'Silkscreen', monospace !important; }
+        .layout-1.style-8bit-dark .sched-date,
+        .layout-1.style-8bit-dark .sched-val { color: #FFFFFF !important; }
+        .layout-1.style-8bit-dark .cta-pill { background: #478CBF !important; color: #FFFFFF !important; border: 2.5px solid #FFFFFF !important; border-radius: 0 !important; box-shadow: 4px 4px 0 #000000 !important; }
+        .layout-1.style-8bit-dark .code-float { font-family: 'Silkscreen', monospace !important; color: #478CBF !important; opacity: 0.55; }
+
+        /* Layout 2 — 8-Bit Clean & 8-Bit Dark */
+        .layout-2.style-8bit-clean .l2-bg-row { color: rgba(71, 140, 191, 0.08); font-family: 'Silkscreen', monospace; }
+        .layout-2.style-8bit-clean .l2-star-poly { fill: #478CBF; stroke: #14243B; stroke-width: 3.5; }
+        .layout-2.style-8bit-clean .l2-logo-box { background: #FFFFFF; border: 2px solid #14243B; border-radius: 0; box-shadow: 2px 2px 0 #478CBF; }
+        .layout-2.style-8bit-clean .l2-window { background: #FFFFFF; border: 3px solid #14243B; border-radius: 0; box-shadow: 6px 6px 0 #478CBF; }
+        .layout-2.style-8bit-clean .l2-titlebar { background: #14243B; border-bottom: 2.5px solid #14243B; }
+        .layout-2.style-8bit-clean .l2-hdr-title { color: #FFFFFF; }
+        .layout-2.style-8bit-clean .l2-hdr-sub { color: #FCD34D; font-family: 'Silkscreen', monospace; }
+        .layout-2.style-8bit-clean .l2-sticker-top { background: #478CBF; color: #FFFFFF; border: 2.5px solid #14243B; border-radius: 0; box-shadow: 4px 4px 0 #14243B; }
+        .layout-2.style-8bit-clean .l2-sticker-stamp { background: #FCD34D; color: #14243B; border: 2.5px solid #14243B; border-radius: 0; box-shadow: 4px 4px 0 #14243B; }
+        .layout-2.style-8bit-clean .l2-ig-sticker { background: #FFFFFF; color: #14243B; border: 2.5px solid #14243B; border-radius: 0; box-shadow: 4px 4px 0 #478CBF; }
+
+        .layout-2.style-8bit-dark .l2-bg-row { color: rgba(71, 140, 191, 0.10); font-family: 'Silkscreen', monospace; }
+        .layout-2.style-8bit-dark .l2-star-poly { fill: #FCD34D; stroke: #0B1524; stroke-width: 3.5; }
+        .layout-2.style-8bit-dark .l2-logo-box { background: #FFFFFF; border: 2px solid #478CBF; border-radius: 0; }
+        .layout-2.style-8bit-dark .l2-window { background: #12233B; border: 3px solid #478CBF; border-radius: 0; box-shadow: 6px 6px 0 #050B14; }
+        .layout-2.style-8bit-dark .l2-titlebar { background: #0B1524; border-bottom: 2.5px solid #478CBF; }
+        .layout-2.style-8bit-dark .l2-hdr-title { color: #FFFFFF; }
+        .layout-2.style-8bit-dark .l2-hdr-sub { color: #7DD3FC; font-family: 'Silkscreen', monospace; }
+        .layout-2.style-8bit-dark .l2-sticker-top { background: #478CBF; color: #FFFFFF; border: 2.5px solid #FFFFFF; border-radius: 0; box-shadow: 4px 4px 0 #000000; }
+        .layout-2.style-8bit-dark .l2-sticker-stamp { background: #FCD34D; color: #0B1524; border: 2.5px solid #000000; border-radius: 0; box-shadow: 4px 4px 0 #478CBF; }
+        .layout-2.style-8bit-dark .l2-ig-sticker { background: #12233B; color: #FFFFFF; border: 2.5px solid #478CBF; border-radius: 0; box-shadow: 4px 4px 0 #000000; }
+
+        /* Layout 3 — 8-Bit Clean & 8-Bit Dark */
+        .layout-3.style-8bit-clean .l3-line-stroke { stroke: rgba(71, 140, 191, 0.35); stroke-dasharray: 6 6; }
+        .layout-3.style-8bit-clean .l3-org-pill,
+        .layout-3.style-8bit-clean .l3-foot-chip { background: #FFFFFF; border: 2px solid #14243B; border-radius: 0; box-shadow: 3px 3px 0 #478CBF; color: #14243B; }
+        .layout-3.style-8bit-clean .l3-card { background: #FFFFFF; border: 3px solid #14243B; border-radius: 0; box-shadow: 6px 6px 0 #478CBF; }
+        .layout-3.style-8bit-clean .l3-badge { background: #478CBF; color: #FFFFFF; border: 2px solid #14243B; border-radius: 0; font-family: 'Silkscreen', monospace; }
+        .layout-3.style-8bit-clean .l3-stamp { background: #FCD34D; color: #14243B; border: 2px solid #14243B; border-radius: 0; }
+
+        .layout-3.style-8bit-dark .l3-line-stroke { stroke: rgba(71, 140, 191, 0.45); stroke-dasharray: 6 6; }
+        .layout-3.style-8bit-dark .l3-org-pill,
+        .layout-3.style-8bit-dark .l3-foot-chip { background: #12233B; border: 2px solid #478CBF; border-radius: 0; box-shadow: 3px 3px 0 #050B14; color: #FFFFFF; }
+        .layout-3.style-8bit-dark .l3-card { background: #12233B; border: 3px solid #478CBF; border-radius: 0; box-shadow: 6px 6px 0 #050B14; color: #FFFFFF; }
+        .layout-3.style-8bit-dark .l3-badge { background: #478CBF; color: #FFFFFF; border: 2px solid #FFFFFF; border-radius: 0; font-family: 'Silkscreen', monospace; }
+        .layout-3.style-8bit-dark .l3-stamp { background: #FCD34D; color: #0B1524; border: 2px solid #000000; border-radius: 0; }
+
+        /* Layout 4 — 8-Bit Clean & 8-Bit Dark */
+        .layout-4.style-8bit-clean .l4-card-main { background: #FFFFFF; border: 3px solid #14243B; border-radius: 0; box-shadow: 6px 6px 0 #478CBF; }
+        .layout-4.style-8bit-clean .l4-card-back { background: #DBEAFE; border: 2.5px solid #478CBF; border-radius: 0; }
+        .layout-4.style-8bit-clean .l4-topbar { background: #14243B; color: #FFFFFF; border-bottom: 2.5px solid #14243B; }
+        .layout-4.style-8bit-clean .l4-pill-cd { background: #FCD34D; color: #14243B; border: 2px solid #14243B; border-radius: 0; font-family: 'Silkscreen', monospace; }
+        .layout-4.style-8bit-clean .l4-pill-stamp { background: #478CBF; color: #FFFFFF; border: 2px solid #14243B; border-radius: 0; }
+
+        .layout-4.style-8bit-dark .l4-card-main { background: #12233B; border: 3px solid #478CBF; border-radius: 0; box-shadow: 6px 6px 0 #050B14; color: #FFFFFF; }
+        .layout-4.style-8bit-dark .l4-card-back { background: #0E1C30; border: 2.5px solid #478CBF; border-radius: 0; }
+        .layout-4.style-8bit-dark .l4-topbar { background: #0B1524; color: #7DD3FC; border-bottom: 2.5px solid #478CBF; }
+        .layout-4.style-8bit-dark .l4-pill-cd { background: #FCD34D; color: #0B1524; border: 2px solid #000000; border-radius: 0; font-family: 'Silkscreen', monospace; }
+        .layout-4.style-8bit-dark .l4-pill-stamp { background: #478CBF; color: #FFFFFF; border: 2px solid #FFFFFF; border-radius: 0; }
+
+        /* Layout 5 — 8-Bit Clean & 8-Bit Dark */
+        .layout-5.style-8bit-clean .l5-note-card { background: #FFFFFF; border: 3px solid #14243B; border-radius: 0; box-shadow: 6px 6px 0 #478CBF; }
+        .layout-5.style-8bit-clean .l5-pill { background: #478CBF; color: #FFFFFF; border: 2px solid #14243B; border-radius: 0; font-family: 'Silkscreen', monospace; }
+        .layout-5.style-8bit-dark .l5-note-card { background: #12233B; border: 3px solid #478CBF; border-radius: 0; box-shadow: 6px 6px 0 #050B14; color: #FFFFFF; }
+        .layout-5.style-8bit-dark .l5-pill { background: #FCD34D; color: #0B1524; border: 2px solid #000000; border-radius: 0; font-family: 'Silkscreen', monospace; }
     </style>
 </head>
 <body class="h-screen overflow-hidden bg-[#081426] text-white flex">
@@ -3061,6 +3185,22 @@
                             <span class="w-3.5 h-3.5 bg-[#FDD34D] border border-black inline-block"></span>
                         </span>
                     </button>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="setStyle('8bit-clean')" id="btn-style-8bit-clean" class="btn-brutal w-full px-2.5 py-2 bg-[#162C4E] text-white border-2 border-black shadow-[3px_3px_0_#000000] flex items-center justify-between cursor-pointer">
+                            <span class="text-[11px] font-extrabold uppercase">8-Bit Clean</span>
+                            <span class="flex items-center gap-0.5">
+                                <span class="w-3 h-3 bg-[#F8FAFC] border border-black inline-block"></span>
+                                <span class="w-3 h-3 bg-[#478CBF] border border-black inline-block"></span>
+                            </span>
+                        </button>
+                        <button type="button" onclick="setStyle('8bit-dark')" id="btn-style-8bit-dark" class="btn-brutal w-full px-2.5 py-2 bg-[#162C4E] text-white border-2 border-black shadow-[3px_3px_0_#000000] flex items-center justify-between cursor-pointer">
+                            <span class="text-[11px] font-extrabold uppercase">8-Bit Dark</span>
+                            <span class="flex items-center gap-0.5">
+                                <span class="w-3 h-3 bg-[#0B1524] border border-white/50 inline-block"></span>
+                                <span class="w-3 h-3 bg-[#478CBF] border border-black inline-block"></span>
+                            </span>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -3088,6 +3228,12 @@
                 <div class="flex items-center justify-between">
                     <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#93C5FD]">3. Countdown &amp; Konten</span>
                     <span id="lblActiveMode" class="text-[10px] font-code text-[#FCD34D]">countdown</span>
+                </div>
+
+                <!-- Preset Event Cepat -->
+                <div class="grid grid-cols-2 gap-1.5">
+                    <button type="button" onclick="applyEventPreset('kaderisasi')" id="btn-ev-kaderisasi" class="btn-brutal py-1.5 bg-[#FCD34D] text-black border-2 border-black text-[10px] font-extrabold uppercase shadow-[2px_2px_0_#000000] cursor-pointer">Kaderisasi</button>
+                    <button type="button" onclick="applyEventPreset('godot')" id="btn-ev-godot" class="btn-brutal py-1.5 bg-[#162C4E] text-[#7DD3FC] border-2 border-black text-[10px] font-extrabold uppercase shadow-[2px_2px_0_#000000] cursor-pointer">Workshop Godot</button>
                 </div>
 
                 <div class="space-y-1.5">
@@ -5308,6 +5454,24 @@
                     starFill: '#FDD34D', starStroke: '#12305A', starSub: '#FFFFFF', codeCol: '#FDD34D',
                     winFill: '#FDD34D', winTxt: '#12305A', winBorder: null, winDots: ['#CA2C2A', '#12305A', '#FFFFFF'],
                     codeBg: '#FDD34D', codeTxt: '#12305A', codeBorder: '#FFFFFF', tape: 'rgba(253, 211, 77, 0.78)'
+                },
+                // 8-Bit Clean (Light Godot Pixel)
+                '8bit-clean': {
+                    rip: '#E2E8F0', stroke: '#14243B', shd: '#478CBF', tagFill: '#FFFFFF', tagStroke: '#14243B', badgeSW: 10, dot: '#478CBF',
+                    badgeFont: '"Silkscreen", monospace', badgeWeight: '700', badgeBase916: 36, badgeBase45: 32, badgeBase11: 28, badgeItalic: false,
+                    headFont: '"Silkscreen", "Space Grotesk", sans-serif', headWeight: '700', headBase916: 54, headBase45: 48, headBase11: 40, headTrack: 0.02, headSW: 12,
+                    starFill: '#478CBF', starStroke: '#14243B', starSub: '#FCD34D', codeCol: '#478CBF',
+                    winFill: '#14243B', winTxt: '#FFFFFF', winBorder: '#14243B', winDots: ['#FCD34D', '#478CBF', '#FFFFFF'],
+                    codeBg: '#14243B', codeTxt: '#FCD34D', codeBorder: '#478CBF', tape: 'rgba(71, 140, 191, 0.45)'
+                },
+                // 8-Bit Dark (Retro Godot Pixel)
+                '8bit-dark': {
+                    rip: '#12233B', stroke: '#0B1524', shd: '#478CBF', tagFill: '#12233B', tagStroke: '#478CBF', badgeSW: 10, dot: '#FCD34D',
+                    badgeFont: '"Silkscreen", monospace', badgeWeight: '700', badgeBase916: 36, badgeBase45: 32, badgeBase11: 28, badgeItalic: false,
+                    headFont: '"Silkscreen", "Space Grotesk", sans-serif', headWeight: '700', headBase916: 54, headBase45: 48, headBase11: 40, headTrack: 0.02, headSW: 12,
+                    starFill: '#FCD34D', starStroke: '#0B1524', starSub: '#478CBF', codeCol: '#7DD3FC',
+                    winFill: '#0B1524', winTxt: '#FCD34D', winBorder: '#478CBF', winDots: ['#EF4444', '#FCD34D', '#478CBF'],
+                    codeBg: '#0B1524', codeTxt: '#7DD3FC', codeBorder: '#478CBF', tape: 'rgba(71, 140, 191, 0.45)'
                 }
             }[styleName] || {
                 rip: '#E2E8F0', stroke: '#16488E', shd: '#000000', tagFill: '#FFFFFF', tagStroke: '#16488E', badgeSW: 11, dot: '#EF4444',
@@ -6184,14 +6348,38 @@
             applyScale();
         }
 
+        function applyEventPreset(evKey) {
+            const stampEl = document.getElementById('inStamp');
+            const liveTopicEl = document.getElementById('inLiveTopic');
+            const l3SubEl = document.getElementById('l3OutSubTitle');
+            const btnK = document.getElementById('btn-ev-kaderisasi');
+            const btnG = document.getElementById('btn-ev-godot');
+
+            if (evKey === 'godot') {
+                if (stampEl) stampEl.value = 'WORKSHOP GODOT';
+                if (liveTopicEl && liveTopicEl.value.trim().toUpperCase() === 'KADERISASI') {
+                    liveTopicEl.value = 'OPENING CEREMONY';
+                }
+                if (l3SubEl) l3SubEl.textContent = 'Workshop Godot';
+                if (btnG) { btnG.classList.remove('bg-[#162C4E]', 'text-[#7DD3FC]'); btnG.classList.add('bg-[#FCD34D]', 'text-black'); }
+                if (btnK) { btnK.classList.remove('bg-[#FCD34D]', 'text-black'); btnK.classList.add('bg-[#162C4E]', 'text-white'); }
+            } else {
+                if (stampEl) stampEl.value = 'KADERISASI';
+                if (l3SubEl) l3SubEl.textContent = 'Kaderisasi';
+                if (btnK) { btnK.classList.remove('bg-[#162C4E]', 'text-white'); btnK.classList.add('bg-[#FCD34D]', 'text-black'); }
+                if (btnG) { btnG.classList.remove('bg-[#FCD34D]', 'text-black'); btnG.classList.add('bg-[#162C4E]', 'text-[#7DD3FC]'); }
+            }
+            syncAllDom();
+        }
+
         function setStyle(styleName) {
             currentStyle = styleName;
             const canvas = document.getElementById('posterCanvas');
-            canvas.classList.remove('style-neubrutalism', 'style-glass', 'style-dark-code', 'style-modern');
+            canvas.classList.remove('style-neubrutalism', 'style-glass', 'style-dark-code', 'style-modern', 'style-8bit-clean', 'style-8bit-dark');
             canvas.classList.add('style-' + styleName);
             document.getElementById('lblActiveStyle').textContent = styleName;
 
-            ['neubrutalism', 'glass', 'dark-code', 'modern'].forEach((s) => {
+            ['neubrutalism', 'glass', 'dark-code', 'modern', '8bit-clean', '8bit-dark'].forEach((s) => {
                 const btn = document.getElementById('btn-style-' + s);
                 if (!btn) return;
                 if (s === styleName) {
@@ -6225,17 +6413,17 @@
                     svgMain.setAttribute('stroke', 'rgba(255, 255, 255, 0.90)');
                     svgMain.setAttribute('stroke-width', '5');
                     svgMain.style.filter = 'drop-shadow(0 4px 10px rgba(15, 23, 42, 0.22))';
-                } else if (styleName === 'dark-code') {
+                } else if (styleName === 'dark-code' || styleName === '8bit-dark') {
                     svgShadow.setAttribute('x', baseX);
                     svgShadow.setAttribute('y', baseY);
                     svgShadow.style.opacity = '';
                     svgShadow.style.filter = '';
-                    svgShadow.setAttribute('fill', '#EF4444');
+                    svgShadow.setAttribute('fill', styleName === '8bit-dark' ? '#478CBF' : '#EF4444');
                     svgShadow.setAttribute('stroke', '#000000');
-                    svgShadow.setAttribute('stroke-width', '22');
+                    svgShadow.setAttribute('stroke-width', '20');
                     svgMain.setAttribute('fill', '#FCD34D');
                     svgMain.setAttribute('stroke', '#060D1A');
-                    svgMain.setAttribute('stroke-width', '16');
+                    svgMain.setAttribute('stroke-width', '14');
                     svgMain.style.filter = '';
                 } else if (styleName === 'modern') {
                     svgShadow.setAttribute('x', centerX + 10);
@@ -6248,6 +6436,18 @@
                     svgMain.setAttribute('fill', '#FFFFFF');
                     svgMain.setAttribute('stroke', 'none');
                     svgMain.setAttribute('stroke-width', '0');
+                    svgMain.style.filter = '';
+                } else if (styleName === '8bit-clean') {
+                    svgShadow.setAttribute('x', baseX - 2);
+                    svgShadow.setAttribute('y', baseY - 2);
+                    svgShadow.style.opacity = '';
+                    svgShadow.style.filter = '';
+                    svgShadow.setAttribute('fill', '#14243B');
+                    svgShadow.setAttribute('stroke', '#14243B');
+                    svgShadow.setAttribute('stroke-width', '18');
+                    svgMain.setAttribute('fill', '#478CBF');
+                    svgMain.setAttribute('stroke', '#14243B');
+                    svgMain.setAttribute('stroke-width', '12');
                     svgMain.style.filter = '';
                 } else {
                     svgShadow.setAttribute('x', baseX);
@@ -6616,6 +6816,58 @@
                     ctaFill: { dir: 'vert', stops: [[0, '#2563EB'], [1, '#1E3A8A']] },
                     ctaText: '#FFFFFF', ctaBorder: 1.5, ctaBorderCol: 'rgba(255,255,255,0.82)', ctaShadow: 0, ctaRad: 14, ctaDot: '#EF4444', ctaDotBorderCol: 'rgba(255,255,255,0.85)', ctaDotRad: 99,
                     softShadow: true, softShadowColor: 'rgba(30, 64, 175, 0.16)', innerHighlight: true
+                },
+                '8bit-clean': {
+                    bg: '#F8FAFC', pixelGrid: 'rgba(71, 140, 191, 0.12)', dot: 'rgba(71, 140, 191, 0.18)',
+                    hdrFill: '#FFFFFF', hdrBorder: 2.5, hdrBorderCol: '#14243B', hdrShadow: 4, hdrRad: 0,
+                    logoFill: '#FFFFFF', logoBorder: 2, logoBorderCol: '#478CBF', logoShadow: 2, logoRad: 0,
+                    hdrTitle: '#14243B', hdrSub: '#478CBF',
+                    accents: [
+                        ['>_', '#478CBF', 'rgba(71,140,191,0.22)'], ['</>', '#14243B', 'rgba(20,36,59,0.16)'],
+                        ['{ }', '#478CBF', 'rgba(71,140,191,0.20)'], ['[ ]', '#14243B', 'rgba(20,36,59,0.16)'],
+                        ['//', '#478CBF', 'rgba(71,140,191,0.18)'], ['01;', '#14243B', 'rgba(20,36,59,0.16)']
+                    ],
+                    cdFill: '#14243B', cdText: '#FCD34D', cdBorder: 2.5, cdBorderCol: '#14243B', cdShadow: 4, cdRad: 0, cdRot: 0,
+                    cdFontName: '"Silkscreen", monospace',
+                    mnFill: '#FFFFFF', mnText: '#478CBF', mnBorder: 2, mnBorderCol: '#14243B', mnShadow: 3, mnRad: 0, mnRot: 0,
+                    cardFill: '#FFFFFF', cardBorder: 3, cardBorderCol: '#14243B', cardShadow: 6, cardRad: 0, cardGrid: 'rgba(71,140,191,0.08)',
+                    winDots: ['#FCD34D', '#478CBF', '#14243B'], winDotRad: 0, winDotBorder: 1.5,
+                    heroShadowFill: '#14243B', heroShadowStroke: '#14243B', heroShadowSW: 18, heroShadowOff: 10,
+                    heroMainFill: '#478CBF', heroMainStroke: '#14243B', heroMainSW: 12,
+                    stFill: '#478CBF', stText: '#FFFFFF', stBorder: 2.5, stBorderCol: '#14243B', stShadow: 4, stRad: 0,
+                    schedFill: '#FFFFFF', schedBorder: 2.5, schedBorderCol: '#14243B', schedShadow: 4, schedRad: 0,
+                    numFill: '#FCD34D', numText: '#14243B', numBorder: 2, numShadow: 2, numTextShadow: null, numRad: 0,
+                    lblCol: '#478CBF', dateCol: '#14243B', valCol: '#14243B',
+                    iconTimeFill: '#14243B', iconTimeCol: '#FCD34D', iconTimeBorder: 2, iconTimeBorderCol: '#14243B', iconTimeShadow: 2, iconRad: 0,
+                    iconLocFill: '#478CBF', iconLocCol: '#FFFFFF', iconLocBorder: 2, iconLocBorderCol: '#14243B', iconLocShadow: 2,
+                    ctaFill: '#14243B', ctaText: '#FFFFFF', ctaBorder: 2.5, ctaBorderCol: '#14243B', ctaShadow: 4, ctaRad: 0, ctaDot: '#FCD34D', ctaDotBorderCol: '#14243B',
+                    softShadow: false
+                },
+                '8bit-dark': {
+                    bg: '#0B1524', pixelGrid: 'rgba(71, 140, 191, 0.16)', dot: 'rgba(71, 140, 191, 0.22)',
+                    hdrFill: '#12233B', hdrBorder: 2.5, hdrBorderCol: '#478CBF', hdrShadow: 4, hdrRad: 0,
+                    logoFill: '#FFFFFF', logoBorder: 2, logoBorderCol: '#478CBF', logoShadow: 2, logoRad: 0,
+                    hdrTitle: '#FFFFFF', hdrSub: '#FCD34D',
+                    accents: [
+                        ['>_', '#478CBF', 'rgba(71,140,191,0.28)'], ['</>', '#FCD34D', 'rgba(252,211,77,0.22)'],
+                        ['{ }', '#7DD3FC', 'rgba(125,211,252,0.24)'], ['[ ]', '#478CBF', 'rgba(71,140,191,0.24)'],
+                        ['//', '#7DD3FC', 'rgba(0,0,0,0)'], ['01;', '#FCD34D', 'rgba(252,211,77,0.22)']
+                    ],
+                    cdFill: '#478CBF', cdText: '#FFFFFF', cdBorder: 2.5, cdBorderCol: '#FFFFFF', cdShadow: 4, cdRad: 0, cdRot: 0,
+                    cdFontName: '"Silkscreen", monospace',
+                    mnFill: '#0B1524', mnText: '#FCD34D', mnBorder: 2, mnBorderCol: '#478CBF', mnShadow: 3, mnRad: 0, mnRot: 0,
+                    cardFill: '#12233B', cardBorder: 3, cardBorderCol: '#478CBF', cardShadow: 6, cardRad: 0, cardGrid: 'rgba(71,140,191,0.10)',
+                    winDots: ['#EF4444', '#FCD34D', '#478CBF'], winDotRad: 0, winDotBorder: 1.5,
+                    heroShadowFill: '#478CBF', heroShadowStroke: '#000000', heroShadowSW: 20, heroShadowOff: 10,
+                    heroMainFill: '#FCD34D', heroMainStroke: '#060D1A', heroMainSW: 14,
+                    stFill: '#FCD34D', stText: '#0B1524', stBorder: 2.5, stBorderCol: '#000000', stShadow: 4, stRad: 0,
+                    schedFill: '#12233B', schedBorder: 2.5, schedBorderCol: '#478CBF', schedShadow: 4, schedRad: 0,
+                    numFill: '#FCD34D', numText: '#0B1524', numBorder: 2, numShadow: 2, numTextShadow: null, numRad: 0,
+                    lblCol: '#7DD3FC', dateCol: '#FFFFFF', valCol: '#FFFFFF',
+                    iconTimeFill: '#478CBF', iconTimeCol: '#FFFFFF', iconTimeBorder: 2, iconTimeBorderCol: '#FFFFFF', iconTimeShadow: 2, iconRad: 0,
+                    iconLocFill: '#FCD34D', iconLocCol: '#0B1524', iconLocBorder: 2, iconLocBorderCol: '#000000', iconLocShadow: 2,
+                    ctaFill: '#478CBF', ctaText: '#FFFFFF', ctaBorder: 2.5, ctaBorderCol: '#FFFFFF', ctaShadow: 4, ctaRad: 0, ctaDot: '#FCD34D', ctaDotBorderCol: '#0B1524',
+                    softShadow: false
                 }
             };
             const T = THEMES[currentStyle] || THEMES['neubrutalism'];
@@ -6845,6 +7097,15 @@
                 grad.addColorStop(1, '#1B4B82');
                 ctx.fillStyle = grad;
                 ctx.fillRect(0, 0, W, H);
+            } else if (T.pixelGrid) {
+                ctx.fillStyle = T.bg;
+                ctx.fillRect(0, 0, W, H);
+                ctx.strokeStyle = T.pixelGrid;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                for (let gx = 0; gx <= W; gx += 24) { ctx.moveTo(gx, 0); ctx.lineTo(gx, H); }
+                for (let gy = 0; gy <= H; gy += 24) { ctx.moveTo(0, gy); ctx.lineTo(W, gy); }
+                ctx.stroke();
             } else {
                 ctx.fillStyle = T.bg;
                 ctx.fillRect(0, 0, W, H);
@@ -10472,6 +10733,44 @@
                     mottoCol: '#E2EEFF',
                     schedFill: 'rgba(255,255,255,0.14)', schedText: '#FFFFFF', schedBorder: 'rgba(255,255,255,0.26)', schedBW: 1, schedShdOff: 0, schedRad: 999, schedPin: '#FDD34D',
                     socCol: '#FFFFFF', sepCol: 'rgba(255,255,255,0.44)', badgeFill: '#FFFFFF', badgeCol: '#12305A', badgeBorder: null, badgeRad: 999
+                },
+                '8bit-clean': {
+                    bgMode: 'solid', bg: '#F8FAFC', vig: 'rgba(20,36,59,0.06)', grid: 'rgba(71,140,191,0.14)',
+                    orbTL: 'rgba(71,140,191,0.12)', orbBR: 'rgba(252,211,77,0.14)', orbBL: 'rgba(71,140,191,0.08)',
+                    bloomKind: 'soft',
+                    bloomTL: '#478CBF', bloomTLOp: 0.18, bloomTLBlur: 0, bloomBR: '#FCD34D', bloomBROp: 0.18, bloomBRBlur: 0,
+                    codeA: 'rgba(71,140,191,0.38)', codeB: 'rgba(20,36,59,0.36)',
+                    chipRad: 0, chipBorder: '#14243B', chipBW: 2, chipShd: 3, chipPx: 10,
+                    vsep: 'rgba(20,36,59,0.30)', orgSub: '#478CBF', rightSub: '#14243B',
+                    dot: '#478CBF', line: 'rgba(71,140,191,0.45)',
+                    backFill: '#DBEAFE', backBorder: '#478CBF', backBW: 2, backOff: [-10, -4, -4], cardRad: 0,
+                    cardFill: '#FFFFFF', cardBorder: '#14243B', cardBW: 3, cardSoft: 'rgba(20,36,59,0.22)',
+                    cdFill: '#14243B', cdText: '#FCD34D', cdBorder: '#14243B', cdBW: 2, cdRad: 0,
+                    heroCol: '#14243B',
+                    mnFill: '#478CBF', mnText: '#FFFFFF', mnBorder: '#14243B', mnBW: 2, mnShdOff: 3, mnRad: 0,
+                    titleFill: '#14243B', titleStroke: '#FFFFFF', titleSW: 14, titleShdOff: 4, titleShdCol: '#478CBF', titleSoft: null,
+                    mottoCol: '#14243B',
+                    schedFill: '#FFFFFF', schedText: '#14243B', schedBorder: '#14243B', schedBW: 2, schedShdOff: 3, schedRad: 0, schedPin: '#478CBF',
+                    socCol: '#14243B', sepCol: 'rgba(20,36,59,0.35)', badgeFill: '#478CBF', badgeCol: '#FFFFFF', badgeBorder: '#14243B', badgeRad: 0
+                },
+                '8bit-dark': {
+                    bgMode: 'solid', bg: '#0B1524', vig: 'rgba(4,10,20,0.40)', grid: 'rgba(71,140,191,0.16)',
+                    orbTL: 'rgba(71,140,191,0.22)', orbBR: 'rgba(252,211,77,0.16)', orbBL: 'rgba(71,140,191,0.12)',
+                    bloomKind: 'soft',
+                    bloomTL: '#478CBF', bloomTLOp: 0.30, bloomTLBlur: 0, bloomBR: '#FCD34D', bloomBROp: 0.25, bloomBRBlur: 0,
+                    codeA: 'rgba(71,140,191,0.46)', codeB: 'rgba(252,211,77,0.52)',
+                    chipRad: 0, chipBorder: '#478CBF', chipBW: 2, chipShd: 3, chipPx: 10,
+                    vsep: 'rgba(71,140,191,0.45)', orgSub: '#7DD3FC', rightSub: '#FCD34D',
+                    dot: '#FCD34D', line: 'rgba(71,140,191,0.55)',
+                    backFill: '#0E1C30', backBorder: '#478CBF', backBW: 2, backOff: [-10, -4, -4], cardRad: 0,
+                    cardFill: '#12233B', cardBorder: '#478CBF', cardBW: 3, cardSoft: 'rgba(0,0,0,0.55)',
+                    cdFill: '#0B1524', cdText: '#FCD34D', cdBorder: '#478CBF', cdBW: 2, cdRad: 0,
+                    heroCol: '#FFFFFF',
+                    mnFill: '#478CBF', mnText: '#FFFFFF', mnBorder: '#FFFFFF', mnBW: 2, mnShdOff: 3, mnRad: 0,
+                    titleFill: '#FFFFFF', titleStroke: '#0B1524', titleSW: 14, titleShdOff: 4, titleShdCol: '#478CBF', titleSoft: null,
+                    mottoCol: '#E2E8F0',
+                    schedFill: '#12233B', schedText: '#FFFFFF', schedBorder: '#478CBF', schedBW: 2, schedShdOff: 3, schedRad: 0, schedPin: '#FCD34D',
+                    socCol: '#FFFFFF', sepCol: 'rgba(71,140,191,0.55)', badgeFill: '#FCD34D', badgeCol: '#0B1524', badgeBorder: '#000000', badgeRad: 0
                 }
             };
 
@@ -10864,6 +11163,15 @@
                 T.stops.forEach(([p, c]) => lg.addColorStop(p, c));
                 ctx.fillStyle = lg;
                 ctx.fillRect(0, 0, W, H);
+            } else if (T.pixelGrid) {
+                ctx.fillStyle = T.bg;
+                ctx.fillRect(0, 0, W, H);
+                ctx.strokeStyle = T.pixelGrid;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                for (let gx = 0; gx <= W; gx += 24) { ctx.moveTo(gx, 0); ctx.lineTo(gx, H); }
+                for (let gy = 0; gy <= H; gy += 24) { ctx.moveTo(0, gy); ctx.lineTo(W, gy); }
+                ctx.stroke();
             } else {
                 ctx.fillStyle = T.bg;
                 ctx.fillRect(0, 0, W, H);
