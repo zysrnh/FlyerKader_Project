@@ -3274,6 +3274,66 @@
             text-shadow: none;
         }
 
+        /* Layout 1 Live Report — 8-Bit Clean & 8-Bit Dark */
+        .poster-canvas.layout-1.style-8bit-clean .l1-lr-paper-bg {
+            background-color: var(--px-white);
+            background-image:
+                linear-gradient(45deg, var(--px-dither) 25%, transparent 25%),
+                linear-gradient(-45deg, var(--px-dither) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, var(--px-dither) 75%),
+                linear-gradient(-45deg, transparent 75%, var(--px-dither) 75%);
+            background-size: 16px 16px;
+            background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+        }
+        .poster-canvas.layout-1.style-8bit-dark .l1-lr-paper-bg {
+            background-color: var(--px-navy);
+            background-image:
+                linear-gradient(45deg, var(--px-dither) 25%, transparent 25%),
+                linear-gradient(-45deg, var(--px-dither) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, var(--px-dither) 75%),
+                linear-gradient(-45deg, transparent 75%, var(--px-dither) 75%);
+            background-size: 16px 16px;
+            background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+        }
+        .poster-canvas.layout-1.style-8bit-clean .l1-lr-logo-chip {
+            background: var(--px-white);
+            border: 2px solid var(--px-navy);
+            border-radius: 0;
+            box-shadow: 4px 4px 0 var(--px-sky);
+        }
+        .poster-canvas.layout-1.style-8bit-dark .l1-lr-logo-chip {
+            background: var(--px-white);
+            border: 2px solid var(--px-sky);
+            border-radius: 0;
+            box-shadow: 4px 4px 0 var(--px-blue);
+        }
+        .poster-canvas.layout-1.style-8bit-clean .l1-lr-top-left-collage,
+        .poster-canvas.layout-1.style-8bit-dark .l1-lr-top-left-collage {
+            left: 32px;
+            top: 48px;
+            transform: none;
+        }
+        .poster-canvas.layout-1.style-8bit-clean .l1-lr-tag-wrap,
+        .poster-canvas.layout-1.style-8bit-dark .l1-lr-tag-wrap {
+            transform: none;
+        }
+        .poster-canvas.layout-1.style-8bit-clean .l1-lr-tag-text {
+            color: var(--px-navy);
+            font-family: 'Silkscreen', monospace;
+        }
+        .poster-canvas.layout-1.style-8bit-dark .l1-lr-tag-text {
+            color: var(--px-yellow);
+            font-family: 'Silkscreen', monospace;
+        }
+        .poster-canvas.layout-1.style-8bit-clean .l1-lr-soc-row {
+            color: var(--px-navy);
+            font-family: 'Silkscreen', monospace;
+        }
+        .poster-canvas.layout-1.style-8bit-dark .l1-lr-soc-row {
+            color: var(--px-white);
+            font-family: 'Silkscreen', monospace;
+        }
+
         /* Layout 2 — 8-Bit Clean & 8-Bit Dark */
         .poster-canvas.layout-2.style-8bit-clean .l2-bg-row { color: rgba(74, 144, 226, 0.10); font-family: 'Silkscreen', monospace; }
         .poster-canvas.layout-2.style-8bit-clean .l2-star-poly { fill: var(--px-yellow); stroke: var(--px-navy); stroke-width: 3; }
@@ -7388,6 +7448,17 @@
                     ctx.fillStyle = '#FFFFFF';
                     ctx.fillRect(0, 0, W, H);
                     ctx.strokeStyle = 'rgba(37, 99, 235, 0.14)';
+                } else if (currentStyle === '8bit-clean' || currentStyle === '8bit-dark') {
+                    const is8Dark = currentStyle === '8bit-dark';
+                    ctx.fillStyle = is8Dark ? '#07142E' : '#FFFFFF';
+                    ctx.fillRect(0, 0, W, H);
+                    ctx.fillStyle = is8Dark ? 'rgba(74, 144, 226, 0.16)' : 'rgba(74, 144, 226, 0.14)';
+                    for (let gy = 0; gy < H; gy += 16) {
+                        for (let gx = 0; gx < W; gx += 16) {
+                            ctx.fillRect(gx, gy, 8, 8);
+                            ctx.fillRect(gx + 8, gy + 8, 8, 8);
+                        }
+                    }
                 } else if (currentStyle === 'glass') {
                     const gr = ctx.createLinearGradient(0, 0, W * 0.45, H);
                     gr.addColorStop(0, '#F0F7FF'); gr.addColorStop(0.55, '#D9EBFF'); gr.addColorStop(1, '#C6E0FF');
@@ -7402,11 +7473,13 @@
                     ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
                     ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
                 }
-                ctx.lineWidth = currentStyle === 'glass' ? 1.5 : 1;
-                ctx.beginPath();
-                for (let gx = 0; gx <= W; gx += 46) { ctx.moveTo(gx, 0); ctx.lineTo(gx, H); }
-                for (let gy = 0; gy <= H; gy += 46) { ctx.moveTo(0, gy); ctx.lineTo(W, gy); }
-                ctx.stroke();
+                if (currentStyle !== '8bit-clean' && currentStyle !== '8bit-dark') {
+                    ctx.lineWidth = currentStyle === 'glass' ? 1.5 : 1;
+                    ctx.beginPath();
+                    for (let gx = 0; gx <= W; gx += 46) { ctx.moveTo(gx, 0); ctx.lineTo(gx, H); }
+                    for (let gy = 0; gy <= H; gy += 46) { ctx.moveTo(0, gy); ctx.lineTo(W, gy); }
+                    ctx.stroke();
+                }
 
                 // 2. Dual-Layer Torn Paper Lip (Outer shadow + Inner Grey Fiber Band + Transparent Cutout)
                 ctx.save();
