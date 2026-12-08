@@ -5975,7 +5975,21 @@
         };
 
         function getPixelHeroRects(rawText, boxW, boxH) {
-            const lines = String(rawText || 'H-7').toUpperCase().split(/\n/).filter(Boolean);
+            const clean = String(rawText || 'H-7').toUpperCase().trim();
+            let lines = clean.split(/\n/).map((s) => s.trim()).filter(Boolean);
+            if (lines.length === 1 && lines[0].length > 7 && lines[0].includes(' ')) {
+                const words = lines[0].split(/\s+/);
+                if (words.length >= 2) {
+                    let bestIdx = 1, bestDiff = Infinity;
+                    for (let i = 1; i < words.length; i++) {
+                        const l1 = words.slice(0, i).join(' ');
+                        const l2 = words.slice(i).join(' ');
+                        const diff = Math.abs(l1.length - l2.length);
+                        if (diff < bestDiff) { bestDiff = diff; bestIdx = i; }
+                    }
+                    lines = [words.slice(0, bestIdx).join(' '), words.slice(bestIdx).join(' ')];
+                }
+            }
             const maxCols = Math.max(...lines.map((ln) => {
                 let c = 0;
                 for (let i = 0; i < ln.length; i++) {
@@ -5985,7 +5999,8 @@
                 return c;
             }));
             const totalRows = lines.length * 7 + Math.max(0, lines.length - 1) * 2;
-            const unit = Math.max(8, Math.floor(Math.min((boxW - 48) / maxCols, (boxH - 24) / totalRows) / 2) * 2);
+            const fitUnit = Math.min((boxW - 48) / maxCols, (boxH - 24) / totalRows);
+            const unit = Math.max(4, fitUnit >= 8 ? Math.floor(fitUnit / 2) * 2 : Math.floor(fitUnit));
             const rects = [];
             const startY = Math.round((boxH - totalRows * unit) / 2);
             lines.forEach((ln, li) => {
@@ -6022,7 +6037,7 @@
             const fillCol = isDark ? '#F5C542' : '#1E5BB8';
             const shdCol = isDark ? '#1E5BB8' : '#0B1F4A';
             const { unit, rects } = getPixelHeroRects(text, 680, 250);
-            const shdOff = Math.max(8, Math.round(unit * 0.5));
+            const shdOff = Math.max(4, Math.round(unit * 0.45));
             let html = '';
             rects.forEach((r) => {
                 html += `<rect x="${r.x + shdOff}" y="${r.y + shdOff}" width="${r.w}" height="${r.h}" fill="${shdCol}"/>`;
@@ -8346,7 +8361,7 @@
                     const fillC = isDark8 ? '#F5C542' : '#1E5BB8';
                     const shdC = isDark8 ? '#1E5BB8' : '#0B1F4A';
                     const { unit, rects } = getPixelHeroRects(heroStr, hCfg.svgW, hCfg.svgH);
-                    const shdOff = Math.max(8, Math.round(unit * 0.5));
+                    const shdOff = Math.max(4, Math.round(unit * 0.45));
                     const ox = heroCenterX - hCfg.svgW / 2;
                     const oy = heroCenterY - hCfg.svgH / 2;
                     ctx.save();
