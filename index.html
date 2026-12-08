@@ -3408,22 +3408,28 @@
         .poster-canvas.layout-5.style-8bit-dark .l5-note-card { background: var(--px-surface); border: 4px solid var(--px-sky); border-radius: 0; box-shadow: 4px 4px 0 var(--px-blue); color: var(--px-white); }
         .poster-canvas.layout-5.style-8bit-dark .l5-pill { background: var(--px-yellow); color: var(--px-navy); border: 2px solid var(--px-white); border-radius: 0; font-family: 'Silkscreen', monospace; }
 
-        /* 8-Bit Only: Sembunyikan ornamen teks & ikon vektor, tampilkan SVG Pixel Art & Glyph 5x7 */
+        /* 8-Bit Only: Sembunyikan ornamen teks & ikon vektor, tampilkan SVG Pixel Art & Silkscreen Hero */
         .poster-canvas.style-8bit-clean .code-accent,
         .poster-canvas.style-8bit-dark .code-accent,
         .poster-canvas.style-8bit-clean .vec-icon-only,
         .poster-canvas.style-8bit-dark .vec-icon-only,
+        .poster-canvas.style-8bit-clean #svgHeroPixelGroup,
+        .poster-canvas.style-8bit-dark #svgHeroPixelGroup {
+            display: none;
+        }
+        .poster-canvas.style-8bit-clean .px-icon-only,
+        .poster-canvas.style-8bit-dark .px-icon-only {
+            display: block;
+        }
         .poster-canvas.style-8bit-clean #svgHeroShadow,
         .poster-canvas.style-8bit-clean #svgHeroMain,
         .poster-canvas.style-8bit-dark #svgHeroShadow,
         .poster-canvas.style-8bit-dark #svgHeroMain {
-            display: none;
-        }
-        .poster-canvas.style-8bit-clean .px-icon-only,
-        .poster-canvas.style-8bit-dark .px-icon-only,
-        .poster-canvas.style-8bit-clean #svgHeroPixelGroup,
-        .poster-canvas.style-8bit-dark #svgHeroPixelGroup {
-            display: block;
+            font-family: 'Silkscreen', monospace;
+            font-weight: 700;
+            stroke-linejoin: miter;
+            stroke-linecap: square;
+            paint-order: stroke fill;
         }
         .poster-canvas.layout-1.style-8bit-clean .px-orn-layer,
         .poster-canvas.layout-1.style-8bit-dark .px-orn-layer {
@@ -6026,26 +6032,38 @@
             return { unit, rects };
         }
 
+        function splitHeroLines8Bit(rawText) {
+            const clean = String(rawText || 'H-7').toUpperCase().trim();
+            let lines = clean.split(/\n/).map((s) => s.trim()).filter(Boolean);
+            if (lines.length === 1 && lines[0].length > 7 && lines[0].includes(' ')) {
+                const words = lines[0].split(/\s+/);
+                if (words.length >= 2) {
+                    let bestIdx = 1, bestDiff = Infinity;
+                    for (let i = 1; i < words.length; i++) {
+                        const l1 = words.slice(0, i).join(' ');
+                        const l2 = words.slice(i).join(' ');
+                        const diff = Math.abs(l1.length - l2.length);
+                        if (diff < bestDiff) { bestDiff = diff; bestIdx = i; }
+                    }
+                    lines = [words.slice(0, bestIdx).join(' '), words.slice(bestIdx).join(' ')];
+                }
+            }
+            return lines;
+        }
+
+        function getHeroMetrics8Bit(rawText) {
+            const lines = splitHeroLines8Bit(rawText);
+            const longest = lines.reduce((a, b) => (a.length >= b.length ? a : b), '');
+            const base = lines.length > 1 ? 112 : 196;
+            const fs = computeFitFont(longest, base, 42, '700', '"Silkscreen", monospace', 0.03, 590);
+            const ls = Math.max(2, Math.round(fs * 0.03));
+            const sw = Math.max(6, Math.round(fs * 0.09));
+            return { lines, fs, ls, sw };
+        }
+
         function renderHeroPixelSvg(text, styleName) {
             const grp = document.getElementById('svgHeroPixelGroup');
-            if (!grp) return;
-            if (styleName !== '8bit-clean' && styleName !== '8bit-dark') {
-                grp.innerHTML = '';
-                return;
-            }
-            const isDark = styleName === '8bit-dark';
-            const fillCol = isDark ? '#F5C542' : '#1E5BB8';
-            const shdCol = isDark ? '#1E5BB8' : '#0B1F4A';
-            const { unit, rects } = getPixelHeroRects(text, 680, 250);
-            const shdOff = Math.max(4, Math.round(unit * 0.45));
-            let html = '';
-            rects.forEach((r) => {
-                html += `<rect x="${r.x + shdOff}" y="${r.y + shdOff}" width="${r.w}" height="${r.h}" fill="${shdCol}"/>`;
-            });
-            rects.forEach((r) => {
-                html += `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="${fillCol}"/>`;
-            });
-            grp.innerHTML = html;
+            if (grp) grp.innerHTML = '';
         }
 
         function syncAllDom() {
@@ -6259,12 +6277,31 @@
             const svgShd = document.getElementById('svgHeroShadow');
             const svgMain = document.getElementById('svgHeroMain');
             if (svgShd && svgMain) {
-                svgShd.textContent = E.hero;
-                svgMain.textContent = E.hero;
-                svgShd.setAttribute('font-size', l1M.fs);
-                svgMain.setAttribute('font-size', l1M.fs);
-                svgShd.setAttribute('letter-spacing', l1M.ls);
-                svgMain.setAttribute('letter-spacing', l1M.ls);
+                if (currentStyle === '8bit-clean' || currentStyle === '8bit-dark') {
+                    const m8 = getHeroMetrics8Bit(E.hero);
+                    svgShd.setAttribute('font-size', m8.fs);
+                    svgMain.setAttribute('font-size', m8.fs);
+                    svgShd.setAttribute('letter-spacing', m8.ls);
+                    svgMain.setAttribute('letter-spacing', m8.ls);
+                    svgShd.setAttribute('stroke-width', m8.sw + 4);
+                    svgMain.setAttribute('stroke-width', m8.sw);
+                    if (m8.lines.length > 1) {
+                        const dy = Math.round(m8.fs * 0.56);
+                        const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                        svgShd.innerHTML = `<tspan x="350" y="${124 - dy + 10}">${esc(m8.lines[0])}</tspan><tspan x="350" y="${124 + dy + 10}">${esc(m8.lines[1])}</tspan>`;
+                        svgMain.innerHTML = `<tspan x="340" y="${124 - dy}">${esc(m8.lines[0])}</tspan><tspan x="340" y="${124 + dy}">${esc(m8.lines[1])}</tspan>`;
+                    } else {
+                        svgShd.textContent = m8.lines[0] || E.hero;
+                        svgMain.textContent = m8.lines[0] || E.hero;
+                    }
+                } else {
+                    svgShd.textContent = E.hero;
+                    svgMain.textContent = E.hero;
+                    svgShd.setAttribute('font-size', l1M.fs);
+                    svgMain.setAttribute('font-size', l1M.fs);
+                    svgShd.setAttribute('letter-spacing', l1M.ls);
+                    svgMain.setAttribute('letter-spacing', l1M.ls);
+                }
             }
 
             // Layout 2 DOM sync
@@ -8358,18 +8395,41 @@
                 };
                 if (currentStyle === '8bit-clean' || currentStyle === '8bit-dark') {
                     const isDark8 = currentStyle === '8bit-dark';
+                    const m8 = getHeroMetrics8Bit(heroStr);
+                    const draw8BitHeroLine = (txt, ox, oy, fillCol, strokeCol, strokeW) => {
+                        ctx.save();
+                        ctx.translate(heroCenterX, heroCenterY);
+                        ctx.scale(svgScale, svgScale);
+                        ctx.font = `700 ${m8.fs}px "Silkscreen", monospace`;
+                        ctx.textBaseline = 'middle';
+                        ctx.textAlign = 'left';
+                        ctx.lineJoin = 'miter';
+                        ctx.lineCap = 'square';
+                        const chars = Array.from(txt);
+                        const ws = chars.map((ch) => ctx.measureText(ch).width);
+                        const tot = ws.reduce((a, b) => a + b, 0) + m8.ls * Math.max(0, chars.length - 1);
+                        let cx = -tot / 2 + ox;
+                        chars.forEach((ch, idx) => {
+                            if (strokeCol && strokeW > 0) {
+                                ctx.lineWidth = strokeW;
+                                ctx.strokeStyle = strokeCol;
+                                ctx.strokeText(ch, cx, oy);
+                            }
+                            ctx.fillStyle = fillCol;
+                            ctx.fillText(ch, cx, oy);
+                            cx += ws[idx] + m8.ls;
+                        });
+                        ctx.restore();
+                    };
                     const fillC = isDark8 ? '#F5C542' : '#1E5BB8';
+                    const strokeC = isDark8 ? '#07142E' : '#0B1F4A';
                     const shdC = isDark8 ? '#1E5BB8' : '#0B1F4A';
-                    const { unit, rects } = getPixelHeroRects(heroStr, hCfg.svgW, hCfg.svgH);
-                    const shdOff = Math.max(4, Math.round(unit * 0.45));
-                    const ox = heroCenterX - hCfg.svgW / 2;
-                    const oy = heroCenterY - hCfg.svgH / 2;
-                    ctx.save();
-                    ctx.fillStyle = shdC;
-                    rects.forEach((r) => ctx.fillRect(ox + r.x + shdOff, oy + r.y + shdOff, r.w, r.h));
-                    ctx.fillStyle = fillC;
-                    rects.forEach((r) => ctx.fillRect(ox + r.x, oy + r.y, r.w, r.h));
-                    ctx.restore();
+                    const dy = m8.lines.length > 1 ? Math.round(m8.fs * 0.56) : 0;
+                    m8.lines.forEach((ln, li) => {
+                        const ly = m8.lines.length > 1 ? (li === 0 ? -dy : dy) : 0;
+                        draw8BitHeroLine(ln, 10, ly + 10, shdC, shdC, m8.sw + 4);
+                        draw8BitHeroLine(ln, 0, ly, fillC, strokeC, m8.sw);
+                    });
                 } else {
                     drawHeroSvgLayer(T.heroShadowOff, T.heroShadowOff, T.heroShadowFill, T.heroShadowStroke, T.heroShadowSW, !!T.heroShadowBlur);
                     drawHeroSvgLayer(0, 0, T.heroMainFill, T.heroMainStroke, T.heroMainSW, !!T.heroMainBlur);
